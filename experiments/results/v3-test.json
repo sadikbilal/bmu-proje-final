@@ -1,0 +1,137 @@
+{
+  "questions": 294,
+  "escalated": 76,
+  "accuracy": {
+    "v3 kademe": {
+      "estimate": 0.9761904761904762,
+      "low": 0.9591836734693877,
+      "high": 0.9931972789115646
+    },
+    "v3 aşama 1 oylama (3)": {
+      "estimate": 0.9149659863945578,
+      "low": 0.8809523809523809,
+      "high": 0.9455782312925171
+    },
+    "v3 aşama 1 tek": {
+      "estimate": 0.8639455782312925,
+      "low": 0.8231292517006803,
+      "high": 0.9013605442176871
+    },
+    "v2 gemma3:4b": {
+      "estimate": 0.13038548752834467,
+      "low": 0.10204081632653061,
+      "high": 0.16099773242630383
+    },
+    "v2 llama3.1:8b": {
+      "estimate": 0.04081632653061224,
+      "low": 0.027210884353741496,
+      "high": 0.05555555555555555
+    },
+    "v2 mistral:7b": {
+      "estimate": 0.005668934240362811,
+      "low": 0.0011337868480725624,
+      "high": 0.011337868480725622
+    },
+    "v2 qwen2.5:7b": {
+      "estimate": 0.1349206349206349,
+      "low": 0.10657596371882086,
+      "high": 0.1655328798185941
+    },
+    "v2 qwen3:8b": {
+      "estimate": 0.3163265306122449,
+      "low": 0.2732426303854875,
+      "high": 0.36054421768707484
+    }
+  },
+  "by_confidence": {
+    "yüksek": {
+      "questions": 218,
+      "correct": 213.0
+    },
+    "orta": {
+      "questions": 63,
+      "correct": 61.0
+    },
+    "düşük": {
+      "questions": 13,
+      "correct": 13.0
+    }
+  },
+  "difference_vs_v2_qwen3": {
+    "estimate": 0.6598639455782312,
+    "low": 0.6133786848072562,
+    "high": 0.7052154195011339
+  },
+  "request_seconds_per_question": 103.26024852006782,
+  "by_difficulty": {
+    "medium": 0.9791666666666666,
+    "hard": 0.9733333333333334
+  },
+  "by_topic": {
+    "absolute_inequality": {
+      "questions": 5,
+      "v3": 1.0,
+      "v2_qwen3": 0.06666666666666667
+    },
+    "calculus": {
+      "questions": 32,
+      "v3": 0.96875,
+      "v2_qwen3": 0.5208333333333334
+    },
+    "counting_probability": {
+      "questions": 23,
+      "v3": 0.9565217391304348,
+      "v2_qwen3": 0.21739130434782608
+    },
+    "divisibility": {
+      "questions": 25,
+      "v3": 0.92,
+      "v2_qwen3": 0.24
+    },
+    "exponents_roots": {
+      "questions": 9,
+      "v3": 1.0,
+      "v2_qwen3": 0.48148148148148145
+    },
+    "functions": {
+      "questions": 9,
+      "v3": 1.0,
+      "v2_qwen3": 0.5925925925925926
+    },
+    "geometry": {
+      "questions": 61,
+      "v3": 0.9836065573770492,
+      "v2_qwen3": 0.2185792349726776
+    },
+    "logarithms": {
+      "questions": 8,
+      "v3": 1.0,
+      "v2_qwen3": 0.41666666666666663
+    },
+    "number_problems": {
+      "questions": 71,
+      "v3": 0.971830985915493,
+      "v2_qwen3": 0.30516431924882625
+    },
+    "percent_profit": {
+      "questions": 12,
+      "v3": 1.0,
+      "v2_qwen3": 0.1111111111111111
+    },
+    "polynomials_quadratics": {
+      "questions": 16,
+      "v3": 1.0,
+      "v2_qwen3": 0.5625
+    },
+    "sequences": {
+      "questions": 12,
+      "v3": 1.0,
+      "v2_qwen3": 0.27777777777777773
+    },
+    "trigonometry": {
+      "questions": 11,
+      "v3": 1.0,
+      "v2_qwen3": 0.303030303030303
+    }
+  }
+}

@@ -1,0 +1,2502 @@
+{
+  "experiment_ids": [
+    "1b32b6e6-a9c4-42c6-9836-e1983e9c0f35"
+  ],
+  "dataset_id": "bmu-evaluation",
+  "is_mock": false,
+  "models": [
+    "llama3.1:8b"
+  ],
+  "questions": 90,
+  "outcomes": {
+    "correct": 63,
+    "incorrect": 7,
+    "unverifiable": 0,
+    "tie": 20,
+    "no_answer": 0
+  },
+  "accuracy": 0.7,
+  "model_accuracy": {
+    "llama3.1:8b": 0.7
+  },
+  "any_correct": 0.8888888888888888,
+  "by_agreement": {
+    "majority": {
+      "attempts": 18,
+      "correct": 15,
+      "accuracy": 0.8333333333333334
+    },
+    "plurality": {
+      "attempts": 5,
+      "correct": 1,
+      "accuracy": 0.2
+    },
+    "tie": {
+      "attempts": 20,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "unanimous": {
+      "attempts": 47,
+      "correct": 47,
+      "accuracy": 1.0
+    }
+  },
+  "key_disputed": [],
+  "results": [
+    {
+      "question_id": "EVAL-ARI-001",
+      "topic": "arithmetic",
+      "difficulty": "easy",
+      "expected": "29",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "29",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "29",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-002",
+      "topic": "arithmetic",
+      "difficulty": "easy",
+      "expected": "29",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "29",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "29",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-003",
+      "topic": "arithmetic",
+      "difficulty": "easy",
+      "expected": "13",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "13",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "13",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-004",
+      "topic": "arithmetic",
+      "difficulty": "easy",
+      "expected": "28",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "28",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "28",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-005",
+      "topic": "arithmetic",
+      "difficulty": "easy",
+      "expected": "55",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "55",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "55",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-006",
+      "topic": "arithmetic",
+      "difficulty": "easy",
+      "expected": "21",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "21",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "21",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-007",
+      "topic": "arithmetic",
+      "difficulty": "easy",
+      "expected": "4",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "4",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "36",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "4",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-008",
+      "topic": "arithmetic",
+      "difficulty": "easy",
+      "expected": "18",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "18",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "18",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-009",
+      "topic": "arithmetic",
+      "difficulty": "easy",
+      "expected": "48",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "48",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "48",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-010",
+      "topic": "arithmetic",
+      "difficulty": "easy",
+      "expected": "39",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "39",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "39",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-011",
+      "topic": "arithmetic",
+      "difficulty": "easy",
+      "expected": "15",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "15",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "15",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-012",
+      "topic": "arithmetic",
+      "difficulty": "easy",
+      "expected": "32",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "32",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "32",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-013",
+      "topic": "arithmetic",
+      "difficulty": "medium",
+      "expected": "43/42",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "13/42",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "7/6",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "43/42",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-014",
+      "topic": "arithmetic",
+      "difficulty": "medium",
+      "expected": "1/3",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "1/3",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "28/27",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "1",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-015",
+      "topic": "arithmetic",
+      "difficulty": "medium",
+      "expected": "-715/72",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "1045/72",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "715/72",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "-17/6",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-016",
+      "topic": "arithmetic",
+      "difficulty": "medium",
+      "expected": "153",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "153",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "153",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-017",
+      "topic": "arithmetic",
+      "difficulty": "medium",
+      "expected": "17/12",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "17/12",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "15/32",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "17/12",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-018",
+      "topic": "arithmetic",
+      "difficulty": "medium",
+      "expected": "21/4",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "21/4",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "21/4",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-019",
+      "topic": "arithmetic",
+      "difficulty": "medium",
+      "expected": "245/12",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "245/12",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "245/24",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "25",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-020",
+      "topic": "arithmetic",
+      "difficulty": "medium",
+      "expected": "229",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "229",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "229",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-021",
+      "topic": "arithmetic",
+      "difficulty": "medium",
+      "expected": "4/3",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "4/3",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "4/3",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-022",
+      "topic": "arithmetic",
+      "difficulty": "medium",
+      "expected": "8/7",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "8/7",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "8/7",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-023",
+      "topic": "arithmetic",
+      "difficulty": "medium",
+      "expected": "57/14",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "57/14",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "57/14",
+      "support": 0.3333333333333333,
+      "agreement": "plurality",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-024",
+      "topic": "arithmetic",
+      "difficulty": "medium",
+      "expected": "249",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "249",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "249",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-025",
+      "topic": "arithmetic",
+      "difficulty": "hard",
+      "expected": "8/9",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "8/9",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "8/9",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-026",
+      "topic": "arithmetic",
+      "difficulty": "hard",
+      "expected": "35/27",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "107/27",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "-1/3",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "107/27",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "incorrect",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-027",
+      "topic": "arithmetic",
+      "difficulty": "hard",
+      "expected": "68/55",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "112/55",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "28/55",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "68/55",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-028",
+      "topic": "arithmetic",
+      "difficulty": "hard",
+      "expected": "-34/35",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-108/49",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "-34/35",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-029",
+      "topic": "arithmetic",
+      "difficulty": "hard",
+      "expected": "3/2",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "3/2",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "6",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "33/2",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-ARI-030",
+      "topic": "arithmetic",
+      "difficulty": "hard",
+      "expected": "-91/160",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-177/320",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "-259/160",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "313/16",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-001",
+      "topic": "linear_equation",
+      "difficulty": "easy",
+      "expected": "-6",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-6",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "-6",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-002",
+      "topic": "linear_equation",
+      "difficulty": "easy",
+      "expected": "6",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "6",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "6",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-003",
+      "topic": "linear_equation",
+      "difficulty": "easy",
+      "expected": "-5",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-5",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "-251/50",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "-5",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-004",
+      "topic": "linear_equation",
+      "difficulty": "easy",
+      "expected": "18",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-36",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "18",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "72",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-005",
+      "topic": "linear_equation",
+      "difficulty": "easy",
+      "expected": "10",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "10",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "10",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-006",
+      "topic": "linear_equation",
+      "difficulty": "easy",
+      "expected": "4",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "4",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "4",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-007",
+      "topic": "linear_equation",
+      "difficulty": "easy",
+      "expected": "8",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "8",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "8",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-008",
+      "topic": "linear_equation",
+      "difficulty": "easy",
+      "expected": "9",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "9",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "-9",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "9",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-009",
+      "topic": "linear_equation",
+      "difficulty": "easy",
+      "expected": "13",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "13",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "-14",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "13",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-010",
+      "topic": "linear_equation",
+      "difficulty": "easy",
+      "expected": "-1",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-1",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "-1",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-011",
+      "topic": "linear_equation",
+      "difficulty": "easy",
+      "expected": "12",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "12",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "12",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-012",
+      "topic": "linear_equation",
+      "difficulty": "easy",
+      "expected": "13",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "13",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "13",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-013",
+      "topic": "linear_equation",
+      "difficulty": "medium",
+      "expected": "11",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "11",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "11",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-014",
+      "topic": "linear_equation",
+      "difficulty": "medium",
+      "expected": "-6",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-6",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "34",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "-6",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-015",
+      "topic": "linear_equation",
+      "difficulty": "medium",
+      "expected": "17",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "17",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "17",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-016",
+      "topic": "linear_equation",
+      "difficulty": "medium",
+      "expected": "9",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "12",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "-7",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "9",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-017",
+      "topic": "linear_equation",
+      "difficulty": "medium",
+      "expected": "14",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "76",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "14",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "1243/100",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-018",
+      "topic": "linear_equation",
+      "difficulty": "medium",
+      "expected": "12",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "12",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "15",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "-1",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-019",
+      "topic": "linear_equation",
+      "difficulty": "medium",
+      "expected": "-5",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-5",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "-5",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-020",
+      "topic": "linear_equation",
+      "difficulty": "medium",
+      "expected": "2",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "3",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "2",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-021",
+      "topic": "linear_equation",
+      "difficulty": "medium",
+      "expected": "-8",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-8",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "-8/5",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "-8",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-022",
+      "topic": "linear_equation",
+      "difficulty": "medium",
+      "expected": "2",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "2",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "-1/2",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "2",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-023",
+      "topic": "linear_equation",
+      "difficulty": "medium",
+      "expected": "8",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "8",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "8",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-024",
+      "topic": "linear_equation",
+      "difficulty": "medium",
+      "expected": "13",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "87142857/10000000",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "4/3",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-025",
+      "topic": "linear_equation",
+      "difficulty": "hard",
+      "expected": "-2",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "80/11",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "80/11",
+      "support": 0.3333333333333333,
+      "agreement": "plurality",
+      "outcome": "incorrect",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-026",
+      "topic": "linear_equation",
+      "difficulty": "hard",
+      "expected": "-10",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-10",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "10",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "1",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-027",
+      "topic": "linear_equation",
+      "difficulty": "hard",
+      "expected": "-2/5",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "35/2",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "0",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-028",
+      "topic": "linear_equation",
+      "difficulty": "hard",
+      "expected": "7",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "7",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "7",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-029",
+      "topic": "linear_equation",
+      "difficulty": "hard",
+      "expected": "-5/7",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "95/21",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "95/21",
+      "support": 0.3333333333333333,
+      "agreement": "plurality",
+      "outcome": "incorrect",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-LIN-030",
+      "topic": "linear_equation",
+      "difficulty": "hard",
+      "expected": "10",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "12",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "10",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "20",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-001",
+      "topic": "polynomial",
+      "difficulty": "easy",
+      "expected": "-2",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-2",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "-2",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-002",
+      "topic": "polynomial",
+      "difficulty": "easy",
+      "expected": "35",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "35",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "35",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-003",
+      "topic": "polynomial",
+      "difficulty": "easy",
+      "expected": "14",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "14",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "14",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-004",
+      "topic": "polynomial",
+      "difficulty": "easy",
+      "expected": "-1",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-1",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "-1",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-005",
+      "topic": "polynomial",
+      "difficulty": "easy",
+      "expected": "-13",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-13",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "-13",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-006",
+      "topic": "polynomial",
+      "difficulty": "easy",
+      "expected": "-2",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-2",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "2",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "-2",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-007",
+      "topic": "polynomial",
+      "difficulty": "easy",
+      "expected": "19",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "19",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "19",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-008",
+      "topic": "polynomial",
+      "difficulty": "easy",
+      "expected": "18",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "18",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "18",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-009",
+      "topic": "polynomial",
+      "difficulty": "easy",
+      "expected": "-5",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-5",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "-5",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-010",
+      "topic": "polynomial",
+      "difficulty": "easy",
+      "expected": "-49",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-49",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "-48",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "-43",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-011",
+      "topic": "polynomial",
+      "difficulty": "easy",
+      "expected": "9",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "9",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "9",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-012",
+      "topic": "polynomial",
+      "difficulty": "easy",
+      "expected": "3",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "3",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "3",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-013",
+      "topic": "polynomial",
+      "difficulty": "medium",
+      "expected": "119",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "119",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "119",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-014",
+      "topic": "polynomial",
+      "difficulty": "medium",
+      "expected": "14",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "14",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "14",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-015",
+      "topic": "polynomial",
+      "difficulty": "medium",
+      "expected": "-4",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-4",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "-4",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-016",
+      "topic": "polynomial",
+      "difficulty": "medium",
+      "expected": "32",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "32",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "32",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-017",
+      "topic": "polynomial",
+      "difficulty": "medium",
+      "expected": "36",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "36",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "36",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-018",
+      "topic": "polynomial",
+      "difficulty": "medium",
+      "expected": "-24",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-24",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "-24",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-019",
+      "topic": "polynomial",
+      "difficulty": "medium",
+      "expected": "1/9",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-7/9",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "-2/3",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-020",
+      "topic": "polynomial",
+      "difficulty": "medium",
+      "expected": "-1",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "1",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "-1",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "3",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-021",
+      "topic": "polynomial",
+      "difficulty": "medium",
+      "expected": "12",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "12",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "12",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-022",
+      "topic": "polynomial",
+      "difficulty": "medium",
+      "expected": "-8",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-6",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "-8",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "-6",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "incorrect",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-023",
+      "topic": "polynomial",
+      "difficulty": "medium",
+      "expected": "-7",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-7",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "-7",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-024",
+      "topic": "polynomial",
+      "difficulty": "medium",
+      "expected": "-8",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-3",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "-8",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "-3",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "incorrect",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-025",
+      "topic": "polynomial",
+      "difficulty": "hard",
+      "expected": "25",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "25",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "25",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-026",
+      "topic": "polynomial",
+      "difficulty": "hard",
+      "expected": "1/2",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-9/2",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "-9/2",
+      "support": 0.3333333333333333,
+      "agreement": "plurality",
+      "outcome": "incorrect",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-027",
+      "topic": "polynomial",
+      "difficulty": "hard",
+      "expected": "176",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "176",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "176",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-028",
+      "topic": "polynomial",
+      "difficulty": "hard",
+      "expected": "265/108",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "55/27",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "55/27",
+      "support": 0.3333333333333333,
+      "agreement": "plurality",
+      "outcome": "incorrect",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-029",
+      "topic": "polynomial",
+      "difficulty": "hard",
+      "expected": "-15",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-15",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "-15",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "EVAL-POL-030",
+      "topic": "polynomial",
+      "difficulty": "hard",
+      "expected": "1/16",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "1/16",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "29/128",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "1/16",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    }
+  ]
+}

@@ -1,0 +1,837 @@
+{
+  "experiment_id": "f22df587-f9b8-475d-8449-53f21d9467b6",
+  "kind": "batch",
+  "configuration": {
+    "models": [
+      "qwen2.5:7b",
+      "llama3.1:8b",
+      "qwen3:8b",
+      "deepseek-r1:8b",
+      "qwen2-math:7b",
+      "gemma3:4b",
+      "mistral:7b",
+      "bazobehram/turkish-gemma-9b-t1"
+    ],
+    "is_mock": false,
+    "repeats": 2,
+    "provider": "ollama",
+    "scenario": null,
+    "settings": {
+      "seed": 0,
+      "temperature": 0.7,
+      "repeat_penalty": 1.1,
+      "timeout_seconds": 120.0,
+      "max_output_tokens": 1024
+    },
+    "dataset_id": "bmu-yks-development",
+    "ollama_url": "http://127.0.0.1:11434",
+    "seed_policy": "settings.seed + tekrar sırası",
+    "question_ids": [
+      "YKSD-ANA-001",
+      "YKSD-ANA-002",
+      "YKSD-DIZ-001",
+      "YKSD-DIZ-002",
+      "YKSD-ESI-001",
+      "YKSD-ESI-002",
+      "YKSD-FON-001",
+      "YKSD-FON-002",
+      "YKSD-LOG-001",
+      "YKSD-LOG-002",
+      "YKSD-OLS-001",
+      "YKSD-OLS-002",
+      "YKSD-PKD-001",
+      "YKSD-PKD-002",
+      "YKSD-PRB-001",
+      "YKSD-PRB-002",
+      "YKSD-SAY-001",
+      "YKSD-SAY-002",
+      "YKSD-TRG-001",
+      "YKSD-TRG-002",
+      "YKSD-USK-001",
+      "YKSD-USK-002",
+      "YKSD-YUZ-001",
+      "YKSD-YUZ-002"
+    ],
+    "retry_policy": "yeniden deneme yok",
+    "model_digests": {
+      "qwen3:8b": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "gemma3:4b": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "mistral:7b": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+      "qwen2.5:7b": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "llama3.1:8b": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "qwen2-math:7b": "28cc3a337734d0db9326604d931ccce1c9379f2310b60dee03ef76440b37bb65",
+      "deepseek-r1:8b": "6995872bfe4c521a67b32da386cd21d5c6e819b6e0d62f79f64ec83be99f5763",
+      "bazobehram/turkish-gemma-9b-t1": null
+    },
+    "dataset_sha256": "269ccec936253276a7a39ceb394da1f8b1905aa9636f62aea25e63541686998c",
+    "prompt_version": "math-solution-v3",
+    "dataset_version": "1.0.0",
+    "planned_attempts": 384,
+    "verifier_version": "3",
+    "attempt_id_scheme": "uuid5(experiment_id, model|question|repeat)"
+  },
+  "planned_attempts": 384,
+  "completed_attempts": 384,
+  "models": [
+    {
+      "model_id": "qwen2.5:7b",
+      "attempts": 48,
+      "outcomes": {
+        "correct": 38,
+        "incorrect": 8,
+        "unverifiable": 2,
+        "invalid_response": 0,
+        "timeout": 0,
+        "provider_error": 0
+      },
+      "accuracy": 0.7916666666666666,
+      "accuracy_valid_only": 0.8260869565217391,
+      "by_topic": {
+        "absolute_inequality": {
+          "attempts": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "calculus": {
+          "attempts": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "counting_probability": {
+          "attempts": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "divisibility": {
+          "attempts": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "exponents_roots": {
+          "attempts": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "functions": {
+          "attempts": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "logarithms": {
+          "attempts": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "number_problems": {
+          "attempts": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "percent_profit": {
+          "attempts": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "polynomials_quadratics": {
+          "attempts": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "sequences": {
+          "attempts": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "trigonometry": {
+          "attempts": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "attempts": 8,
+          "correct": 8,
+          "accuracy": 1.0
+        },
+        "hard": {
+          "attempts": 18,
+          "correct": 9,
+          "accuracy": 0.5
+        },
+        "medium": {
+          "attempts": 22,
+          "correct": 21,
+          "accuracy": 0.9545454545454546
+        }
+      },
+      "median_ms": 4167.0684919999985,
+      "p95_ms": 7604.7095639500185
+    },
+    {
+      "model_id": "llama3.1:8b",
+      "attempts": 48,
+      "outcomes": {
+        "correct": 19,
+        "incorrect": 21,
+        "unverifiable": 5,
+        "invalid_response": 3,
+        "timeout": 0,
+        "provider_error": 0
+      },
+      "accuracy": 0.3958333333333333,
+      "accuracy_valid_only": 0.475,
+      "by_topic": {
+        "absolute_inequality": {
+          "attempts": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "calculus": {
+          "attempts": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "counting_probability": {
+          "attempts": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        },
+        "divisibility": {
+          "attempts": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "exponents_roots": {
+          "attempts": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "functions": {
+          "attempts": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "logarithms": {
+          "attempts": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "number_problems": {
+          "attempts": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "percent_profit": {
+          "attempts": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "polynomials_quadratics": {
+          "attempts": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        },
+        "sequences": {
+          "attempts": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "trigonometry": {
+          "attempts": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "attempts": 8,
+          "correct": 5,
+          "accuracy": 0.625
+        },
+        "hard": {
+          "attempts": 18,
+          "correct": 7,
+          "accuracy": 0.3888888888888889
+        },
+        "medium": {
+          "attempts": 22,
+          "correct": 7,
+          "accuracy": 0.3181818181818182
+        }
+      },
+      "median_ms": 4506.520849000481,
+      "p95_ms": 20719.34454509974
+    },
+    {
+      "model_id": "qwen3:8b",
+      "attempts": 48,
+      "outcomes": {
+        "correct": 42,
+        "incorrect": 4,
+        "unverifiable": 2,
+        "invalid_response": 0,
+        "timeout": 0,
+        "provider_error": 0
+      },
+      "accuracy": 0.875,
+      "accuracy_valid_only": 0.9130434782608695,
+      "by_topic": {
+        "absolute_inequality": {
+          "attempts": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "calculus": {
+          "attempts": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "counting_probability": {
+          "attempts": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "divisibility": {
+          "attempts": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "exponents_roots": {
+          "attempts": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "functions": {
+          "attempts": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "logarithms": {
+          "attempts": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "number_problems": {
+          "attempts": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "percent_profit": {
+          "attempts": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "polynomials_quadratics": {
+          "attempts": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "sequences": {
+          "attempts": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "trigonometry": {
+          "attempts": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "attempts": 8,
+          "correct": 8,
+          "accuracy": 1.0
+        },
+        "hard": {
+          "attempts": 18,
+          "correct": 16,
+          "accuracy": 0.8888888888888888
+        },
+        "medium": {
+          "attempts": 22,
+          "correct": 18,
+          "accuracy": 0.8181818181818182
+        }
+      },
+      "median_ms": 4678.942368500429,
+      "p95_ms": 8351.518470199699
+    },
+    {
+      "model_id": "deepseek-r1:8b",
+      "attempts": 48,
+      "outcomes": {
+        "correct": 13,
+        "incorrect": 7,
+        "unverifiable": 0,
+        "invalid_response": 28,
+        "timeout": 0,
+        "provider_error": 0
+      },
+      "accuracy": 0.2708333333333333,
+      "accuracy_valid_only": 0.65,
+      "by_topic": {
+        "absolute_inequality": {
+          "attempts": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "calculus": {
+          "attempts": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        },
+        "counting_probability": {
+          "attempts": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "divisibility": {
+          "attempts": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "exponents_roots": {
+          "attempts": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "functions": {
+          "attempts": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "logarithms": {
+          "attempts": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "number_problems": {
+          "attempts": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        },
+        "percent_profit": {
+          "attempts": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        },
+        "polynomials_quadratics": {
+          "attempts": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "sequences": {
+          "attempts": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        },
+        "trigonometry": {
+          "attempts": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "attempts": 8,
+          "correct": 2,
+          "accuracy": 0.25
+        },
+        "hard": {
+          "attempts": 18,
+          "correct": 3,
+          "accuracy": 0.16666666666666666
+        },
+        "medium": {
+          "attempts": 22,
+          "correct": 8,
+          "accuracy": 0.36363636363636365
+        }
+      },
+      "median_ms": 23280.760618000386,
+      "p95_ms": 23933.199703249556
+    },
+    {
+      "model_id": "qwen2-math:7b",
+      "attempts": 48,
+      "outcomes": {
+        "correct": 29,
+        "incorrect": 7,
+        "unverifiable": 9,
+        "invalid_response": 2,
+        "timeout": 0,
+        "provider_error": 1
+      },
+      "accuracy": 0.6041666666666666,
+      "accuracy_valid_only": 0.8055555555555556,
+      "by_topic": {
+        "absolute_inequality": {
+          "attempts": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        },
+        "calculus": {
+          "attempts": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "counting_probability": {
+          "attempts": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "divisibility": {
+          "attempts": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        },
+        "exponents_roots": {
+          "attempts": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "functions": {
+          "attempts": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "logarithms": {
+          "attempts": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "number_problems": {
+          "attempts": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "percent_profit": {
+          "attempts": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "polynomials_quadratics": {
+          "attempts": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "sequences": {
+          "attempts": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "trigonometry": {
+          "attempts": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "attempts": 8,
+          "correct": 6,
+          "accuracy": 0.75
+        },
+        "hard": {
+          "attempts": 18,
+          "correct": 10,
+          "accuracy": 0.5555555555555556
+        },
+        "medium": {
+          "attempts": 22,
+          "correct": 13,
+          "accuracy": 0.5909090909090909
+        }
+      },
+      "median_ms": 3219.1760460000296,
+      "p95_ms": 8990.31276350097
+    },
+    {
+      "model_id": "gemma3:4b",
+      "attempts": 48,
+      "outcomes": {
+        "correct": 33,
+        "incorrect": 13,
+        "unverifiable": 1,
+        "invalid_response": 1,
+        "timeout": 0,
+        "provider_error": 0
+      },
+      "accuracy": 0.6875,
+      "accuracy_valid_only": 0.717391304347826,
+      "by_topic": {
+        "absolute_inequality": {
+          "attempts": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        },
+        "calculus": {
+          "attempts": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "counting_probability": {
+          "attempts": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "divisibility": {
+          "attempts": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "exponents_roots": {
+          "attempts": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "functions": {
+          "attempts": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "logarithms": {
+          "attempts": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "number_problems": {
+          "attempts": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "percent_profit": {
+          "attempts": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "polynomials_quadratics": {
+          "attempts": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "sequences": {
+          "attempts": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "trigonometry": {
+          "attempts": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "attempts": 8,
+          "correct": 6,
+          "accuracy": 0.75
+        },
+        "hard": {
+          "attempts": 18,
+          "correct": 14,
+          "accuracy": 0.7777777777777778
+        },
+        "medium": {
+          "attempts": 22,
+          "correct": 13,
+          "accuracy": 0.5909090909090909
+        }
+      },
+      "median_ms": 3170.0572899999315,
+      "p95_ms": 6622.243418350081
+    },
+    {
+      "model_id": "mistral:7b",
+      "attempts": 48,
+      "outcomes": {
+        "correct": 4,
+        "incorrect": 21,
+        "unverifiable": 23,
+        "invalid_response": 0,
+        "timeout": 0,
+        "provider_error": 0
+      },
+      "accuracy": 0.08333333333333333,
+      "accuracy_valid_only": 0.16,
+      "by_topic": {
+        "absolute_inequality": {
+          "attempts": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "calculus": {
+          "attempts": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "counting_probability": {
+          "attempts": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "divisibility": {
+          "attempts": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "exponents_roots": {
+          "attempts": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        },
+        "functions": {
+          "attempts": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "logarithms": {
+          "attempts": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "number_problems": {
+          "attempts": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "percent_profit": {
+          "attempts": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        },
+        "polynomials_quadratics": {
+          "attempts": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "sequences": {
+          "attempts": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "trigonometry": {
+          "attempts": 4,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "attempts": 8,
+          "correct": 2,
+          "accuracy": 0.25
+        },
+        "hard": {
+          "attempts": 18,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "medium": {
+          "attempts": 22,
+          "correct": 2,
+          "accuracy": 0.09090909090909091
+        }
+      },
+      "median_ms": 6294.165043000248,
+      "p95_ms": 11005.176549399586
+    },
+    {
+      "model_id": "bazobehram/turkish-gemma-9b-t1",
+      "attempts": 48,
+      "outcomes": {
+        "correct": 31,
+        "incorrect": 12,
+        "unverifiable": 4,
+        "invalid_response": 1,
+        "timeout": 0,
+        "provider_error": 0
+      },
+      "accuracy": 0.6458333333333334,
+      "accuracy_valid_only": 0.7209302325581395,
+      "by_topic": {
+        "absolute_inequality": {
+          "attempts": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        },
+        "calculus": {
+          "attempts": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "counting_probability": {
+          "attempts": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "divisibility": {
+          "attempts": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        },
+        "exponents_roots": {
+          "attempts": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "functions": {
+          "attempts": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "logarithms": {
+          "attempts": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "number_problems": {
+          "attempts": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "percent_profit": {
+          "attempts": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "polynomials_quadratics": {
+          "attempts": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "sequences": {
+          "attempts": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "trigonometry": {
+          "attempts": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "attempts": 8,
+          "correct": 5,
+          "accuracy": 0.625
+        },
+        "hard": {
+          "attempts": 18,
+          "correct": 10,
+          "accuracy": 0.5555555555555556
+        },
+        "medium": {
+          "attempts": 22,
+          "correct": 16,
+          "accuracy": 0.7272727272727273
+        }
+      },
+      "median_ms": 6586.947386000247,
+      "p95_ms": 15943.737858900204
+    }
+  ]
+}

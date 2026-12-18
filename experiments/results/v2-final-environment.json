@@ -1,0 +1,136 @@
+{
+  "checked_at": "2026-12-01T16:02:05.236342+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "gpus": [
+    "NVIDIA GeForce RTX 5090, 32607 MiB, 621.01"
+  ],
+  "ollama_url": "http://127.0.0.1:11434",
+  "ollama_version": "0.40.17",
+  "model_digests": {
+    "qwen2.5:7b": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "llama3.1:8b": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+    "qwen3:8b": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "gemma3:4b": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+    "mistral:7b": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf"
+  },
+  "loaded_models": {
+    "qwen2.5:7b": {
+      "size": 4755397016,
+      "size_vram": 4755397016,
+      "context_length": 4096
+    },
+    "llama3.1:8b": {
+      "size": 5280104447,
+      "size_vram": 5280104447,
+      "context_length": 4096
+    },
+    "qwen3:8b": {
+      "size": 5586592726,
+      "size_vram": 5586592726,
+      "context_length": 4096
+    },
+    "gemma3:4b": {
+      "size": 2882482994,
+      "size_vram": 2882482994,
+      "context_length": 4096
+    },
+    "mistral:7b": {
+      "size": 4959271648,
+      "size_vram": 4959271648,
+      "context_length": 4096
+    }
+  },
+  "checks": [
+    {
+      "name": "Ollama",
+      "ok": true,
+      "detail": "sürüm 0.40.17",
+      "blocking": true
+    },
+    {
+      "name": "Ollama sürümü",
+      "ok": false,
+      "detail": "0.40.17, ön deneme 0.40.16",
+      "blocking": false
+    },
+    {
+      "name": "digest qwen2.5:7b",
+      "ok": true,
+      "detail": "845dbda0ea48… (ön deneme 845dbda0ea48…)",
+      "blocking": true
+    },
+    {
+      "name": "digest llama3.1:8b",
+      "ok": true,
+      "detail": "46e0c10c039e… (ön deneme 46e0c10c039e…)",
+      "blocking": true
+    },
+    {
+      "name": "digest qwen3:8b",
+      "ok": true,
+      "detail": "500a1f067a9f… (ön deneme 500a1f067a9f…)",
+      "blocking": true
+    },
+    {
+      "name": "digest gemma3:4b",
+      "ok": true,
+      "detail": "68ceab7e468a… (ön deneme 68ceab7e468a…)",
+      "blocking": true
+    },
+    {
+      "name": "digest mistral:7b",
+      "ok": true,
+      "detail": "6577803aa9a0… (ön deneme 6577803aa9a0…)",
+      "blocking": true
+    },
+    {
+      "name": "BMU_OLLAMA_MODELS",
+      "ok": true,
+      "detail": "5 model tanımlı",
+      "blocking": true
+    },
+    {
+      "name": "meb-yks dosyası",
+      "ok": true,
+      "detail": "SHA-256 depodakiyle aynı",
+      "blocking": true
+    },
+    {
+      "name": "meb-yks 1.0.0",
+      "ok": true,
+      "detail": "996 soru, SHA-256 dosyayla aynı",
+      "blocking": true
+    },
+    {
+      "name": "yükleme qwen2.5:7b",
+      "ok": true,
+      "detail": "4.43/4.43 GiB GPU'da, bağlam 4096",
+      "blocking": true
+    },
+    {
+      "name": "yükleme llama3.1:8b",
+      "ok": true,
+      "detail": "4.92/4.92 GiB GPU'da, bağlam 4096",
+      "blocking": true
+    },
+    {
+      "name": "yükleme qwen3:8b",
+      "ok": true,
+      "detail": "5.20/5.20 GiB GPU'da, bağlam 4096",
+      "blocking": true
+    },
+    {
+      "name": "yükleme gemma3:4b",
+      "ok": true,
+      "detail": "2.68/2.68 GiB GPU'da, bağlam 4096",
+      "blocking": true
+    },
+    {
+      "name": "yükleme mistral:7b",
+      "ok": true,
+      "detail": "4.62/4.62 GiB GPU'da, bağlam 4096",
+      "blocking": true
+    }
+  ],
+  "ready": true
+}

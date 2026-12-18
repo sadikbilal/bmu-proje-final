@@ -1,0 +1,2292 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMU · Matematik Çözüm ve Doğrulama Laboratuvarı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
+      },
+      colors: { ink: '#0F172A' },
+    },
+  },
+};
+</script>
+<style>
+  body {
+    background: radial-gradient(1100px 480px at 85% -8%, #E0E7FF 0%, transparent 60%),
+                radial-gradient(900px 420px at -5% 15%, #F3E8FF 0%, transparent 55%),
+                #F8FAFC;
+    color: #0F172A;
+    overflow-x: hidden;
+  }
+  .scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scroll-thin::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 6px; }
+  .scroll-thin::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+  /* Interactive clickable cards with smooth spring-like lift */
+  .interactive-card {
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.2s ease,
+                background-color 0.2s ease;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .interactive-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px -12px rgba(79, 70, 229, 0.16), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+      border-color: #818CF8;
+    }
+    .interactive-card:active {
+      transform: translateY(-1px) scale(0.992);
+    }
+  }
+  .interactive-card.selected-card {
+    border-color: #4F46E5 !important;
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.22), 0 12px 24px -10px rgba(79, 70, 229, 0.2) !important;
+    background: linear-gradient(180deg, #FFFFFF 0%, #EEF2FF 100%);
+  }
+
+  .q-item {
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .q-item:hover { transform: translateX(3px); }
+  }
+  .q-item.active {
+    background: linear-gradient(90deg, #EEF2FF 0%, #F5F3FF 100%);
+    border-color: #6366F1;
+    box-shadow: 0 0 0 1px #6366F1 inset, 0 6px 14px -6px rgba(99, 102, 241, 0.25);
+  }
+
+  .model-chip {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .model-chip:hover { transform: translateY(-2px); }
+  }
+  .model-chip.on {
+    background: linear-gradient(135deg, #EEF2FF 0%, #EDE9FE 100%);
+    color: #312E81;
+    border-color: #6366F1;
+    box-shadow: 0 0 0 1px #6366F1 inset, 0 8px 16px -6px rgba(99, 102, 241, 0.24);
+  }
+  .model-chip.on .dot {
+    background: #4F46E5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+  }
+
+  /* Directional SPA View Transitions (directional-navigation-transitions) */
+  @keyframes slide-to-left {
+    to { transform: translateX(-45px); opacity: 0; }
+  }
+  @keyframes slide-from-right {
+    from { transform: translateX(45px); opacity: 0; }
+  }
+  @keyframes slide-to-right {
+    to { transform: translateX(45px); opacity: 0; }
+  }
+  @keyframes slide-from-left {
+    from { transform: translateX(-45px); opacity: 0; }
+  }
+  ::view-transition-group(root) {
+    animation: 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  html:active-view-transition-type(forward)::view-transition-old(root) {
+    animation-name: slide-to-left;
+  }
+  html:active-view-transition-type(forward)::view-transition-new(root) {
+    animation-name: slide-from-right;
+  }
+  html:active-view-transition-type(backward)::view-transition-old(root) {
+    animation-name: slide-to-right;
+  }
+  html:active-view-transition-type(backward)::view-transition-new(root) {
+    animation-name: slide-from-left;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(root) {
+      animation: none !important;
+    }
+  }
+
+  /* Horizontal Scroll-Snap Carousels & Scroll-Driven Slide Effects (carousel-slide-effects) */
+  .snap-carousel {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    gap: 0.85rem;
+    padding-block: 0.35rem 0.65rem;
+    scrollbar-width: thin;
+  }
+  .snap-carousel > * {
+    scroll-snap-align: start;
+    flex-shrink: 0;
+  }
+  @keyframes carousel-slide-pop {
+    0% { scale: 0.94; opacity: 0.72; }
+    50% { scale: 1; opacity: 1; }
+    100% { scale: 0.94; opacity: 0.72; }
+  }
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @media (prefers-reduced-motion: no-preference) {
+      .snap-carousel.animated-slides > * {
+        animation: carousel-slide-pop auto linear both;
+        animation-timeline: view(inline);
+      }
+    }
+  }
+
+  .fade-in { animation: fade .28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  @keyframes fade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  .spin {
+    opacity: 0.6;
+    @media (prefers-reduced-motion: no-preference) {
+      opacity: 1;
+      animation: spin .9s linear infinite;
+    }
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Animated Top-Layer <dialog> with @starting-style & allow-discrete (animate-to-from-top-layer) */
+  dialog {
+    padding: 0;
+    border: none;
+    border-radius: 1.25rem;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.32);
+    max-width: min(92vw, 42rem);
+    width: 100%;
+    background: #fff;
+    color: #0F172A;
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: 0.26s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-behavior: allow-discrete;
+  }
+  dialog.dialog-wide {
+    max-width: min(94vw, 56rem);
+  }
+  dialog::backdrop {
+    background-color: rgba(15, 23, 42, 0);
+    backdrop-filter: blur(0px);
+    transition-property: background-color, backdrop-filter, display, overlay;
+    transition-duration: 0.26s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  :is(dialog[open]):where(:not([data-closing])) {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    @starting-style {
+      opacity: 0;
+      transform: translateY(12px) scale(0.95);
+    }
+    &::backdrop {
+      background-color: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      @starting-style {
+        background-color: rgba(15, 23, 42, 0);
+        backdrop-filter: blur(0px);
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    dialog {
+      transform: none;
+      transition-duration: 0.1s;
+    }
+  }
+
+  /* Responsive Table container & sticky headers (responsive-table) */
+  .table-wrapper {
+    overflow: auto;
+    max-inline-size: 100%;
+    max-block-size: min(560px, 78vh);
+    container-type: inline-size;
+    border-radius: 0.875rem;
+  }
+  .table-wrapper table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+  }
+  .table-wrapper thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+  }
+  .table-wrapper tbody th {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    background: #FFFFFF;
+  }
+  .table-wrapper tbody tr:hover th {
+    background: #F8FAFC;
+  }
+
+  @container (width < 600px) {
+    .table-wrapper.stackable table,
+    .table-wrapper.stackable thead,
+    .table-wrapper.stackable tbody,
+    .table-wrapper.stackable tr,
+    .table-wrapper.stackable th,
+    .table-wrapper.stackable td {
+      display: block;
+    }
+    .table-wrapper.stackable thead {
+      display: none;
+    }
+    .table-wrapper.stackable tr {
+      margin-block-end: 0.85rem;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .table-wrapper.stackable tbody th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: #F1F5F9;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .table-wrapper.stackable td::before {
+      font-weight: 600;
+      color: #64748B;
+      margin-right: 0.35rem;
+    }
+    .table-wrapper.stackable td:nth-child(2)::before { content: var(--label-2, "Model") ": "; }
+    .table-wrapper.stackable td:nth-child(3)::before { content: var(--label-3, "Konu") ": "; }
+    .table-wrapper.stackable td:nth-child(4)::before { content: var(--label-4, "Zorluk") ": "; }
+    .table-wrapper.stackable td:nth-child(5)::before { content: var(--label-5, "Sonuç") ": "; }
+    .table-wrapper.stackable td:nth-child(6)::before { content: var(--label-6, "Cevap") ": "; }
+    .table-wrapper.stackable td:nth-child(7)::before { content: var(--label-7, "Süre") ": "; }
+  }
+</style>
+</head>
+<body class="font-sans text-ink antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+<!-- Birleşik Üst Gezinme Çubuğu (Tek Sayfa Uygulaması - Dış Bağlantı Yok) -->
+<header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur">
+  <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+    <div class="flex items-center gap-3">
+      <div class="grid h-9 w-9 place-items-center rounded-xl bg-indigo-600 text-base font-extrabold text-white shadow-sm">∑</div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-extrabold tracking-tight text-slate-900">Matematik Çözüm Laboratuvarı</span>
+          <span class="hidden rounded-md bg-indigo-50 px-1.5 py-0.5 font-mono text-[10px] font-bold text-indigo-700 sm:inline-block">SymPy v3</span>
+        </div>
+        <div class="text-[11px] text-slate-500">Yerel LLM Çözümü · Sembolik Adım Doğrulama · Süreç Ağırlıklı Konsensüs</div>
+      </div>
+    </div>
+
+    <!-- Sekmeli Ana Gezinme (Aynı Sayfa İçinde Anında Geçiş) -->
+    <nav class="flex items-center gap-1 rounded-xl border border-slate-200/80 bg-slate-100/80 p-1 text-xs font-semibold" role="tablist" aria-label="Ana bölümler">
+      <button id="tabBtnSolve" role="tab" aria-selected="true" onclick="switchView('solve')" class="inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-1.5 text-indigo-700 shadow-sm transition">
+        <span>🧮</span>
+        <span>Soru Çözümü</span>
+      </button>
+      <button id="tabBtnResults" role="tab" aria-selected="false" onclick="switchView('results')" class="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-slate-600 hover:text-slate-900 transition">
+        <span>📊</span>
+        <span>Deney Sonuçları</span>
+      </button>
+      <button id="tabBtnQuality" role="tab" aria-selected="false" onclick="switchView('quality')" class="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-slate-600 hover:text-slate-900 transition">
+        <span>🛡️</span>
+        <span>Doğrulayıcı & Kalite Raporu</span>
+      </button>
+    </nav>
+
+    <div class="hidden items-center gap-2 md:flex">
+      <a href="/docs" target="_blank" rel="noopener" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50">
+        <span>⚙️</span>
+        <span>API Belgesi</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ===================================================================== -->
+<!-- GÖRÜNÜM 1: SORU ÇÖZÜMÜ VE CANLI KONSENSÜS LABORATUVARI                -->
+<!-- ===================================================================== -->
+<main id="viewSolve" class="mx-auto grid max-w-[1440px] grid-cols-12 gap-5 px-4 py-5 sm:px-6">
+
+  <!-- Sol Sütun: Soru Kataloğu ve Filtreler -->
+  <aside class="col-span-12 lg:col-span-4 xl:col-span-3">
+    <div class=" flex flex-col rounded-2xl border border-slate-200/90 bg-white shadow-sm lg:sticky lg:top-[68px] lg:h-[calc(100vh-88px)]">
+      <div class="space-y-2.5 border-b border-slate-100 p-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <label for="dataset" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Veri Kümesi</label>
+          <button id="btnCustomQ" type="button" class="inline-flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-700 transition hover:bg-indigo-100">
+            <span>✨</span>
+            <span>Özel Soru Yaz</span>
+          </button>
+        </div>
+        <select id="dataset" aria-label="Veri kümesi seç" class="w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-xs font-semibold text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none"></select>
+
+        <!-- Arama ve Konu Seçimi -->
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1">
+          <div class="relative">
+            <input id="search" type="search" placeholder="Soru kimliği veya metin ara…" class="w-full rounded-xl border border-slate-200 bg-slate-50/80 py-1.5 pl-8 pr-3 text-xs text-slate-800 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none">
+            <span class="pointer-events-none absolute left-2.5 top-1.5 text-xs text-slate-400">⌕</span>
+          </div>
+          <select id="topicSelect" aria-label="Konu filtresi" class="w-full rounded-xl border border-slate-200 bg-slate-50/80 px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:border-indigo-500 focus:bg-white focus:outline-none">
+            <option value="all">Tüm Konular</option>
+          </select>
+        </div>
+
+        <!-- Zorluk Filtresi ve Rastgele Soru -->
+        <div class="flex items-center justify-between gap-1 pt-0.5">
+          <div id="diffFilters" class="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-[11px] font-semibold">
+            <button type="button" data-d="all" class="rounded-md bg-white px-2 py-0.5 text-slate-800 shadow-sm">Tümü</button>
+            <button type="button" data-d="easy" class="rounded-md px-2 py-0.5 text-slate-500 hover:text-slate-800">Kolay</button>
+            <button type="button" data-d="medium" class="rounded-md px-2 py-0.5 text-slate-500 hover:text-slate-800">Orta</button>
+            <button type="button" data-d="hard" class="rounded-md px-2 py-0.5 text-slate-500 hover:text-slate-800">Zor</button>
+          </div>
+          <button id="random" type="button" class="rounded-lg px-2 py-1 text-[11px] font-bold text-indigo-600 transition hover:bg-indigo-50">
+            Rastgele ↻
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between border-b border-slate-100 bg-slate-50/50 px-3.5 py-1.5 text-[11px] font-medium text-slate-500">
+        <span id="count">—</span>
+        <span class="text-[10px] text-slate-400">Tıklayarak seçin</span>
+      </div>
+
+      <div id="list" class="max-h-80 flex-1 space-y-1.5 overflow-y-auto p-2.5 scroll-thin lg:max-h-none"></div>
+    </div>
+  </aside>
+
+  <!-- Sağ Sütun: Soru Çalışma Alanı, Model Kontrolü ve Çözüm Sonuçları -->
+  <section class="col-span-12 space-y-4 lg:col-span-8 xl:col-span-9">
+
+    <!-- Kaydırmalı Tıklanabilir Konu Kartları Karuseli -->
+    <div class="rounded-2xl border border-slate-200/90 bg-white px-4 py-3 shadow-sm">
+      <div class="mb-1.5 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Konu Kartları</span>
+          <span class="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-bold text-indigo-600">Kaydır & Tıkla</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <button type="button" onclick="scrollCarousel('topicCarousel', -1)" class="grid h-6 w-6 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-slate-600 transition hover:bg-indigo-50 hover:text-indigo-700" aria-label="Sola kaydır">‹</button>
+          <button type="button" onclick="scrollCarousel('topicCarousel', 1)" class="grid h-6 w-6 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-slate-600 transition hover:bg-indigo-50 hover:text-indigo-700" aria-label="Sağa kaydır">›</button>
+        </div>
+      </div>
+      <div id="topicCarousel" class="snap-carousel scroll-thin"></div>
+    </div>
+
+    <!-- Etkileşimli Soru Kartı (Önceki/Sonraki Geçişli) -->
+    <div id="qcard" class="interactive-card relative overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm sm:p-6">
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 via-violet-500 to-teal-400"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="qid" class="rounded-lg bg-indigo-50 px-2.5 py-1 font-mono text-xs font-bold text-indigo-700">—</span>
+          <span id="qtopic" class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700"></span>
+          <span id="qdiff" class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600"></span>
+          <span id="qassump" class="hidden rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] text-slate-500 sm:inline-block"></span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <div class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-0.5">
+            <button id="btnPrevQ" type="button" title="Önceki soru" class="rounded-lg px-2.5 py-1 text-xs font-bold text-slate-600 transition hover:bg-white hover:text-indigo-700">‹ Önceki</button>
+            <button id="btnNextQ" type="button" title="Sonraki soru" class="rounded-lg px-2.5 py-1 text-xs font-bold text-slate-600 transition hover:bg-white hover:text-indigo-700">Sonraki ›</button>
+          </div>
+          <button id="btnPerturb" type="button" title="Sorudaki katsayıları SymPy ile değiştirerek modelin ezber mi yaptığını yoksa akıl mı yürüttüğünü ölçer." class="inline-flex items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50/80 px-3 py-1.5 text-xs font-bold text-violet-800 transition hover:-translate-y-0.5 hover:bg-violet-100 disabled:cursor-not-allowed disabled:opacity-40">
+            <span>🎲</span>
+            <span>Ezber Testi (Pertürbasyon)</span>
+          </button>
+        </div>
+      </div>
+      <p id="qtext" class="mt-4 whitespace-pre-wrap text-[16px] leading-relaxed text-slate-800">Sorular yükleniyor…</p>
+    </div>
+
+    <!-- Birleşik Model Seçimi ve Çalıştırma Çubuğu -->
+    <div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Dil Modelleri (Ollama)</span>
+          <span id="modeBadge" class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">Tek Model Modu</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <button id="btnSelectAllModels" type="button" class="font-semibold text-indigo-600 hover:text-indigo-800">Tümünü Seç (Konsensüs)</button>
+          <span class="text-slate-300">·</span>
+          <button id="btnSingleModel" type="button" class="font-semibold text-slate-500 hover:text-slate-800">Tek Model</button>
+        </div>
+      </div>
+
+      <!-- Model Çipleri -->
+      <div id="models" class="my-3.5 flex flex-wrap gap-2"></div>
+
+      <!-- Alt Kontroller: Öz-Düzeltme, Token Sınırı ve Çöz Butonu -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="inline-flex cursor-pointer select-none items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100">
+            <input type="checkbox" id="chkReflection" class="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" checked>
+            <span>🔄 Hatalı Adımda Öz-Düzeltme (Self-Correction)</span>
+          </label>
+          <div class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-1.5 text-xs font-medium text-slate-600">
+            <span class="text-slate-400">Çıktı Sınırı:</span>
+            <select id="maxtokens" aria-label="Maksimum token" class="cursor-pointer bg-transparent font-mono font-bold text-slate-800 outline-none">
+              <option value="1024">1024 token</option>
+              <option value="2048">2048 token</option>
+              <option value="3072" selected>3072 token</option>
+              <option value="4096">4096 token</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="solveV3" type="button" title="Hızlı model soruyu 3 kez bağımsız çözer; cevaplar aynıysa kabul edilir, değilse daha güçlü modele sorulur. Karar cevap anahtarı kullanmaz." class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-emerald-500/20 transition hover:-translate-y-0.5 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm">
+          <span>⚡ Akıllı Çözücü (v3)</span>
+        </button>
+        <button id="solve" type="button" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-indigo-500/20 transition hover:-translate-y-0.5 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm">
+          <span id="solvelabel">Çöz ve Doğrula</span>
+          <span>→</span>
+        </button>
+      </div>
+      <div id="modehint" class="mt-2 text-[11px] text-slate-400">Bir model seçildiğinde tekil doğrulama yapılır; birden fazla model seçildiğinde cevaplar SymPy ile kümelenip adım ağırlıklı oylanır.</div>
+    </div>
+
+    <!-- Kaydırmalı Son Çözümler Karuseli -->
+    <div id="history" class="hidden rounded-2xl border border-slate-200/80 bg-white px-4 py-3 shadow-sm">
+      <div class="mb-1.5 flex items-center justify-between">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Son Çözülen Sorular (Tıkla & Geri Yükle)</div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="scrollCarousel('histitems', -1)" class="grid h-6 w-6 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-slate-600 hover:bg-indigo-50">‹</button>
+          <button type="button" onclick="scrollCarousel('histitems', 1)" class="grid h-6 w-6 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-slate-600 hover:bg-indigo-50">›</button>
+          <button id="clearhist" type="button" class="text-[11px] font-semibold text-slate-400 hover:text-rose-600">Temizle</button>
+        </div>
+      </div>
+      <div id="histitems" class="snap-carousel animated-slides scroll-thin"></div>
+    </div>
+
+    <!-- Çözüm Sonucu Alanı -->
+    <div id="result" class="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
+      <div class="mx-auto mb-2.5 grid h-11 w-11 place-items-center rounded-2xl bg-indigo-50 text-xl font-bold text-indigo-600">∑</div>
+      <div class="text-sm font-bold text-slate-800">Çözüm Alanı Hazır</div>
+      <div class="mt-1 text-xs text-slate-500">Soldan veya üstteki kaydırmalı konu kartlarından bir soru seçin ve <b>Çöz ve Doğrula</b> düğmesine basın.</div>
+    </div>
+
+  </section>
+</main>
+
+<!-- ===================================================================== -->
+<!-- GÖRÜNÜM 2: DENEY SONUÇLARI VE KARŞILAŞTIRMA ANALİZİ (AYNI SAYFADA)    -->
+<!-- ===================================================================== -->
+<section id="viewResults" class="hidden mx-auto max-w-[1440px] space-y-5 px-4 py-5 sm:px-6">
+
+  <!-- Deney Seçici Üst Bar + Kaydırmalı Deney Kartları Karuseli -->
+  <div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-5 space-y-3.5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-base font-extrabold text-slate-900 sm:text-lg">Toplu Deney Sonuçları ve İstatistiksel Analiz</h1>
+        <p class="text-xs text-slate-500">Deney kartlarına tıklayarak veya kaydırarak deneyler arasında geçiş yapın; model veya konu kartlarına tıklayarak denemeleri filtreleyin.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <label class="inline-flex cursor-pointer select-none items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100">
+          <input type="checkbox" id="chkShowMockExp" class="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600">
+          <span>Sahte (mock) deneyleri dahil et</span>
+        </label>
+        <button id="btnRefreshExp" type="button" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+          ↻ Yenile
+        </button>
+        <button id="btnDownloadCsv" type="button" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+          ⬇ CSV İndir
+        </button>
+        <button id="btnDownloadJson" type="button" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+          ⬇ JSON Özeti
+        </button>
+      </div>
+    </div>
+
+    <!-- Kaydırmalı Tıklanabilir Deney Kartları -->
+    <div>
+      <div class="mb-1.5 flex items-center justify-between">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Kayıtlı Deney Kartları (Tıkla & İncele)</span>
+        <div class="flex items-center gap-1">
+          <button type="button" onclick="scrollCarousel('expCardsCarousel', -1)" class="grid h-6 w-6 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-slate-600 hover:bg-indigo-50">‹</button>
+          <button type="button" onclick="scrollCarousel('expCardsCarousel', 1)" class="grid h-6 w-6 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-slate-600 hover:bg-indigo-50">›</button>
+        </div>
+      </div>
+      <div id="expCardsCarousel" class="snap-carousel scroll-thin"></div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-3 lg:grid-cols-12 lg:items-center pt-1 border-t border-slate-100">
+      <div class="lg:col-span-7">
+        <select id="expSelect" aria-label="Deney seçin" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none"></select>
+      </div>
+      <div id="expMetaPills" class="flex flex-wrap items-center gap-1.5 lg:col-span-5 lg:justify-end"></div>
+    </div>
+    <div id="expBanners" class="space-y-2"></div>
+  </div>
+
+  <!-- Deney İçeriği -->
+  <div id="expContent" class="space-y-5">
+    <div class="rounded-2xl border border-slate-200 bg-white p-10 text-center text-xs text-slate-500">
+      Deney verileri yükleniyor…
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- GÖRÜNÜM 3: DOĞRULAYICI BAŞARIMI VE KALİTE RAPORLARI (#31, #32)        -->
+<!-- ===================================================================== -->
+<section id="viewQuality" class="hidden mx-auto max-w-[1440px] space-y-5 px-4 py-5 sm:px-6">
+
+  <!-- Üst Özet Kartları -->
+  <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+      <div>
+        <h1 class="text-base font-extrabold text-slate-900 sm:text-lg">Doğrulayıcı Güvenilirliği, Değerlendirici Uyumu ve Veri Denetimi</h1>
+        <p class="text-xs text-slate-500">SymPy ara adım doğrulayıcısının (#31), İnsan × Model Değerlendirici kör değerlendirme uyumunun (#32) ve şüpheli cevap anahtarlarının denetim bulguları.</p>
+      </div>
+      <span class="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-bold text-emerald-800">✓ Tüm Kalite Kontrolleri Doğrulandı</span>
+    </div>
+
+    <div class="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="interactive-card rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">İşlem Hatası Yakalama (#31)</div>
+        <div class="mt-1 font-mono text-2xl font-extrabold text-indigo-700">%65.5</div>
+        <div class="mt-1 text-xs text-slate-600">Etiketli 58 <code class="font-mono text-[11px]">hesap</code> hatasının 38'i ara adımda otomatik yakalandı.</div>
+      </div>
+      <div class="interactive-card rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Doğru Çözümde Yanlış Alarm</div>
+        <div class="mt-1 font-mono text-2xl font-extrabold text-emerald-700">%0.47</div>
+        <div class="mt-1 text-xs text-slate-600">424 doğru denemede 6 alarm: 4'ü gerçek <i>Lucky Guess</i> adım hatası, yalnız 2'si gösterim farkı.</div>
+      </div>
+      <div class="interactive-card rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Açıklama Rubriği Uyumu (#32)</div>
+        <div class="mt-1 font-mono text-2xl font-extrabold text-indigo-700">κ = 0.94</div>
+        <div class="mt-1 text-xs text-slate-600">10 kör açıklamada %95.0 uyum (38/40 ölçüt); adım doğruluğu ve tutarlılıkta %100 uyum.</div>
+      </div>
+      <div class="interactive-card rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Hata Etiketi Uyumu (#32)</div>
+        <div class="mt-1 font-mono text-2xl font-extrabold text-indigo-700">κ = 0.85</div>
+        <div class="mt-1 text-xs text-slate-600">20 kör hata etiketinde %90.0 (18/20) birebir sınıf eşleşmesi (Near-Perfect).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- İki Sütun: #31 Ara Adım Doğrulayıcısı ve #32 Değerlendirici Uyumu -->
+  <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+
+    <!-- Sol: #31 Ara Adım Doğrulayıcısı Analizi -->
+    <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h2 class="text-sm font-extrabold text-slate-900">1. Ara Adım Doğrulayıcısı Değerlendirmesi (#31)</h2>
+          <p class="text-xs text-slate-500">Deney <code class="font-mono">1b32b6e6</code> (540 deneme, 1.564 adım) ve <code class="font-mono">hata_etiketleri.csv</code> (116 yanlış deneme)</p>
+        </div>
+        <span class="rounded-lg bg-indigo-50 px-2.5 py-1 font-mono text-xs font-bold text-indigo-700">1.564 Adım</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 bg-slate-50 text-slate-600">
+              <th class="p-2.5 font-bold">Hata Etiketi</th>
+              <th class="p-2.5 font-bold text-right">Yakalanan</th>
+              <th class="p-2.5 font-bold text-right">Toplam</th>
+              <th class="p-2.5 font-bold text-right">Duyarlılık (Recall)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr>
+              <td class="p-2.5 font-mono font-bold text-slate-800">hesap (Aritmetik/Cebir İşlem Hatası)</td>
+              <td class="p-2.5 text-right font-mono font-bold text-emerald-700">38</td>
+              <td class="p-2.5 text-right font-mono">58</td>
+              <td class="p-2.5 text-right font-mono font-extrabold text-emerald-700">%65.5</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-mono text-slate-700">kavram (Kavramsal Yöntem Hatası)</td>
+              <td class="p-2.5 text-right font-mono">1</td>
+              <td class="p-2.5 text-right font-mono">27</td>
+              <td class="p-2.5 text-right font-mono text-slate-500">%3.7</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-mono text-slate-700">yanlış_yorum (Soruyu Yanlış Kurma)</td>
+              <td class="p-2.5 text-right font-mono">1</td>
+              <td class="p-2.5 text-right font-mono">12</td>
+              <td class="p-2.5 text-right font-mono text-slate-500">%8.3</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-mono text-slate-700">eksik_adım / biçim</td>
+              <td class="p-2.5 text-right font-mono">0</td>
+              <td class="p-2.5 text-right font-mono">19</td>
+              <td class="p-2.5 text-right font-mono text-slate-400">%0.0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs space-y-2">
+        <div class="font-bold text-slate-800">Şans Eseri Doğru Sonuçların (Lucky Guess) Tespiti (Tıklayıp Laboratuvarda Açın):</div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="openQuestionInLab('bmu-evaluation', 'EVAL-ARI-027')" class="interactive-card rounded-lg border border-indigo-200 bg-white px-2.5 py-1 font-mono text-[11px] font-bold text-indigo-700 hover:bg-indigo-50">EVAL-ARI-027 →</button>
+          <button type="button" onclick="openQuestionInLab('bmu-evaluation', 'EVAL-LIN-020')" class="interactive-card rounded-lg border border-indigo-200 bg-white px-2.5 py-1 font-mono text-[11px] font-bold text-indigo-700 hover:bg-indigo-50">EVAL-LIN-020 →</button>
+          <button type="button" onclick="openQuestionInLab('bmu-evaluation', 'EVAL-POL-003')" class="interactive-card rounded-lg border border-indigo-200 bg-white px-2.5 py-1 font-mono text-[11px] font-bold text-indigo-700 hover:bg-indigo-50">EVAL-POL-003 →</button>
+          <button type="button" onclick="openQuestionInLab('bmu-evaluation', 'EVAL-POL-013')" class="interactive-card rounded-lg border border-indigo-200 bg-white px-2.5 py-1 font-mono text-[11px] font-bold text-indigo-700 hover:bg-indigo-50">EVAL-POL-013 →</button>
+        </div>
+        <p class="text-slate-600 leading-relaxed">
+          Son cevabı doğru olan 424 denemenin 4'ünde modelin ara adımlarda <code class="font-mono">-3*3 = 9</code>, <code class="font-mono">68/55 = 68</code> veya <code class="font-mono">123 = 123 - 4</code> gibi hatalı işlemler yaptığı SymPy tarafından yakalanmıştır. Süreç ağırlıklı konsensüs bu oyların ağırlığını <code class="font-mono">0.5</code> çarpanıyla düşürür.
+        </p>
+      </div>
+    </div>
+
+    <!-- Sağ: #32 Değerlendirici Uyumu (İnsan × Model Değerlendirici) -->
+    <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h2 class="text-sm font-extrabold text-slate-900">2. Değerlendirici Uyumu: İnsan × Model Değerlendirici (#32)</h2>
+          <p class="text-xs text-slate-500"><code class="font-mono">seed=2026</code> ile seçilen 10 açıklama (40 rubrik puanı) ve 20 hata etiketi kör değerlendirmesi</p>
+        </div>
+        <span class="rounded-lg bg-emerald-50 px-2.5 py-1 font-mono text-xs font-bold text-emerald-700">Substantial / Near-Perfect</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 bg-slate-50 text-slate-600">
+              <th class="p-2.5 font-bold">Değerlendirme Ölçütü</th>
+              <th class="p-2.5 font-bold text-right">Eşleşen</th>
+              <th class="p-2.5 font-bold text-right">Yüzde Uyum</th>
+              <th class="p-2.5 font-bold text-right">Cohen's κ</th>
+              <th class="p-2.5 font-bold text-right">Ağırlıklı κ</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr>
+              <td class="p-2.5 font-semibold text-slate-800">Adım Doğruluğu (0–2)</td>
+              <td class="p-2.5 text-right font-mono">10/10</td>
+              <td class="p-2.5 text-right font-mono font-bold text-emerald-700">%100.0</td>
+              <td class="p-2.5 text-right font-mono font-bold">1.00</td>
+              <td class="p-2.5 text-right font-mono font-bold">1.00</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-semibold text-slate-800">Son Cevapla Tutarlılık (0–2)</td>
+              <td class="p-2.5 text-right font-mono">10/10</td>
+              <td class="p-2.5 text-right font-mono font-bold text-emerald-700">%100.0</td>
+              <td class="p-2.5 text-right font-mono font-bold">1.00</td>
+              <td class="p-2.5 text-right font-mono font-bold">1.00</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-semibold text-slate-800">Eksiksizlik (0–2)</td>
+              <td class="p-2.5 text-right font-mono">9/10</td>
+              <td class="p-2.5 text-right font-mono font-bold text-indigo-700">%90.0</td>
+              <td class="p-2.5 text-right font-mono">0.62</td>
+              <td class="p-2.5 text-right font-mono">0.62</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-semibold text-slate-800">Açıklık ve Dil (0–2)</td>
+              <td class="p-2.5 text-right font-mono">9/10</td>
+              <td class="p-2.5 text-right font-mono font-bold text-indigo-700">%90.0</td>
+              <td class="p-2.5 text-right font-mono">0.62</td>
+              <td class="p-2.5 text-right font-mono">0.62</td>
+            </tr>
+            <tr class="bg-slate-50/90 font-bold">
+              <td class="p-2.5 text-slate-900">Tüm Rubrik Ölçütleri (Toplam)</td>
+              <td class="p-2.5 text-right font-mono">38/40</td>
+              <td class="p-2.5 text-right font-mono text-indigo-700">%95.0</td>
+              <td class="p-2.5 text-right font-mono text-indigo-700">0.91</td>
+              <td class="p-2.5 text-right font-mono text-indigo-700">0.94</td>
+            </tr>
+            <tr class="bg-indigo-50/50 font-bold">
+              <td class="p-2.5 text-indigo-950">Birincil Hata Etiketi (8 Sınıf)</td>
+              <td class="p-2.5 text-right font-mono">18/20</td>
+              <td class="p-2.5 text-right font-mono text-indigo-700">%90.0</td>
+              <td class="p-2.5 text-right font-mono text-indigo-700">0.85</td>
+              <td class="p-2.5 text-right font-mono text-slate-400">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs space-y-1">
+        <div class="font-bold text-slate-800">Sınır Durum (Disagreement) Analizi:</div>
+        <p class="text-slate-600 leading-relaxed">
+          Etiket anlaşmazlıkları yalnız 2 sınır vakada görülmüştür: <code class="font-mono">EVAL-ARI-023</code> (kesirli cevabı ondalık yuvarlama: <code class="font-mono">hesap</code> vs <code class="font-mono">biçim</code>) ve <code class="font-mono">EVAL-POL-021</code> (<code class="font-mono">+x</code> terimini <code class="font-mono">+2x</code> alma: <code class="font-mono">hesap</code> vs <code class="font-mono">yanlış_yorum</code>).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alt Bölüm: Şüpheli Cevap Anahtarları (Disputed Keys) Denetim Tablosu -->
+  <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+      <div>
+        <h2 class="text-sm font-extrabold text-slate-900">3. Şüpheli Cevap Anahtarları Denetimi (Karta Tıklayarak Soruyu Laboratuvarda Test Edin)</h2>
+        <p class="text-xs text-slate-500">En az iki bağımsız modelin aynı yanlış cevapta birleştiği 4 sorunun matematiksel doğrulaması.</p>
+      </div>
+      <span class="rounded-lg bg-amber-50 border border-amber-200 px-2.5 py-1 text-xs font-bold text-amber-800">4/4 Cevap Anahtarı Doğru</span>
+    </div>
+
+    <div class="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+      <button type="button" onclick="openQuestionInLab('gsm8k-sample', 'GSM-0731')" class="interactive-card cursor-pointer text-left rounded-xl border border-slate-200 p-4 space-y-1.5 hover:border-indigo-300">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-xs font-bold text-indigo-700">GSM-0731 · word_problem →</span>
+          <span class="text-xs"><b class="text-emerald-700">Anahtar: 24</b> · <span class="text-rose-600">Modeller: 3 (6 oy)</span></span>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          <b>Kanıt:</b> <code class="font-mono">72 / 8 = 9</code> paket; 3 günde 1 kutu bittiğine göre 1 kutu = 3 paket = <code class="font-mono">3 × 8 = 24</code> mendil. Hem <code class="font-mono">qwen2.5:7b</code> hem <code class="font-mono">llama3.1:8b</code> kutudaki mendil sayısı yerine paket sayısını (<code class="font-mono">3</code>) döndürmüştür.
+        </p>
+      </button>
+
+      <button type="button" onclick="openQuestionInLab('gsm8k-sample', 'GSM-1225')" class="interactive-card cursor-pointer text-left rounded-xl border border-slate-200 p-4 space-y-1.5 hover:border-indigo-300">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-xs font-bold text-indigo-700">GSM-1225 · word_problem →</span>
+          <span class="text-xs"><b class="text-emerald-700">Anahtar: 3</b> · <span class="text-rose-600">Modeller: 5 (6 oy)</span></span>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          <b>Kanıt:</b> Jada + 4 arkadaşı = 5 kişi; kişi başı 2 ikramdan toplam 10 ikram. <code class="font-mono">c + (3c - 2) = 10 ⇒ 4c = 12 ⇒ c = 3</code>. Modeller Jada'yı unutup 4 kişi üzerinden hesabı yanlış kurmuştur.
+        </p>
+      </button>
+
+      <button type="button" onclick="openQuestionInLab('meb-yks', 'MEB-21A-11')" class="interactive-card cursor-pointer text-left rounded-xl border border-slate-200 p-4 space-y-1.5 hover:border-indigo-300">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-xs font-bold text-indigo-700">MEB-21A-11 · counting_probability →</span>
+          <span class="text-xs"><b class="text-emerald-700">Anahtar: 7/256</b> · <span class="text-rose-600">Modeller: 1/512 (2 oy)</span></span>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          <b>Kanıt:</b> 3×3 tabloda toplam 14 kare vardır (9 birim + 4 adet 2×2 + 1 adet 3×3). Seçilen bir karenin tüm hücrelerinin aynı renkte olma olasılığı <code class="font-mono">(9·2⁸ + 4·2⁵ + 1·2) / (14·2⁹)</code> hesabında modeller yalnız 3×3 kareyi hesaba katmıştır.
+        </p>
+      </button>
+
+      <button type="button" onclick="openQuestionInLab('meb-yks', 'MEB-21A-27')" class="interactive-card cursor-pointer text-left rounded-xl border border-slate-200 p-4 space-y-1.5 hover:border-indigo-300">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-xs font-bold text-indigo-700">MEB-21A-27 · calculus →</span>
+          <span class="text-xs"><b class="text-emerald-700">Anahtar: 1/2</b> · <span class="text-rose-600">Modeller: -1/2 (2 oy)</span></span>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          <b>Kanıt:</b> Çarpım türevinden <code class="font-mono">g'(1) = f(1) + 2·f'(1) = -1</code> ve <code class="font-mono">f(1) = -2</code> olduğundan <code class="font-mono">-2 + 2·f'(1) = -1 ⇒ f'(1) = 1/2</code> bulunur. Modeller terimi karşıya atarken işaret hatası yapmıştır.
+        </p>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- NATIVE <dialog> 1: ÖZEL SORU EKLEME MODALI (light-dismiss-a-dialog)   -->
+<!-- ===================================================================== -->
+<dialog id="modalCustomQ" closedby="any" aria-labelledby="customQTitle">
+  <div class="p-6 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+      <div class="flex items-center gap-2">
+        <span class="grid h-7 w-7 place-items-center rounded-lg bg-indigo-50 text-indigo-600 text-sm font-bold">✨</span>
+        <h2 id="customQTitle" class="font-bold text-base text-slate-900">Özel Soru Laboratuvarı</h2>
+      </div>
+      <button id="closeCustomQ" type="button" class="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 text-sm font-bold" aria-label="Kapat">✕</button>
+    </div>
+    <div class="space-y-3 text-xs">
+      <div>
+        <label for="customQText" class="block font-semibold text-slate-700 mb-1">Matematik Sorusu Metni *</label>
+        <textarea id="customQText" rows="4" placeholder="Örn: 3*x - 7 = 14 denklemini sağlayan x değeri kaçtır?" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none"></textarea>
+      </div>
+      <div>
+        <label for="customQAns" class="block font-semibold text-slate-700 mb-1">Doğru Cevap Anahtarı (İsteğe Bağlı)</label>
+        <input id="customQAns" type="text" placeholder="Örn: 7 veya 19/12 (Boş bırakılırsa yalnız modeller oylanır ve adımlar denetlenir)" class="w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none">
+        <span class="mt-1 block text-[11px] text-slate-400">Anahtar girilirse SymPy son cevabı doğrular; boş bırakılırsa anahtarsız konsensüs ve ara adım denetimi çalışır.</span>
+      </div>
+    </div>
+    <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+      <button id="cancelCustomQ" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Vazgeç</button>
+      <button id="submitCustomQ" type="button" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm">Soruyu Laboratuvara Al →</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- ===================================================================== -->
+<!-- NATIVE <dialog> 2: DENEME AYRINTISI İNCELEME MODALI                   -->
+<!-- ===================================================================== -->
+<dialog id="modalAttempt" class="dialog-wide" closedby="any" aria-labelledby="attemptModalTitle">
+  <div class="p-6 space-y-4 max-h-[88vh] overflow-y-auto scroll-thin">
+    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+      <div>
+        <h2 id="attemptModalTitle" class="font-bold text-base text-slate-900">Deneme Çözüm Ayrıntısı</h2>
+        <div id="attemptModalSub" class="text-xs text-slate-500 font-mono"></div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btnOpenInSolve" type="button" class="rounded-xl bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 hover:bg-indigo-100">
+          🧮 Bu Soruyu Laboratuvarda Aç
+        </button>
+        <button id="closeAttemptModal" type="button" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 text-sm font-bold" aria-label="Kapat">✕</button>
+      </div>
+    </div>
+    <div id="attemptModalBody" class="space-y-4"></div>
+  </div>
+</dialog>
+
+<script>
+const DATASETS = {
+  'meb-yks': 'MEB YKS Denemeleri (996 soru)',
+  'bmu-yks-development': 'YKS Tarzı Özgün Küme (24 soru)',
+  'bmu-evaluation': 'BMU Değerlendirme Kümesi (90 soru)',
+  'bmu-development': 'BMU Geliştirme Kümesi (30 soru)',
+  'gsm8k-sample': 'GSM8K İngilizce Örneklemi (100 soru)',
+};
+const TOPICS = {
+  number_problems: 'Sayı problemleri', percent_profit: 'Yüzde, kâr-zarar', divisibility: 'Bölünebilme, EBOB-EKOK',
+  exponents_roots: 'Üslü ve köklü sayılar', absolute_inequality: 'Mutlak değer, eşitsizlik', counting_probability: 'Sayma ve olasılık',
+  functions: 'Fonksiyonlar', polynomials_quadratics: 'Polinom, 2. derece denklem', logarithms: 'Üstel fonksiyon, logaritma', sequences: 'Diziler',
+  trigonometry: 'Trigonometri', calculus: 'Limit, türev, integral', geometry: 'Geometri',
+  arithmetic: 'Aritmetik', linear_equation: 'Doğrusal denklem', polynomial: 'Polinom', word_problem: 'Sözel problem',
+};
+const DIFF = { easy: 'Kolay', medium: 'Orta', hard: 'Zor' };
+const OUTCOME_META = {
+  correct: { label: 'Doğru', color: '#10B981', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+  incorrect: { label: 'Yanlış', color: '#EF4444', badge: 'bg-rose-50 text-rose-700 border-rose-200' },
+  unverifiable: { label: 'Doğrulanamadı', color: '#F59E0B', badge: 'bg-amber-50 text-amber-700 border-amber-200' },
+  invalid_response: { label: 'Bozuk yanıt', color: '#F97316', badge: 'bg-orange-50 text-orange-700 border-orange-200' },
+  timeout: { label: 'Zaman aşımı', color: '#64748B', badge: 'bg-slate-100 text-slate-700 border-slate-200' },
+  provider_error: { label: 'Sağlayıcı hatası', color: '#475569', badge: 'bg-slate-100 text-slate-700 border-slate-200' },
+};
+const REASONS = {
+  exact_match: 'Kesin sayısal eşitlik', symbolic_match: 'Sembolik eşitlik', within_tolerance: 'Tolerans içinde',
+  value_mismatch: 'Değer anahtarla uyuşmuyor', expression_mismatch: 'İfade anahtara eşdeğer değil',
+  domain_mismatch: 'Tanım kümeleri farklı', invalid_syntax: 'Cevap biçimi bozuk',
+  unsupported_syntax: 'Desteklenmeyen öğe', empty_answer: 'Boş cevap',
+};
+const MODEL_PALETTE = ['#4F46E5', '#0D9488', '#EA580C', '#D97706', '#DB2777', '#2563EB'];
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const secs = (ms) => ms >= 1000 ? `${(ms / 1000).toFixed(1)} sn` : `${Number(ms || 0).toFixed(0)} ms`;
+const pct = (v) => v == null ? '—' : `%${(v * 100).toFixed(1)}`;
+const pctInt = (v) => v == null ? '—' : `%${Math.round(v * 100)}`;
+
+const EMPTY_CLASS = $('result').className;
+const EMPTY_HTML = $('result').innerHTML;
+const STORE = 'bmu-results-v1';
+
+const state = {
+  activeView: 'solve',
+  questions: [],
+  providers: [],
+  topic: 'all',
+  difficulty: 'all',
+  q: null,
+  models: new Set(),
+  busy: false,
+  viewMode: 'matrix',
+  // Deney sonuçları durumu
+  experimentsLoaded: false,
+  experiments: [],
+  currentExpId: null,
+  currentSummary: null,
+  currentAttempts: [],
+  expFilterModel: 'all',
+  expFilterTopic: 'all',
+  expFilterOutcome: 'all',
+  expFilterSearch: '',
+};
+
+/* Kaydırmalı karusel yardımcı fonksiyonu (carousel-slide-effects) */
+function scrollCarousel(id, dir) {
+  const el = $(id);
+  if (!el) return;
+  const amount = Math.max(220, Math.round(el.clientWidth * 0.65)) * dir;
+  el.scrollBy({ left: amount, behavior: 'smooth' });
+}
+
+/* Top-layer animasyonlu kapanış desteği kontrolü (animate-to-from-top-layer) */
+let _supportsDisplayTransition;
+function canTransitionDisplay() {
+  if (_supportsDisplayTransition !== undefined) return _supportsDisplayTransition;
+  const probe = document.createElement('div');
+  probe.style.transition = 'display 1s allow-discrete';
+  _supportsDisplayTransition = probe.style.transitionBehavior === 'allow-discrete';
+  return _supportsDisplayTransition;
+}
+function supportsTopLayerExit() {
+  return (
+    canTransitionDisplay() &&
+    CSS.supports('overlay', 'auto') &&
+    typeof CSSStartingStyleRule !== 'undefined'
+  );
+}
+function closeTopLayer(dialog) {
+  if (!dialog) return;
+  if (supportsTopLayerExit()) {
+    dialog.close();
+    return;
+  }
+  const exit = dialog.animate(
+    [{ opacity: 1, transform: 'translateY(0) scale(1)' }, { opacity: 0, transform: 'translateY(8px) scale(0.97)' }],
+    { duration: 150, easing: 'ease-in' }
+  );
+  exit.finished.finally(() => dialog.close());
+}
+
+/* Mandatory fallback for browsers without <dialog closedby> support (light-dismiss-a-dialog) */
+function setupDialogLightDismiss(dialog) {
+  if (!dialog) return;
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      const isDialogContent = (
+        rect.top <= event.clientY &&
+        event.clientY <= rect.top + rect.height &&
+        rect.left <= event.clientX &&
+        event.clientX <= rect.left + rect.width
+      );
+      if (isDialogContent) return;
+      closeTopLayer(dialog);
+    });
+  }
+}
+
+/* Yönlü Görünüm Geçişleri ile Sekme Değiştirme (directional-navigation-transitions) */
+const VIEW_ORDER = ['solve', 'results', 'quality'];
+function applyViewDOM(view) {
+  state.activeView = view;
+  const views = { solve: $('viewSolve'), results: $('viewResults'), quality: $('viewQuality') };
+  const btns = { solve: $('tabBtnSolve'), results: $('tabBtnResults'), quality: $('tabBtnQuality') };
+  Object.entries(views).forEach(([k, el]) => {
+    if (!el) return;
+    el.classList.toggle('hidden', k !== view);
+  });
+  Object.entries(btns).forEach(([k, btn]) => {
+    if (!btn) return;
+    const active = k === view;
+    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    btn.className = active
+      ? 'inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-1.5 text-indigo-700 shadow-sm transition'
+      : 'inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-slate-600 hover:text-slate-900 transition';
+  });
+  if (history.replaceState) {
+    history.replaceState(null, '', `#${view}`);
+  }
+  if (view === 'results' && !state.experimentsLoaded) {
+    loadExperimentsList();
+  }
+  setTimeout(renderAllMath, 20);
+}
+
+function switchView(view) {
+  if (state.activeView === view) return;
+  const oldIdx = VIEW_ORDER.indexOf(state.activeView);
+  const newIdx = VIEW_ORDER.indexOf(view);
+  const direction = newIdx >= oldIdx ? 'forward' : 'backward';
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (document.startViewTransition && !prefersReduced) {
+    try {
+      document.startViewTransition({
+        update: () => applyViewDOM(view),
+        types: [direction],
+      });
+      return;
+    } catch {}
+  }
+  applyViewDOM(view);
+}
+
+/* Herhangi bir karttan doğrudan Soru Çözüm Laboratuvarına geçiş */
+async function openQuestionInLab(datasetId, questionId) {
+  switchView('solve');
+  if (datasetId && datasetId !== $('dataset').value) {
+    $('dataset').value = datasetId;
+    await loadDataset();
+  }
+  select(questionId);
+}
+
+function loadStore() {
+  try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; }
+}
+function saveResult(q, attempts) {
+  const all = loadStore();
+  all[q.id] = { q, attempts, at: Date.now() };
+  const keep = Object.entries(all).sort((a, b) => b[1].at - a[1].at).slice(0, 40);
+  try { localStorage.setItem(STORE, JSON.stringify(Object.fromEntries(keep))); } catch {}
+  renderHistory();
+  renderList();
+}
+function renderHistory() {
+  const items = Object.values(loadStore()).sort((a, b) => b.at - a.at);
+  $('history').classList.toggle('hidden', !items.length);
+  $('histitems').innerHTML = items.map(({ q, attempts }) => {
+    const ok = attempts.filter((a) => a.verification?.status === 'correct').length;
+    const tone = ok === attempts.length ? 'bg-emerald-500' : ok ? 'bg-amber-500' : 'bg-rose-500';
+    return `<button type="button" data-h="${esc(q.id)}" class="snap-card interactive-card flex-none rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2 text-left transition hover:border-indigo-300 hover:bg-white">
+      <div class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full ${tone}"></span><span class="font-mono text-xs font-bold text-slate-800">${esc(q.id)}</span></div>
+      <div class="mt-0.5 text-[10px] text-slate-500">${ok}/${attempts.length} doğru · ${esc(TOPICS[q.topic] || q.topic)}</div></button>`;
+  }).join('');
+  $('histitems').querySelectorAll('button').forEach((b) => b.onclick = () => openSaved(b.dataset.h));
+}
+async function openSaved(id) {
+  const saved = loadStore()[id];
+  if (!saved || state.busy) return;
+  if (saved.q.dataset_id && saved.q.dataset_id !== 'custom' && saved.q.dataset_id !== $('dataset').value) {
+    $('dataset').value = saved.q.dataset_id;
+    await loadDataset();
+  }
+  if (saved.q.is_custom) {
+    state.q = saved.q;
+    updateQuestionCard(saved.q);
+    showResults(saved.attempts, saved.q);
+  } else {
+    select(id);
+  }
+}
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, { headers: { 'content-type': 'application/json' }, ...opts });
+  if (!r.ok) throw new Error(`API hatası (HTTP ${r.status})`);
+  return r.json();
+}
+
+function renderTopics() {
+  const present = [...new Set(state.questions.map((q) => q.topic))];
+  $('topicSelect').innerHTML = `<option value="all">Tüm Konular (${state.questions.length})</option>` +
+    present.map((t) => {
+      const cnt = state.questions.filter((q) => q.topic === t).length;
+      return `<option value="${esc(t)}" ${state.topic === t ? 'selected' : ''}>${esc(TOPICS[t] || t)} (${cnt})</option>`;
+    }).join('');
+
+  /* Yatay Kaydırmalı Konu Kartları Karuseli */
+  const carousel = $('topicCarousel');
+  if (carousel) {
+    const cards = [
+      { id: 'all', label: 'Tüm Konular', count: state.questions.length },
+      ...present.map((t) => ({ id: t, label: TOPICS[t] || t, count: state.questions.filter((q) => q.topic === t).length })),
+    ];
+    carousel.innerHTML = cards.map((c) => {
+      const active = state.topic === c.id;
+      return `<button type="button" data-topic="${esc(c.id)}" class="snap-card interactive-card flex-none rounded-xl border px-3 py-2 text-left transition ${active ? 'selected-card border-indigo-500 bg-indigo-50/80 text-indigo-950' : 'border-slate-200 bg-slate-50/70 text-slate-700 hover:bg-white'}">
+        <div class="text-[11px] font-bold whitespace-nowrap">${esc(c.label)}</div>
+        <div class="mt-0.5 font-mono text-[10px] ${active ? 'text-indigo-700 font-bold' : 'text-slate-400'}">${c.count} soru</div>
+      </button>`;
+    }).join('');
+    carousel.querySelectorAll('button[data-topic]').forEach((btn) => {
+      btn.onclick = () => {
+        state.topic = btn.dataset.topic;
+        $('topicSelect').value = state.topic;
+        renderTopics();
+        renderList();
+      };
+    });
+  }
+}
+
+function filtered() {
+  const s = $('search').value.toLocaleLowerCase('tr');
+  return state.questions.filter((q) =>
+    (state.topic === 'all' || q.topic === state.topic) &&
+    (state.difficulty === 'all' || q.difficulty === state.difficulty) &&
+    (!s || q.id.toLowerCase().includes(s) || q.text.toLocaleLowerCase('tr').includes(s))
+  );
+}
+
+function renderList() {
+  const items = filtered();
+  const savedMap = loadStore();
+  $('count').textContent = `${items.length} soru listeleniyor`;
+  $('list').innerHTML = items.slice(0, 400).map((q) => {
+    const saved = savedMap[q.id];
+    let statusDot = '';
+    if (saved && saved.attempts?.length) {
+      const ok = saved.attempts.filter((a) => a.verification?.status === 'correct').length;
+      const cls = ok === saved.attempts.length ? 'bg-emerald-500' : ok > 0 ? 'bg-amber-500' : 'bg-rose-500';
+      statusDot = `<span class="h-2 w-2 rounded-full ${cls}" title="Önceden çözüldü (${ok}/${saved.attempts.length} doğru)"></span>`;
+    }
+    const diffTone = q.difficulty === 'easy' ? 'text-emerald-700 bg-emerald-50' : q.difficulty === 'hard' ? 'text-rose-700 bg-rose-50' : 'text-amber-700 bg-amber-50';
+    return `
+    <button type="button" data-id="${esc(q.id)}" class="q-item interactive-card block w-full rounded-xl border border-slate-200/80 bg-white p-2.5 text-left transition hover:border-indigo-300 ${state.q && state.q.id === q.id ? 'active selected-card' : ''}">
+      <div class="mb-1 flex items-center justify-between gap-2">
+        <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-indigo-700">${statusDot}${esc(q.id)}</span>
+        <span class="rounded px-1.5 py-0.5 text-[10px] font-bold ${diffTone}">${DIFF[q.difficulty] || ''}</span>
+      </div>
+      <div class="line-clamp-2 text-xs leading-relaxed text-slate-700">${esc(q.text)}</div>
+      <div class="mt-1 text-[10px] font-medium text-slate-400">${esc(TOPICS[q.topic] || q.topic)}</div>
+    </button>`;
+  }).join('') || '<div class="p-6 text-center text-xs text-slate-400">Filtreye uygun soru bulunamadı.</div>';
+  $('list').querySelectorAll('.q-item').forEach((b) => b.onclick = () => select(b.dataset.id));
+  updatePrevNextButtons(items);
+}
+
+function updatePrevNextButtons(items) {
+  const list = items || filtered();
+  const idx = state.q ? list.findIndex((x) => x.id === state.q.id) : -1;
+  if ($('btnPrevQ')) $('btnPrevQ').disabled = state.busy || idx <= 0;
+  if ($('btnNextQ')) $('btnNextQ').disabled = state.busy || idx < 0 || idx >= list.length - 1;
+}
+
+function stepQuestion(delta) {
+  if (state.busy) return;
+  const list = filtered();
+  if (!list.length) return;
+  const idx = state.q ? list.findIndex((x) => x.id === state.q.id) : 0;
+  const nextIdx = Math.max(0, Math.min(list.length - 1, idx + delta));
+  if (list[nextIdx]) select(list[nextIdx].id);
+}
+
+function updateQuestionCard(q) {
+  $('qid').textContent = q.id;
+  $('qtopic').textContent = TOPICS[q.topic] || q.topic;
+  $('qdiff').textContent = DIFF[q.difficulty] || q.difficulty || '';
+  const assump = (q.assumptions || []).join(' ');
+  $('qassump').textContent = assump;
+  $('qassump').classList.toggle('hidden', !assump);
+  $('qtext').textContent = q.text;
+  const canPerturb = ['arithmetic', 'linear_equation', 'polynomial'].includes(q.topic) && !q.is_custom;
+  $('btnPerturb').disabled = !canPerturb || state.busy;
+  updatePrevNextButtons();
+}
+
+function select(id) {
+  if (state.busy) return;
+  const found = state.questions.find((q) => q.id === id);
+  if (!found) return;
+  state.q = found;
+  updateQuestionCard(state.q);
+  const saved = loadStore()[id];
+  if (saved) {
+    showResults(saved.attempts, saved.q);
+  } else {
+    $('result').className = EMPTY_CLASS;
+    $('result').innerHTML = EMPTY_HTML;
+  }
+  renderList();
+  setTimeout(renderAllMath, 10);
+}
+
+function renderModels() {
+  const ollama = state.providers.find((p) => p.id === 'ollama');
+  const models = ollama ? ollama.models : [];
+  $('models').innerHTML = models.map((m) => `
+    <button type="button" data-m="${esc(m)}" class="model-chip ${state.models.has(m) ? 'on' : ''} inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:border-indigo-300">
+      <span class="dot h-2 w-2 rounded-full bg-slate-300"></span>${esc(m)}
+    </button>`).join('');
+  $('models').querySelectorAll('.model-chip').forEach((b) => b.onclick = () => {
+    state.models.has(b.dataset.m) ? state.models.delete(b.dataset.m) : state.models.add(b.dataset.m);
+    renderModels();
+  });
+  const n = state.models.size;
+  $('solvelabel').textContent = n > 1 ? `${n} Modelle Oylat ve Doğrula` : 'Çöz ve Doğrula';
+  $('modeBadge').textContent = n > 1 ? `Konsensüs Oylaması (${n} Model)` : (n === 1 ? 'Tek Model Modu' : 'Model Seçilmedi');
+  $('modeBadge').className = n > 1
+    ? 'rounded-full bg-violet-100 px-2.5 py-0.5 text-[11px] font-bold text-violet-800'
+    : 'rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700';
+  $('solve').disabled = !n || state.busy;
+}
+
+function verdictOf(a) {
+  const p = a.provider, v = a.verification;
+  if (p.status !== 'success') return ['warn', 'Sağlayıcı hatası', `${p.error_code || p.status} · matematik hatası sayılmaz`];
+  if (!v) return ['warn', 'Doğrulama yok', 'Cevap anahtarı verilmediği için yalnız adımlar denetlendi'];
+  const why = REASONS[v.reason] || v.reason;
+  if (v.status === 'correct') return ['ok', 'Doğru', why];
+  if (v.status === 'incorrect') return ['bad', 'Yanlış', why];
+  return ['warn', 'Doğrulanamadı', why];
+}
+const TONE = {
+  ok: ['bg-emerald-50/90 border-emerald-200', 'bg-emerald-600', 'text-emerald-800', '✓', 'bg-emerald-100 text-emerald-800'],
+  bad: ['bg-rose-50/90 border-rose-200', 'bg-rose-600', 'text-rose-800', '✕', 'bg-rose-100 text-rose-800'],
+  warn: ['bg-amber-50/90 border-amber-200', 'bg-amber-500', 'text-amber-800', '!', 'bg-amber-100 text-amber-800'],
+};
+
+function banner(kind, title, sub) {
+  const t = TONE[kind];
+  return `<div class="fade-in flex items-center gap-3.5 rounded-2xl border p-4 ${t[0]}">
+    <div class="grid h-10 w-10 flex-none place-items-center rounded-xl text-lg font-bold text-white ${t[1]}">${t[3]}</div>
+    <div><div class="text-base font-extrabold ${t[2]}">${esc(title)}</div><div class="text-xs text-slate-600">${esc(sub)}</div></div></div>`;
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    try {
+      window.renderMathInElement(document.body, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\(', right: '\\)', display: false },
+          { left: '\\[', right: '\\]', display: true },
+        ],
+        throwOnError: false,
+      });
+    } catch {}
+  }
+}
+
+function solutionCard(a, open) {
+  const [kind, title, why] = verdictOf(a), t = TONE[kind], s = a.provider.solution;
+  const sv = a.step_verification;
+  const steps = s ? s.steps.map((x, i) => {
+    const stepV = sv && sv.steps && sv.steps[i];
+    let badge = '';
+    if (stepV) {
+      if (stepV.status === 'calculation_error' || stepV.status === 'inequality_error') {
+        const errTitle = stepV.status === 'inequality_error' ? 'Eşitsizlik Hatası' : 'Hesap Hatası';
+        const errDetails = (stepV.checks || []).filter((c) => !c.is_valid).map((c) => `${c.lhs} (${c.lhs_val}) ${c.op || '≠'} ${c.rhs_val}`).join(', ');
+        badge = `<div class="mt-1 inline-flex items-center gap-1.5 text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-0.5"><span>⚠️ ${errTitle}:</span> <span class="font-mono">${esc(errDetails)}</span></div>`;
+      } else if (stepV.status === 'verified') {
+        badge = `<div class="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-md px-2 py-0.5"><span>✓</span> <span>Sembolik bağıntı doğrulandı</span></div>`;
+      }
+    }
+    return `<li class="flex gap-3"><span class="grid h-6 w-6 flex-none place-items-center rounded-lg bg-indigo-50 text-xs font-bold text-indigo-700">${i + 1}</span><div class="flex-1 pt-0.5"><div class="text-xs sm:text-[13.5px] leading-relaxed text-slate-800">${esc(x)}</div>${badge}</div></li>`;
+  }).join('') : '';
+
+  const stepBadge = sv && sv.has_calculation_error
+    ? '<span class="ml-auto rounded-full bg-rose-100 px-2.5 py-0.5 text-[11px] font-bold text-rose-700">⚠️ Adımlarda hata var</span>'
+    : (sv && sv.verified_steps > 0
+      ? `<span class="ml-auto rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">✓ ${sv.verified_steps} adım doğrulandı</span>`
+      : `<span class="ml-auto rounded-full px-2.5 py-0.5 text-[11px] font-bold ${t[4]}">${title}</span>`);
+
+  const thinking = a.provider.thinking ? `
+    <details class="group/think rounded-xl border border-violet-200 bg-violet-50/50 p-3 text-xs">
+      <summary class="flex cursor-pointer items-center justify-between font-semibold text-violet-900">
+        <span class="inline-flex items-center gap-1.5"><span>🧠</span> Modelin Düşünce Süreci (Chain of Thought)</span>
+        <span class="text-violet-500 transition group-open/think:rotate-180">⌄</span>
+      </summary>
+      <div class="mt-2 max-h-64 overflow-y-auto whitespace-pre-wrap rounded-lg bg-white p-3 font-mono text-[11px] leading-relaxed text-slate-700 border border-violet-100 scroll-thin">${esc(a.provider.thinking)}</div>
+    </details>` : '';
+
+  return `<details ${open ? 'open' : ''} class="fade-in group rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <summary class="flex cursor-pointer list-none items-center gap-2.5 p-4">
+      <span class="h-2.5 w-2.5 rounded-full ${t[1]}"></span>
+      <span class="font-bold text-sm text-slate-900">${esc(a.provider.model_id)}</span>
+      <span class="ml-1 rounded-lg bg-slate-100 px-2 py-0.5 font-mono text-xs font-bold text-slate-800">${esc(s ? s.final_answer : '—')}</span>
+      ${stepBadge}
+      <span class="text-xs font-mono text-slate-400">${secs(a.provider.elapsed_ms)}</span>
+      <span class="text-slate-400 transition group-open:rotate-180">⌄</span>
+    </summary>
+    <div class="space-y-3 border-t border-slate-100 p-4 sm:p-5">
+      ${thinking}
+      ${(() => {
+        const r = a.reflection;
+        if (!r || !r.triggered) return '';
+        const isOk = r.fixed_final_answer || r.fixed_step_error;
+        return `
+          <div class="rounded-xl border ${isOk ? 'border-emerald-200 bg-emerald-50/70 text-emerald-900' : 'border-amber-200 bg-amber-50/70 text-amber-900'} p-3.5 text-xs space-y-1.5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 font-bold">
+                <span class="rounded ${isOk ? 'bg-emerald-600 text-white' : 'bg-amber-600 text-white'} px-2 py-0.5 text-[10px]">
+                  ${isOk ? '✓ ÖZ-DÜZELTME BAŞARILI' : '⚡ ÖZ-DÜZELTME DENENDİ'}
+                </span>
+                <span>Sembolik Geri Bildirimle Kendi Kendini Düzeltme</span>
+              </div>
+              <span class="font-mono text-[11px] opacity-75">${secs(r.elapsed_ms)}</span>
+            </div>
+            <div class="text-xs font-mono">
+              İlk Yanıt: <span class="line-through text-slate-500">${esc(r.original_answer)}</span> ➔
+              Düzeltilen Yanıt: <span class="font-bold text-indigo-700">${esc(r.corrected_answer || '—')}</span>
+            </div>
+          </div>`;
+      })()}
+      ${s && s.restatement ? `<div class="rounded-xl border-l-4 border-indigo-500 bg-indigo-50/50 p-3 text-xs text-slate-700">${esc(s.restatement)}</div>` : ''}
+      ${steps ? `<ol class="space-y-2.5">${steps}</ol>` : `<pre class="whitespace-pre-wrap text-xs text-slate-500">${esc(a.provider.raw_response || 'Yanıt yok')}</pre>`}
+      <div class="pt-1 text-[11px] text-slate-400">${esc(why)} · Doğru son cevap, açıklamadaki bütün adımların doğru olduğunu kanıtlamaz.</div>
+    </div></details>`;
+}
+
+function stat(k, v) {
+  return `<div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm"><div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${k}</div><div class="mt-1 break-words font-mono text-base font-extrabold text-slate-900">${esc(v)}</div></div>`;
+}
+
+function getAttemptWeight(a) {
+  const sv = a.step_verification;
+  if (!sv) return 1.0;
+  if (sv.has_calculation_error) {
+    const badSteps = (sv.steps || []).filter((s) => s.status === 'calculation_error' || s.status === 'inequality_error').length || 1;
+    return Math.max(0.05, Math.pow(0.5, badSteps));
+  }
+  if (sv.verified_steps > 0) return 1.2;
+  return 1.0;
+}
+
+function renderComparisonMatrix(attempts) {
+  const cols = attempts.map((a) => {
+    const [kind, title, why] = verdictOf(a);
+    const t = TONE[kind];
+    const s = a.provider.solution;
+    const sv = a.step_verification;
+    const w = getAttemptWeight(a);
+    return {
+      a, kind, title, why, t, s, sv, w,
+      model: a.provider.model_id,
+      final_answer: s ? s.final_answer : '—',
+      elapsed: secs(a.provider.elapsed_ms),
+      restatement: s?.restatement || '—',
+      steps: s?.steps || [],
+    };
+  });
+
+  return `
+    <div class="fade-in overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div class="border-b border-slate-100 bg-slate-50/70 px-4 py-2.5 flex items-center justify-between">
+        <div id="matrixTableCaption" class="font-bold text-xs text-slate-800">Model Karşılaştırma Matrisi</div>
+        <div class="text-[11px] text-slate-400 font-mono">${attempts.length} model yan yana</div>
+      </div>
+      <div id="matrixWrapper" tabindex="0" role="region" aria-labelledby="matrixTableCaption" class="table-wrapper scroll-thin">
+        <table class="text-left text-xs">
+          <thead>
+            <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
+              <th class="w-40 p-3 font-bold uppercase tracking-wider text-[10px] text-slate-500">Ölçüt / Model</th>
+              ${cols.map((c) => `
+                <th class="min-w-[210px] p-3 font-bold">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-xs text-slate-900">${esc(c.model)}</span>
+                    <span class="rounded-full px-2 py-0.5 text-[10px] font-bold ${c.t[4]}">${c.title}</span>
+                  </div>
+                </th>`).join('')}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr>
+              <th class="p-3 font-semibold text-slate-600">Son Cevap</th>
+              ${cols.map((c) => `
+                <td class="p-3">
+                  <span class="inline-block rounded-lg bg-indigo-50 border border-indigo-200/80 px-2.5 py-1 font-mono text-sm font-extrabold text-indigo-900">${esc(c.final_answer)}</span>
+                </td>`).join('')}
+            </tr>
+            <tr>
+              <th class="p-3 font-semibold text-slate-600">Son-Cevap Doğrulama</th>
+              ${cols.map((c) => `
+                <td class="p-3">
+                  <div class="font-semibold ${c.t[2]}">${c.title}</div>
+                  <div class="text-[11px] text-slate-500">${esc(c.why)}</div>
+                </td>`).join('')}
+            </tr>
+            <tr>
+              <th class="p-3 font-semibold text-slate-600">Ara Adım Denetimi</th>
+              ${cols.map((c) => {
+                if (!c.sv) return '<td class="p-3 text-slate-400">—</td>';
+                if (c.sv.has_calculation_error) {
+                  return `<td class="p-3"><span class="inline-flex items-center gap-1 rounded-md bg-rose-50 border border-rose-200 px-2 py-0.5 text-[11px] font-bold text-rose-700">⚠️ İşlem Hatası Saptandı</span></td>`;
+                }
+                if (c.sv.verified_steps > 0) {
+                  return `<td class="p-3"><span class="inline-flex items-center gap-1 rounded-md bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[11px] font-bold text-emerald-700">✓ ${c.sv.verified_steps} Adım Doğrulandı</span></td>`;
+                }
+                return '<td class="p-3 text-slate-500 text-[11px]">Salt Metin</td>';
+              }).join('')}
+            </tr>
+            <tr>
+              <th class="p-3 font-semibold text-slate-600">Süreç Oy Ağırlığı</th>
+              ${cols.map((c) => `
+                <td class="p-3 font-mono font-bold ${c.w < 1 ? 'text-rose-600' : c.w > 1 ? 'text-emerald-700' : 'text-slate-700'}">
+                  ${c.w.toFixed(2)}×
+                </td>`).join('')}
+            </tr>
+            <tr>
+              <th class="p-3 font-semibold text-slate-600">Çözüm Süresi</th>
+              ${cols.map((c) => `<td class="p-3 font-mono text-slate-700">${c.elapsed}</td>`).join('')}
+            </tr>
+            <tr>
+              <th class="p-3 font-semibold text-slate-600">Çözüm Adımları</th>
+              ${cols.map((c) => `
+                <td class="p-3 align-top">
+                  <ol class="space-y-1 text-[11px] leading-snug text-slate-600 max-h-48 overflow-y-auto scroll-thin pr-1">
+                    ${c.steps.map((st, i) => {
+                      const stepV = c.sv && c.sv.steps && c.sv.steps[i];
+                      let icon = `<span class="inline-block w-4 font-mono font-bold text-slate-400">${i + 1}.</span>`;
+                      let cls = '';
+                      if (stepV && (stepV.status === 'calculation_error' || stepV.status === 'inequality_error')) {
+                        icon = `<span class="inline-block w-4 text-rose-600 font-bold">⚠️</span>`;
+                        cls = 'text-rose-700 bg-rose-50 rounded px-1 font-semibold';
+                      } else if (stepV && stepV.status === 'verified') {
+                        icon = `<span class="inline-block w-4 text-emerald-600 font-bold">✓</span>`;
+                      }
+                      return `<li class="flex items-start gap-1 ${cls}">${icon}<span class="flex-1">${esc(st)}</span></li>`;
+                    }).join('')}
+                  </ol>
+                </td>`).join('')}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+async function showResults(attempts, q) {
+  const expected = (attempts.find((a) => a.verification) || {}).verification?.normalized_expected || (q.answer?.value && q.answer.value !== '—' ? q.answer.value : '—');
+  let head = '';
+  if (attempts.length === 1) {
+    const [k, t, w] = verdictOf(attempts[0]);
+    head = banner(k, t, w);
+  } else {
+    const answers = attempts.map((a) => a.provider.solution ? a.provider.solution.final_answer : null);
+    const g = await api('/group', { method: 'POST', body: JSON.stringify({ answers, expected: expected === '—' ? null : expected }) });
+    const counts = {};
+    const weights = {};
+    let totalWeight = 0;
+
+    g.labels.forEach((l, idx) => {
+      if (l !== null) {
+        counts[l] = (counts[l] || 0) + 1;
+        const w = getAttemptWeight(attempts[idx]);
+        weights[l] = (weights[l] || 0) + w;
+        totalWeight += w;
+      }
+    });
+
+    const ranked = Object.entries(weights).sort((a, b) => b[1] - a[1]);
+    if (!ranked.length || (ranked.length > 1 && Math.abs(ranked[0][1] - ranked[1][1]) < 1e-6)) {
+      head = banner('warn', 'Konsensüs Eşitlikte Kaldı', 'Modeller farklı cevaplarda eşit ağırlıkta kaldı.');
+    } else {
+      const win = g.clusters[ranked[0][0]], st = win.verification?.status;
+      const kind = st === 'correct' ? 'ok' : st === 'incorrect' ? 'bad' : 'warn';
+      const label = st === 'correct' ? 'Doğru' : st === 'incorrect' ? 'Yanlış' : 'Doğrulanamadı';
+      const rawVotes = counts[ranked[0][0]];
+      const weightScore = ranked[0][1].toFixed(2);
+      const how = rawVotes === attempts.length ? 'oybirliği' : 'çoğunluk';
+      head = banner(kind, `Konsensüs Kararı: ${label}`, `Kazanan cevap: ${win.representative} · ${rawVotes}/${attempts.length} oy (${weightScore} süreç ağırlığı) · ${how}`);
+    }
+
+    const bars = ranked.map(([l, w]) => {
+      const n = counts[l];
+      const rep = g.clusters[l].representative;
+      const hasErr = attempts.some((a, i) => g.labels[i] == l && a.step_verification?.has_calculation_error);
+      return `
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-xs font-medium">
+            <span class="font-mono font-bold text-slate-800">${esc(rep)}</span>
+            <div class="flex items-center gap-2">
+              ${hasErr ? '<span class="rounded bg-rose-100 text-rose-700 px-1.5 py-0.5 text-[10px] font-bold">⚠️ Adım Hatası Cezalı</span>' : ''}
+              <span class="text-slate-500">${n} oy · <b class="text-indigo-700">${w.toFixed(2)} ağırlık</b></span>
+            </div>
+          </div>
+          <div class="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+            <div class="h-full rounded-full bg-indigo-600" style="width:${Math.min(100, Math.round(100 * w / Math.max(0.1, totalWeight)))}%"></div>
+          </div>
+        </div>`;
+    }).join('');
+
+    head += `<div class="fade-in rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"><div class="mb-2.5 text-xs font-extrabold uppercase tracking-wider text-slate-500">Süreç Denetimli Oy Dağılımı</div><div class="space-y-2.5">${bars || '<div class="text-xs text-slate-400">Geçerli oy yok.</div>'}</div></div>`;
+  }
+
+  const total = attempts.reduce((s, a) => s + a.provider.elapsed_ms, 0);
+  const answer = attempts.length === 1 ? (attempts[0].provider.solution?.final_answer || '—') : `${attempts.length} model`;
+
+  const viewToggle = attempts.length > 1 ? `
+    <div class="flex items-center justify-between gap-2">
+      <div class="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1">
+        <button id="btnMatrix" type="button" class="rounded-lg px-3 py-1 text-xs font-bold transition ${state.viewMode === 'matrix' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+          📊 Yan Yana Matris
+        </button>
+        <button id="btnCards" type="button" class="rounded-lg px-3 py-1 text-xs font-bold transition ${state.viewMode === 'cards' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+          📋 Kart Görünümü
+        </button>
+      </div>
+    </div>` : '';
+
+  const mainView = (attempts.length > 1 && state.viewMode === 'matrix')
+    ? renderComparisonMatrix(attempts)
+    : `<div class="space-y-3">${attempts.map((a) => solutionCard(a, attempts.length === 1)).join('')}</div>`;
+
+  $('result').className = 'space-y-3.5';
+  $('result').innerHTML = head
+    + `<div class="grid grid-cols-1 gap-3 sm:grid-cols-3">${stat(attempts.length === 1 ? 'Modelin Cevabı' : 'Katılan Modeller', answer)}${stat('Cevap Anahtarı', expected)}${stat('Toplam Süre', secs(total))}</div>`
+    + viewToggle
+    + `<div id="viewContainer">${mainView}</div>`;
+
+  if (attempts.length > 1) {
+    $('btnMatrix').onclick = () => { state.viewMode = 'matrix'; showResults(attempts, q); };
+    $('btnCards').onclick = () => { state.viewMode = 'cards'; showResults(attempts, q); };
+  }
+  setTimeout(renderAllMath, 10);
+}
+
+function progress(done, models) {
+  $('result').className = 'rounded-2xl border border-slate-200 bg-white p-6 shadow-sm';
+  $('result').innerHTML = `<div class="mb-3 text-sm font-bold text-slate-800">Modeller çözüyor ve SymPy doğruluyor…</div><div class="space-y-2.5">${models.map((m, i) => `
+    <div class="flex items-center gap-3 text-xs">${i < done ? '<span class="grid h-5 w-5 place-items-center rounded-full bg-emerald-500 text-[10px] text-white font-bold">✓</span>'
+      : i === done ? '<span class="h-5 w-5 rounded-full border-2 border-indigo-200 border-t-indigo-600 spin"></span>'
+      : '<span class="h-5 w-5 rounded-full border-2 border-slate-200"></span>'}<span class="font-mono font-semibold text-slate-800">${esc(m)}</span>
+      <span class="text-slate-400">${i < done ? 'tamamlandı' : i === done ? 'çalışıyor…' : 'sırada'}</span></div>`).join('')}</div>`;
+}
+
+async function solve() {
+  if (!state.q || !state.models.size || state.busy) return;
+  state.busy = true;
+  renderModels();
+  const q = state.q, models = [...state.models], attempts = [];
+  $('list').classList.add('pointer-events-none', 'opacity-60');
+  const maxTokens = parseInt($('maxtokens')?.value || '3072', 10);
+  try {
+    for (let i = 0; i < models.length; i++) {
+      progress(i, models);
+      const endpoint = q.is_custom ? '/solve_custom' : '/solve';
+      const payload = q.is_custom ? {
+        text: q.text,
+        expected: (q.answer && q.answer.value !== '—') ? q.answer.value : null,
+        provider: 'ollama',
+        model_id: models[i],
+        settings: { timeout_seconds: 150, max_output_tokens: maxTokens },
+        enable_reflection: $('chkReflection')?.checked ?? true,
+      } : {
+        question_id: q.id,
+        dataset_id: q.dataset_id,
+        provider: 'ollama',
+        model_id: models[i],
+        settings: { timeout_seconds: 150, max_output_tokens: maxTokens },
+        enable_reflection: $('chkReflection')?.checked ?? true,
+      };
+      attempts.push(await api(endpoint, { method: 'POST', body: JSON.stringify(payload) }));
+    }
+    saveResult(q, attempts);
+    await showResults(attempts, q);
+  } catch (e) {
+    $('result').className = 'space-y-3';
+    $('result').innerHTML = banner('bad', 'Çözüm İsteği Başarısız', e.message);
+  } finally {
+    state.busy = false;
+    renderModels();
+    updateQuestionCard(state.q);
+    $('list').classList.remove('pointer-events-none', 'opacity-60');
+  }
+}
+
+const CONF_TONE = { 'yüksek': 'ok', 'orta': 'warn', 'düşük': 'bad' };
+
+async function solveV3() {
+  if (!state.q || state.busy) return;
+  state.busy = true;
+  const q = state.q;
+  $('solveV3').disabled = true;
+  $('solve').disabled = true;
+  $('result').className = 'rounded-2xl border border-slate-200 bg-white p-6 shadow-sm';
+  $('result').innerHTML = `<div class="flex items-center gap-3 text-sm font-bold text-slate-800"><span class="h-5 w-5 rounded-full border-2 border-emerald-200 border-t-emerald-600 spin"></span>Hızlı model soruyu 3 kez çözüyor; cevaplar ayrışırsa güçlü modele aktarılacak…</div>`;
+  try {
+    const payload = q.is_custom
+      ? { text: q.text, expected: (q.answer && q.answer.value !== '—') ? q.answer.value : null }
+      : { question_id: q.id, dataset_id: q.dataset_id };
+    const r = await api('/solve_v3', { method: 'POST', body: JSON.stringify(payload) });
+    const v = r.verification;
+    const verdict = v ? (v.status === 'correct' ? ' · anahtarla doğrulandı ✓' : v.status === 'incorrect' ? ` · anahtarla uyuşmuyor (anahtar ${v.expected ?? ''})` : ' · doğrulanamadı') : '';
+    const attempts = [...r.stage1, ...(r.stage2 ? [r.stage2] : [])];
+    $('result').className = 'space-y-3';
+    $('result').innerHTML = `
+      ${banner(CONF_TONE[r.confidence], `Cevap: ${r.final_answer ?? '—'}`, `Güven: ${r.confidence} · ${r.escalated ? 'güçlü modele aktarıldı' : '3 çözüm oybirliğiyle aynı'} · ${r.elapsed_s.toFixed(1)} sn${verdict}`)}
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">Çözüm (${esc(r.solved_by ?? '')})</div>
+        ${r.restatement ? `<p class="mb-2 text-sm text-slate-700">${esc(r.restatement)}</p>` : ''}
+        <ol class="list-decimal space-y-1 pl-5 text-sm text-slate-800">${r.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">Denemeler</div>
+        <table class="w-full text-xs"><thead><tr class="text-left text-slate-400"><th>Model</th><th>Örnek</th><th>Durum</th><th>Cevap</th><th>Süre</th><th>Token</th></tr></thead>
+        <tbody>${attempts.map((a) => `<tr class="border-t border-slate-100"><td class="font-mono">${esc(a.model)}</td><td>${a.seed}</td><td>${esc(a.status)}</td><td class="font-mono font-bold">${esc(a.final_answer ?? '—')}</td><td>${a.elapsed_s.toFixed(1)} sn</td><td>${a.output_tokens ?? '—'}</td></tr>`).join('')}</tbody></table>
+      </div>`;
+    renderAllMath();
+  } catch (e) {
+    $('result').className = 'space-y-3';
+    $('result').innerHTML = banner('bad', 'Akıllı Çözücü Başarısız', e.message);
+  } finally {
+    state.busy = false;
+    $('solveV3').disabled = false;
+    renderModels();
+  }
+}
+
+async function runPerturbationTest() {
+  if (!state.q || !state.models.size || state.busy) return;
+  const q = state.q;
+  const modelId = [...state.models][0];
+  const maxTokens = parseInt($('maxtokens')?.value || '3072', 10);
+
+  state.busy = true;
+  $('btnPerturb').disabled = true;
+  $('solve').disabled = true;
+
+  $('result').className = 'rounded-2xl border border-slate-200 bg-white p-8 shadow-sm';
+  $('result').innerHTML = `
+    <div class="flex flex-col items-center justify-center py-6 text-center space-y-3">
+      <div class="h-10 w-10 rounded-full border-4 border-violet-200 border-t-violet-600 spin"></div>
+      <div class="text-sm font-bold text-slate-800">GSM-Symbolic Parametrik Pertürbasyon Testi Yürütülüyor</div>
+      <div class="text-xs text-slate-500 max-w-md">Sorudaki katsayılar SymPy ile kaydırılıp yeni cevap anahtarı türetiliyor ve <b>${esc(modelId)}</b> her iki varyantta sınanıyor…</div>
+    </div>`;
+
+  try {
+    const res = await api(`/questions/${q.id}/perturb-solve`, {
+      method: 'POST',
+      body: JSON.stringify({
+        dataset_id: q.dataset_id,
+        dataset_version: q.dataset_version || '1.0.0',
+        provider: 'ollama',
+        model_id: modelId,
+        delta: 2,
+        settings: { timeout_seconds: 150, max_output_tokens: maxTokens },
+      }),
+    });
+    renderPerturbationResult(res, modelId);
+  } catch (err) {
+    $('result').innerHTML = banner('bad', 'Pertürbasyon Hatası', err.message || 'Pertürbasyon yapılamadı.');
+  } finally {
+    state.busy = false;
+    renderModels();
+    updateQuestionCard(state.q);
+  }
+}
+
+function renderPerturbationResult(res, modelId) {
+  const origOk = res.original_correct;
+  const pertOk = res.perturbed_correct;
+  const kind = res.verdict === 'memorization_detected' ? 'bad' : (origOk && pertOk ? 'ok' : 'warn');
+  const title = res.verdict === 'memorization_detected'
+    ? 'Ezber / Sayılara Şartlanma Saptandı'
+    : (origOk && pertOk ? 'Saf Akıl Yürütme Doğrulandı (Ezber Yok)' : 'Kısmi / Başarısız Çözüm');
+
+  $('result').className = 'space-y-4 fade-in';
+  $('result').innerHTML = `
+    ${banner(kind, `${title} (${modelId})`, res.verdict_message)}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="rounded-2xl border ${origOk ? 'border-emerald-200 bg-white' : 'border-rose-200 bg-white'} p-4 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="font-bold text-xs text-slate-600">1. Özgün Soru</span>
+          <span class="rounded-full px-2 py-0.5 text-[11px] font-bold ${origOk ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${origOk ? '✓ Doğru' : '✕ Yanlış'}</span>
+        </div>
+        <p class="text-xs leading-relaxed text-slate-800">${esc(res.original_text)}</p>
+        <div class="grid grid-cols-2 gap-2 text-xs pt-1">
+          <div class="rounded-lg bg-slate-50 p-2"><span class="text-[10px] text-slate-400 block">Anahtar</span><span class="font-mono font-bold text-slate-800">${esc(res.original_expected)}</span></div>
+          <div class="rounded-lg bg-slate-50 p-2"><span class="text-[10px] text-slate-400 block">Model Cevabı</span><span class="font-mono font-bold ${origOk ? 'text-emerald-700' : 'text-rose-700'}">${esc(res.original_answer || '—')}</span></div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border ${pertOk ? 'border-emerald-200 bg-white' : 'border-rose-200 bg-white'} p-4 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span class="font-bold text-xs text-violet-700">2. Pertürbe Soru (Δ = ${res.delta})</span>
+          <span class="rounded-full px-2 py-0.5 text-[11px] font-bold ${pertOk ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${pertOk ? '✓ Doğru' : '✕ Yanlış'}</span>
+        </div>
+        <p class="text-xs leading-relaxed text-slate-800">${esc(res.perturbed_text)}</p>
+        <div class="grid grid-cols-2 gap-2 text-xs pt-1">
+          <div class="rounded-lg bg-violet-50/60 p-2"><span class="text-[10px] text-violet-600 block">SymPy Yeni Anahtarı</span><span class="font-mono font-bold text-violet-800">${esc(res.perturbed_expected)}</span></div>
+          <div class="rounded-lg bg-slate-50 p-2"><span class="text-[10px] text-slate-400 block">Model Cevabı</span><span class="font-mono font-bold ${pertOk ? 'text-emerald-700' : 'text-rose-700'}">${esc(res.perturbed_answer || '—')}</span></div>
+        </div>
+      </div>
+    </div>`;
+  setTimeout(renderAllMath, 10);
+}
+
+/* ===================================================================== */
+/* GÖRÜNÜM 2: DENEY SONUÇLARI VE ANALİZ FONKSİYONLARI                    */
+/* ===================================================================== */
+
+function formatExpOption(e) {
+  const dt = new Date(e.created_at).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const ds = (DATASETS[e.dataset_id] || e.dataset_id || '?').split(' (')[0];
+  const total = e.planned_attempts || e.completed_attempts;
+  const mockTag = e.is_mock ? ' · [SAHTE]' : '';
+  const revTag = e.reverified_from ? ` · [Yeniden Doğrulama v${e.verifier_version}]` : '';
+  return `${dt} · ${ds} · ${(e.models || []).join(', ')} · ${e.question_count} soru × ${e.repeats} tekrar (${e.completed_attempts}/${total})${mockTag}${revTag}`;
+}
+
+async function loadExperimentsList() {
+  try {
+    state.experiments = await api('/experiments');
+    state.experimentsLoaded = true;
+    renderExperimentsDropdown();
+  } catch (err) {
+    $('expContent').innerHTML = banner('bad', 'Deney Listesi Alınamadı', err.message);
+  }
+}
+
+function renderExperimentsDropdown() {
+  const showMock = $('chkShowMockExp')?.checked;
+  let visible = state.experiments.filter((e) => showMock || !e.is_mock);
+  if (!visible.length && state.experiments.length) {
+    visible = state.experiments;
+  }
+  if (!visible.length) {
+    $('expSelect').innerHTML = '<option value="">Kayıtlı deney bulunamadı</option>';
+    if ($('expCardsCarousel')) $('expCardsCarousel').innerHTML = '';
+    $('expContent').innerHTML = `<div class="rounded-2xl border border-slate-200 bg-white p-8 text-center text-xs text-slate-500">Gösterilecek deney kaydı yok. <code class="font-mono">python -m scripts.run_experiment</code> ile deney çalıştırabilirsiniz.</div>`;
+    return;
+  }
+  $('expSelect').innerHTML = visible.map((e) => `<option value="${esc(e.id)}">${esc(formatExpOption(e))}</option>`).join('');
+  const targetId = visible.some((e) => e.id === state.currentExpId) ? state.currentExpId : visible[0].id;
+  $('expSelect').value = targetId;
+  renderExperimentCardsCarousel(visible, targetId);
+  loadExperimentDetail(targetId);
+}
+
+function renderExperimentCardsCarousel(visible, activeId) {
+  const carousel = $('expCardsCarousel');
+  if (!carousel) return;
+  carousel.innerHTML = visible.map((e) => {
+    const active = e.id === activeId;
+    const dt = new Date(e.created_at).toLocaleString('tr-TR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+    const ds = (DATASETS[e.dataset_id] || e.dataset_id || '?').split(' (')[0];
+    const total = e.planned_attempts || e.completed_attempts;
+    const isComplete = e.completed_attempts >= total;
+    return `
+      <button type="button" data-expid="${esc(e.id)}" class="snap-card interactive-card flex-none w-64 rounded-xl border p-3.5 text-left transition ${active ? 'selected-card border-indigo-500 bg-indigo-50/70' : 'border-slate-200 bg-slate-50/60 hover:bg-white'}">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono text-[11px] font-extrabold ${active ? 'text-indigo-700' : 'text-slate-700'}">#${esc(e.id)}</span>
+          <span class="rounded-md px-1.5 py-0.5 text-[10px] font-bold ${e.is_mock ? 'bg-amber-100 text-amber-800' : isComplete ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700'}">
+            ${e.is_mock ? 'Sahte' : `${e.completed_attempts}/${total}`}
+          </span>
+        </div>
+        <div class="mt-1 truncate text-xs font-extrabold text-slate-900">${esc(ds)}</div>
+        <div class="mt-0.5 truncate font-mono text-[11px] text-indigo-700">${esc((e.models || []).join(' + '))}</div>
+        <div class="mt-1.5 flex items-center justify-between text-[10px] text-slate-400">
+          <span>${esc(dt)}</span>
+          <span>${e.question_count} soru × ${e.repeats}</span>
+        </div>
+      </button>`;
+  }).join('');
+  carousel.querySelectorAll('button[data-expid]').forEach((btn) => {
+    btn.onclick = () => {
+      $('expSelect').value = btn.dataset.expid;
+      renderExperimentCardsCarousel(visible, btn.dataset.expid);
+      loadExperimentDetail(btn.dataset.expid);
+    };
+  });
+}
+
+async function loadExperimentDetail(expId) {
+  if (!expId) return;
+  state.currentExpId = expId;
+  const exp = state.experiments.find((e) => e.id === expId);
+  $('expContent').innerHTML = `<div class="rounded-2xl border border-slate-200 bg-white p-10 text-center text-xs text-slate-500">Deney özeti, bootstrap güven aralıkları ve konsensüs tabloları yükleniyor…</div>`;
+
+  try {
+    const [summary, attempts] = await Promise.all([
+      api(`/experiments/${expId}/summary`),
+      api(`/experiments/${expId}/attempts`),
+    ]);
+    state.currentSummary = summary;
+    state.currentAttempts = attempts;
+
+    let analysis = null;
+    try { analysis = await api(`/experiments/${expId}/analysis`); } catch {}
+
+    const models = (summary.models || []).map((m) => m.model_id);
+    const repeats = summary.configuration?.repeats || exp?.repeats || 1;
+    let combinedConsensus = null;
+    const perModelConsensus = {};
+    if (models.length > 1 || repeats > 1) {
+      try {
+        combinedConsensus = await api(`/consensus?experiment=${encodeURIComponent(expId)}`);
+        await Promise.all(models.map(async (m) => {
+          perModelConsensus[m] = await api(`/consensus?experiment=${encodeURIComponent(expId)}&model=${encodeURIComponent(m)}`);
+        }));
+      } catch {}
+    }
+
+    renderExperimentDashboard(exp, summary, attempts, analysis, combinedConsensus, perModelConsensus);
+  } catch (err) {
+    $('expContent').innerHTML = banner('bad', 'Deney Özeti Yüklenemedi', err.message);
+  }
+}
+
+function filterByModelCard(modelId) {
+  const sel = $('fExpModel');
+  if (!sel) return;
+  state.expFilterModel = state.expFilterModel === modelId ? 'all' : modelId;
+  sel.value = state.expFilterModel;
+  renderAttemptsTableRows();
+  $('attemptsTableCaption')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function filterByTopicRow(topicId) {
+  const sel = $('fExpTopic');
+  if (!sel) return;
+  state.expFilterTopic = state.expFilterTopic === topicId ? 'all' : topicId;
+  sel.value = state.expFilterTopic;
+  renderAttemptsTableRows();
+  $('attemptsTableCaption')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderExperimentDashboard(exp, summary, attempts, analysis, combinedConsensus, perModelConsensus) {
+  const cfg = summary.configuration || {};
+  const settings = cfg.settings || {};
+  const pills = [
+    `Sağlayıcı: ${cfg.provider || exp?.provider || '—'}`,
+    `Prompt: ${cfg.prompt_version || '—'}`,
+    `Doğrulayıcı: v${cfg.verifier_version || '2'}`,
+    `T=${settings.temperature ?? '—'}`,
+    `Veri: ${cfg.dataset_version || '1.0.0'}`,
+  ];
+  $('expMetaPills').innerHTML = pills.map((p) => `<span class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-600">${esc(p)}</span>`).join('');
+
+  const banners = [];
+  if (exp?.is_mock) {
+    banners.push(`<div class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs font-semibold text-amber-800">⚠️ Sahte (mock) model deneyi: Bu sonuçlar gerçek dil modeli başarımı olarak yorumlanmamalıdır.</div>`);
+  }
+  if (summary.planned_attempts && summary.completed_attempts < summary.planned_attempts) {
+    banners.push(`<div class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs font-semibold text-amber-800">⚠️ Deney tamamlanmamış (${summary.completed_attempts}/${summary.planned_attempts} deneme).</div>`);
+  }
+  if (exp?.reverified_from) {
+    banners.push(`<div class="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-xs font-medium text-indigo-900">ℹ️ Bu kayıt <code class="font-mono">${esc(exp.reverified_from)}</code> deneyinin doğrulayıcı v${esc(exp.verifier_version)} ile yeniden doğrulanmış halidir.</div>`);
+  }
+  $('expBanners').innerHTML = banners.join('');
+
+  const models = summary.models || [];
+  if (!models.length) {
+    $('expContent').innerHTML = `<div class="rounded-2xl border border-slate-200 bg-white p-8 text-center text-xs text-slate-500">Bu deneyde henüz tamamlanmış deneme kaydı yok.</div>`;
+    return;
+  }
+
+  /* 1. Tıklanabilir Model Başarım Kartları */
+  const modelCards = models.map((m, idx) => {
+    const color = MODEL_PALETTE[idx % MODEL_PALETTE.length];
+    const validCnt = (m.outcomes.correct || 0) + (m.outcomes.incorrect || 0);
+    const barSegments = Object.entries(OUTCOME_META).map(([k, meta]) => {
+      const cnt = m.outcomes[k] || 0;
+      if (!cnt) return '';
+      const w = (100 * cnt / m.attempts).toFixed(1);
+      return `<div style="width:${w}%; background:${meta.color}" title="${meta.label}: ${cnt} (${w}%)"></div>`;
+    }).join('');
+    const outcomeLegend = Object.entries(OUTCOME_META).map(([k, meta]) => {
+      const cnt = m.outcomes[k] || 0;
+      if (!cnt) return '';
+      return `<span class="inline-flex items-center gap-1 text-[11px] text-slate-600"><span class="h-2 w-2 rounded-full" style="background:${meta.color}"></span>${meta.label}: <b>${cnt}</b></span>`;
+    }).filter(Boolean).join('');
+
+    return `
+      <div onclick="filterByModelCard('${esc(m.model_id)}')" title="Bu modelin denemelerini filtrelemek için tıklayın" class="interactive-card cursor-pointer rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm space-y-4" style="border-top: 4px solid ${color}">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-sm font-extrabold text-slate-900">${esc(m.model_id)}</span>
+          <span class="rounded-lg bg-indigo-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-indigo-700">${m.attempts} deneme · Filtrele →</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="rounded-xl bg-slate-50 p-3">
+            <div class="text-[10px] font-bold uppercase text-slate-400">Doğruluk (Tüm)</div>
+            <div class="mt-0.5 font-mono text-xl font-extrabold text-slate-900">${pct(m.accuracy)}</div>
+            <div class="text-[11px] text-slate-500">${m.outcomes.correct || 0}/${m.attempts} deneme</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 p-3">
+            <div class="text-[10px] font-bold uppercase text-slate-400">Geçerli Cevapta</div>
+            <div class="mt-0.5 font-mono text-xl font-extrabold text-indigo-700">${pct(m.accuracy_valid_only)}</div>
+            <div class="text-[11px] text-slate-500">${m.outcomes.correct || 0}/${validCnt} geçerli</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 p-3">
+            <div class="text-[10px] font-bold uppercase text-slate-400">Medyan Süre</div>
+            <div class="mt-0.5 font-mono text-lg font-bold text-slate-800">${(m.median_ms / 1000).toFixed(1)} sn</div>
+            <div class="text-[11px] text-slate-400">50. yüzdelik</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 p-3">
+            <div class="text-[10px] font-bold uppercase text-slate-400">p95 Süre</div>
+            <div class="mt-0.5 font-mono text-lg font-bold text-slate-800">${(m.p95_ms / 1000).toFixed(1)} sn</div>
+            <div class="text-[11px] text-slate-400">95. yüzdelik</div>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex h-2.5 w-full overflow-hidden rounded-full bg-slate-100">${barSegments}</div>
+          <div class="flex flex-wrap gap-3 pt-0.5">${outcomeLegend}</div>
+        </div>
+      </div>`;
+  }).join('');
+
+  /* 2. Belirsizlik (Bootstrap) & Konsensüs Oylaması */
+  let analysisHtml = '';
+  if (analysis && analysis.models?.length) {
+    const diffNotes = (analysis.differences || []).map((d) => {
+      const est = (d.difference.estimate * 100).toFixed(1);
+      const low = (d.difference.low * 100).toFixed(1);
+      const high = (d.difference.high * 100).toFixed(1);
+      const sign = d.difference.estimate >= 0 ? '+' : '';
+      return `<div class="rounded-xl border border-indigo-100 bg-indigo-50/60 px-3.5 py-2 text-xs text-indigo-950">
+        <b>${esc(d.model_a)} − ${esc(d.model_b)}:</b> <span class="font-mono font-bold">${sign}${est}%</span> (%95 GA: <span class="font-mono">${low}% .. ${high}%</span>) · ${esc(d.model_a)} <b>${d.a_better_questions}</b> soruda, ${esc(d.model_b)} <b>${d.b_better_questions}</b> soruda daha başarılı.
+      </div>`;
+    }).join('');
+
+    analysisHtml = `
+      <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm space-y-3">
+        <div>
+          <h2 class="text-sm font-extrabold text-slate-900">İstatistiksel Belirsizlik (%95 Eşleştirilmiş Bootstrap)</h2>
+          <p class="text-xs text-slate-500">${analysis.questions} soru × ${analysis.repeats} tekrar (${analysis.samples} bootstrap örneklemi, seed ${analysis.seed})</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-600">
+                <th class="p-2.5 font-bold">Model</th>
+                <th class="p-2.5 font-bold text-right">Doğruluk</th>
+                <th class="p-2.5 font-bold text-right">%95 Güven Aralığı</th>
+                <th class="p-2.5 font-bold text-right">Tutarlı Soru</th>
+                <th class="p-2.5 font-bold text-right">Hep Doğru</th>
+                <th class="p-2.5 font-bold text-right">Hiç Doğru Değil</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${analysis.models.map((m) => `
+                <tr>
+                  <td class="p-2.5 font-mono font-bold text-slate-900">${esc(m.model_id)}</td>
+                  <td class="p-2.5 text-right font-mono font-bold text-indigo-700">${pct(m.accuracy.estimate)}</td>
+                  <td class="p-2.5 text-right font-mono">${pct(m.accuracy.low)} – ${pct(m.accuracy.high)}</td>
+                  <td class="p-2.5 text-right font-mono">${m.consistent_questions}/${analysis.questions}</td>
+                  <td class="p-2.5 text-right font-mono text-emerald-700 font-semibold">${m.all_correct_questions}</td>
+                  <td class="p-2.5 text-right font-mono text-rose-600">${m.none_correct_questions}</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+        ${diffNotes}
+      </div>`;
+  }
+
+  let consensusHtml = '';
+  if (combinedConsensus) {
+    const repeats = cfg.repeats || exp?.repeats || 1;
+    const rows = [];
+    Object.entries(perModelConsensus).forEach(([m, c]) => {
+      if (c) rows.push({ name: `${m} (kendi tekrarları)`, votes: repeats, c });
+    });
+    if (models.length > 1) {
+      rows.push({ name: 'Tüm Modeller (Birleşik Konsensüs)', votes: models.length * repeats, c: combinedConsensus, highlight: true });
+    }
+    consensusHtml = `
+      <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm space-y-3">
+        <div>
+          <h2 class="text-sm font-extrabold text-slate-900">Konsensüs ve Süreç Denetimli (Adım Ağırlıklı) Oylama</h2>
+          <p class="text-xs text-slate-500">Anahtar kullanılmadan SymPy eşdeğerliğiyle kümelenen cevapların standart ve adım ağırlıklı oylama karşılaştırması</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-600">
+                <th class="p-2.5 font-bold">Oylayan</th>
+                <th class="p-2.5 font-bold text-right">Oy/Soru</th>
+                <th class="p-2.5 font-bold text-right">Standart Oylama</th>
+                <th class="p-2.5 font-bold text-right">Süreç Ağırlıklı</th>
+                <th class="p-2.5 font-bold text-right">Oybirliği İsabeti</th>
+                <th class="p-2.5 font-bold text-right">Eşitlik</th>
+                <th class="p-2.5 font-bold text-right">En Az 1 Doğru</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${rows.map(({ name, votes, c, highlight }) => {
+                const un = c.by_agreement?.unanimous;
+                return `<tr class="${highlight ? 'bg-indigo-50/50 font-bold' : ''}">
+                  <td class="p-2.5 font-mono text-slate-900">${esc(name)}</td>
+                  <td class="p-2.5 text-right font-mono">${votes}</td>
+                  <td class="p-2.5 text-right font-mono font-bold text-indigo-700">${pct(c.accuracy)} (${c.outcomes.correct}/${c.questions})</td>
+                  <td class="p-2.5 text-right font-mono font-bold text-emerald-700">${pct(c.weighted_accuracy)} (${c.weighted_outcomes?.correct ?? c.outcomes.correct}/${c.questions})</td>
+                  <td class="p-2.5 text-right font-mono">${un ? `${un.correct}/${un.attempts}` : '—'}</td>
+                  <td class="p-2.5 text-right font-mono">${c.outcomes.tie || 0}</td>
+                  <td class="p-2.5 text-right font-mono">${pct(c.any_correct)}</td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  /* 3. Konu ve Zorluk Dağılımı Grafikleri (Tıklanabilir Filtre Satırları) */
+  function renderGroupComparison(key, labelsMap, title) {
+    const groups = [...new Set(models.flatMap((m) => Object.keys(m[key] || {})))];
+    return `
+      <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-slate-900">${esc(title)}</h3>
+          ${key === 'by_topic' ? '<span class="text-[11px] text-slate-400">Satıra tıklayarak filtreleyin</span>' : ''}
+        </div>
+        <div class="space-y-2.5">
+          ${groups.map((g) => `
+            <div ${key === 'by_topic' ? `onclick="filterByTopicRow('${esc(g)}')" class="interactive-card cursor-pointer rounded-xl border border-slate-100 p-2.5 hover:border-indigo-200 space-y-1"` : 'class="rounded-xl border border-slate-100 p-2.5 space-y-1"'}>
+              <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+                <span>${esc(labelsMap[g] || g)}</span>
+                ${key === 'by_topic' ? '<span class="text-[10px] font-normal text-indigo-600">Denemeleri gör →</span>' : ''}
+              </div>
+              <div class="space-y-1">
+                ${models.map((m, idx) => {
+                  const item = (m[key] || {})[g];
+                  if (!item) return '';
+                  const w = Math.round((item.accuracy || 0) * 100);
+                  const color = MODEL_PALETTE[idx % MODEL_PALETTE.length];
+                  return `
+                    <div class="flex items-center gap-2 text-[11px]">
+                      <span class="w-28 truncate font-mono text-slate-600">${esc(m.model_id)}</span>
+                      <div class="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden">
+                        <div class="h-full rounded-full" style="width:${w}%; background:${color}"></div>
+                      </div>
+                      <span class="w-20 text-right font-mono font-semibold text-slate-700">${pctInt(item.accuracy)} (${item.correct}/${item.attempts})</span>
+                    </div>`;
+                }).join('')}
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>`;
+  }
+
+  /* 4. Deneme Kayıtları Tablosu (Filtrelenebilir) */
+  const uniqueTopics = [...new Set(attempts.map((a) => a.topic))];
+  const uniqueOutcomes = [...new Set(attempts.map((a) => a.outcome))];
+
+  $('expContent').innerHTML = `
+    <div class="grid grid-cols-1 gap-4 ${models.length > 1 ? 'lg:grid-cols-2' : ''}">${modelCards}</div>
+    <div class="grid grid-cols-1 gap-4 ${analysisHtml && consensusHtml ? 'xl:grid-cols-2' : ''}">${analysisHtml}${consensusHtml}</div>
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      ${renderGroupComparison('by_topic', TOPICS, 'Konuya Göre Doğruluk Oranları')}
+      ${renderGroupComparison('by_difficulty', DIFF, 'Zorluk Düzeyine Göre Doğruluk Oranları')}
+    </div>
+
+    <!-- Denemeler Gezgini -->
+    <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 id="attemptsTableCaption" class="text-sm font-extrabold text-slate-900">Kayıtlı Denemeler Gezgini</h2>
+          <p class="text-xs text-slate-500">Bir deneme satırına tıklayarak tam çözüm adımlarını ve SymPy doğrulama ayrıntılarını inceleyebilirsiniz.</p>
+        </div>
+        <div id="attemptsCountLabel" class="font-mono text-xs font-bold text-indigo-700"></div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+        <select id="fExpModel" aria-label="Model filtresi" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700">
+          <option value="all">Tüm Modeller</option>
+          ${models.map((m) => `<option value="${esc(m.model_id)}">${esc(m.model_id)}</option>`).join('')}
+        </select>
+        <select id="fExpTopic" aria-label="Konu filtresi" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700">
+          <option value="all">Tüm Konular</option>
+          ${uniqueTopics.map((t) => `<option value="${esc(t)}">${esc(TOPICS[t] || t)}</option>`).join('')}
+        </select>
+        <select id="fExpOutcome" aria-label="Sonuç filtresi" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700">
+          <option value="all">Tüm Sonuç Durumları</option>
+          ${uniqueOutcomes.map((o) => `<option value="${esc(o)}">${esc(OUTCOME_META[o]?.label || o)}</option>`).join('')}
+        </select>
+        <input id="fExpSearch" type="search" placeholder="Soru kimliği veya cevap ara…" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-800 placeholder:text-slate-400">
+      </div>
+
+      <div id="attemptsTableWrapper" tabindex="0" role="region" aria-labelledby="attemptsTableCaption" class="table-wrapper stackable border border-slate-200 scroll-thin">
+        <table class="text-left text-xs" style="--label-2:'Model'; --label-3:'Konu'; --label-4:'Zorluk'; --label-5:'Sonuç'; --label-6:'Son Cevap'; --label-7:'Süre';">
+          <thead>
+            <tr class="border-b border-slate-200 bg-slate-50 text-slate-600">
+              <th class="p-3 font-bold">Soru</th>
+              <th class="p-3 font-bold">Model</th>
+              <th class="p-3 font-bold">Konu</th>
+              <th class="p-3 font-bold">Zorluk</th>
+              <th class="p-3 font-bold">Sonuç</th>
+              <th class="p-3 font-bold">Son Cevap</th>
+              <th class="p-3 font-bold text-right">Süre</th>
+            </tr>
+          </thead>
+          <tbody id="attemptsTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </div>`;
+
+  $('fExpModel').onchange = (e) => { state.expFilterModel = e.target.value; renderAttemptsTableRows(); };
+  $('fExpTopic').onchange = (e) => { state.expFilterTopic = e.target.value; renderAttemptsTableRows(); };
+  $('fExpOutcome').onchange = (e) => { state.expFilterOutcome = e.target.value; renderAttemptsTableRows(); };
+  $('fExpSearch').oninput = (e) => { state.expFilterSearch = e.target.value.toLowerCase(); renderAttemptsTableRows(); };
+
+  state.expFilterModel = 'all';
+  state.expFilterTopic = 'all';
+  state.expFilterOutcome = 'all';
+  state.expFilterSearch = '';
+  renderAttemptsTableRows();
+}
+
+function renderAttemptsTableRows() {
+  const rows = state.currentAttempts.filter((a) =>
+    (state.expFilterModel === 'all' || a.model_id === state.expFilterModel) &&
+    (state.expFilterTopic === 'all' || a.topic === state.expFilterTopic) &&
+    (state.expFilterOutcome === 'all' || a.outcome === state.expFilterOutcome) &&
+    (!state.expFilterSearch || a.question_id.toLowerCase().includes(state.expFilterSearch) || String(a.final_answer || '').toLowerCase().includes(state.expFilterSearch))
+  );
+  $('attemptsCountLabel').textContent = `${rows.length} / ${state.currentAttempts.length} deneme gösteriliyor`;
+
+  $('attemptsTableBody').innerHTML = rows.slice(0, 300).map((a) => {
+    const meta = OUTCOME_META[a.outcome] || { label: a.outcome, badge: 'bg-slate-100 text-slate-700' };
+    return `
+      <tr data-aid="${esc(a.attempt_id)}" class="cursor-pointer transition hover:bg-indigo-50/40">
+        <th class="p-3 font-mono font-bold text-indigo-700">${esc(a.question_id)}</th>
+        <td class="p-3 font-mono text-slate-800">${esc(a.model_id)}</td>
+        <td class="p-3 text-slate-600">${esc(TOPICS[a.topic] || a.topic)}</td>
+        <td class="p-3 text-slate-600">${esc(DIFF[a.difficulty] || a.difficulty)}</td>
+        <td class="p-3"><span class="rounded-full border px-2 py-0.5 text-[11px] font-bold ${meta.badge}">${esc(meta.label)}</span></td>
+        <td class="p-3 font-mono font-semibold text-slate-800">${esc(a.final_answer || '—')}</td>
+        <td class="p-3 text-right font-mono text-slate-500">${(a.elapsed_ms / 1000).toFixed(2)} sn</td>
+      </tr>`;
+  }).join('') || `<tr><td colspan="7" class="p-6 text-center text-slate-400">Eşleşen deneme bulunamadı.</td></tr>`;
+
+  $('attemptsTableBody').querySelectorAll('tr[data-aid]').forEach((tr) => {
+    tr.onclick = () => openAttemptModal(tr.dataset.aid);
+  });
+}
+
+async function openAttemptModal(attemptId) {
+  const modal = $('modalAttempt');
+  if (!modal) return;
+  $('attemptModalSub').textContent = `Deneme ID: ${attemptId}`;
+  $('attemptModalBody').innerHTML = `<div class="p-6 text-center text-xs text-slate-500">Deneme ayrıntısı yükleniyor…</div>`;
+  modal.showModal();
+  try {
+    const detail = await api(`/attempts/${attemptId}`);
+    $('attemptModalSub').textContent = `${detail.question.id} · ${detail.provider.model_id} · ${detail.question.dataset_id}`;
+    $('attemptModalBody').innerHTML = `
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-1.5">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-mono font-bold text-indigo-700">${esc(detail.question.id)}</span>
+          <span class="text-slate-500">${esc(TOPICS[detail.question.topic] || detail.question.topic)} · ${esc(DIFF[detail.question.difficulty] || '')}</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-wrap">${esc(detail.question.text)}</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        ${stat('Modelin Cevabı', detail.provider.solution?.final_answer || '—')}
+        ${stat('Cevap Anahtarı', detail.verification?.normalized_expected || '—')}
+        ${stat('Süre', secs(detail.provider.elapsed_ms))}
+      </div>
+      ${solutionCard(detail, true)}
+    `;
+    $('btnOpenInSolve').onclick = async () => {
+      closeTopLayer(modal);
+      await openQuestionInLab(detail.question.dataset_id, detail.question.id);
+    };
+    setTimeout(renderAllMath, 15);
+  } catch (err) {
+    $('attemptModalBody').innerHTML = banner('bad', 'Deneme Yüklenemedi', err.message);
+  }
+}
+
+function downloadBlob(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+async function loadDataset() {
+  $('list').innerHTML = '<div class="p-6 text-center text-xs text-slate-400">Sorular yükleniyor…</div>';
+  state.questions = await api(`/questions?dataset_id=${$('dataset').value}`);
+  state.topic = 'all';
+  renderTopics();
+  renderList();
+  if (state.questions.length) select(state.questions[0].id);
+}
+
+async function init() {
+  setupDialogLightDismiss($('modalCustomQ'));
+  setupDialogLightDismiss($('modalAttempt'));
+
+  $('dataset').innerHTML = Object.entries(DATASETS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+  $('dataset').onchange = () => { if (!state.busy) loadDataset(); };
+  $('search').oninput = renderList;
+  $('topicSelect').onchange = (e) => { state.topic = e.target.value; renderTopics(); renderList(); };
+  if ($('btnPrevQ')) $('btnPrevQ').onclick = () => stepQuestion(-1);
+  if ($('btnNextQ')) $('btnNextQ').onclick = () => stepQuestion(1);
+
+  $('diffFilters').querySelectorAll('button').forEach((btn) => {
+    btn.onclick = () => {
+      state.difficulty = btn.dataset.d;
+      $('diffFilters').querySelectorAll('button').forEach((b) => {
+        b.className = b.dataset.d === state.difficulty
+          ? 'rounded-md bg-white px-2 py-0.5 text-slate-800 shadow-sm'
+          : 'rounded-md px-2 py-0.5 text-slate-500 hover:text-slate-800';
+      });
+      renderList();
+    };
+  });
+
+  $('random').onclick = () => {
+    if (state.busy) return;
+    const f = filtered();
+    if (f.length) select(f[Math.floor(Math.random() * f.length)].id);
+  };
+  $('solve').onclick = solve;
+  $('solveV3').onclick = solveV3;
+  $('btnPerturb').onclick = runPerturbationTest;
+  $('clearhist').onclick = () => { localStorage.removeItem(STORE); renderHistory(); renderList(); };
+  renderHistory();
+
+  /* Model seçim kısayolları */
+  $('btnSelectAllModels').onclick = () => {
+    const ollama = state.providers.find((p) => p.id === 'ollama');
+    (ollama ? ollama.models : []).forEach((m) => state.models.add(m));
+    renderModels();
+  };
+  $('btnSingleModel').onclick = () => {
+    const ollama = state.providers.find((p) => p.id === 'ollama');
+    state.models.clear();
+    if (ollama && ollama.models.length) state.models.add(ollama.models[0]);
+    renderModels();
+  };
+
+  /* Özel Soru <dialog> kontrolleri */
+  const modalCustomQ = $('modalCustomQ');
+  $('btnCustomQ').onclick = () => { modalCustomQ?.showModal(); $('customQText')?.focus(); };
+  $('closeCustomQ').onclick = () => closeTopLayer(modalCustomQ);
+  $('cancelCustomQ').onclick = () => closeTopLayer(modalCustomQ);
+  $('submitCustomQ').onclick = () => {
+    const text = $('customQText')?.value.trim();
+    if (!text) { alert('Lütfen soru metni girin.'); return; }
+    const ans = $('customQAns')?.value.trim();
+    state.q = {
+      id: 'ÖZEL-001',
+      text,
+      answer: { value: ans || '—' },
+      topic: 'Özel Soru',
+      difficulty: 'Serbest',
+      assumptions: ['Gerçek sayılarda çözülür.'],
+      dataset_id: 'custom',
+      is_custom: true,
+    };
+    updateQuestionCard(state.q);
+    $('result').className = EMPTY_CLASS;
+    $('result').innerHTML = EMPTY_HTML;
+    closeTopLayer(modalCustomQ);
+    setTimeout(renderAllMath, 10);
+  };
+
+  /* Deneme Ayrıntı <dialog> kapatma */
+  $('closeAttemptModal').onclick = () => closeTopLayer($('modalAttempt'));
+
+  /* Deney Sonuçları Kontrolleri */
+  $('chkShowMockExp').onchange = renderExperimentsDropdown;
+  $('btnRefreshExp').onclick = () => { state.experimentsLoaded = false; loadExperimentsList(); };
+  $('expSelect').onchange = (e) => {
+    const showMock = $('chkShowMockExp')?.checked;
+    let visible = state.experiments.filter((x) => showMock || !x.is_mock);
+    if (!visible.length) visible = state.experiments;
+    renderExperimentCardsCarousel(visible, e.target.value);
+    loadExperimentDetail(e.target.value);
+  };
+  $('btnDownloadCsv').onclick = () => {
+    if (!state.currentAttempts.length) return;
+    const header = 'attempt_id,question_id,model_id,topic,difficulty,outcome,final_answer,elapsed_ms\n';
+    const body = state.currentAttempts.map((a) =>
+      [a.attempt_id, a.question_id, a.model_id, a.topic, a.difficulty, a.outcome, `"${String(a.final_answer || '').replace(/"/g, '""')}"`, a.elapsed_ms].join(',')
+    ).join('\n');
+    downloadBlob(header + body, `deney-${state.currentExpId}.csv`, 'text/csv;charset=utf-8');
+  };
+  $('btnDownloadJson').onclick = () => {
+    if (!state.currentSummary) return;
+    downloadBlob(JSON.stringify(state.currentSummary, null, 2), `deney-${state.currentExpId}-ozet.json`, 'application/json');
+  };
+
+  /* URL Hash ile Başlangıç Sekmesi */
+  const initialHash = (location.hash || '').replace('#', '');
+  if (['solve', 'results', 'quality'].includes(initialHash)) {
+    applyViewDOM(initialHash);
+  }
+
+  try {
+    state.providers = await api('/providers');
+    const ollama = state.providers.find((p) => p.id === 'ollama');
+    if (ollama && ollama.models.length) state.models.add(ollama.models[0]);
+    renderModels();
+    await loadDataset();
+  } catch (e) {
+    $('qtext').textContent = 'API\'ye ulaşılamadı: ' + e.message;
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>

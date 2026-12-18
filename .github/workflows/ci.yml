@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.17"
+          enable-cache: true
+      - name: Install locked dependencies and pinned Python
+        run: uv sync --locked
+      - name: Lint
+        run: uv run --locked ruff check .
+      - name: Format
+        run: uv run --locked ruff format --check .
+      - name: Test application and dataset
+        run: uv run --locked pytest -q
+      - name: Validate datasets and answer keys
+        run: |
+          uv run --locked python -m scripts.validate_dataset --all
+          uv run --locked python -m scripts.build_evaluation_set --check
+      - name: Validate PostgreSQL setup
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+          docker compose up -d --wait --wait-timeout 90 db
+          docker compose exec -T db sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT 1"'
+      - name: Test PostgreSQL migrations and persistence
+        env:
+          BMU_RUN_DB_TESTS: "1"
+        run: uv run --locked --env-file .env pytest tests/integration -q
+      - name: Stop PostgreSQL
+        if: always()
+        run: docker compose --env-file .env.example down

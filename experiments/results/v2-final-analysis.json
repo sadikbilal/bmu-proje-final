@@ -1,0 +1,176 @@
+{
+  "is_mock": false,
+  "questions": 996,
+  "repeats": 3,
+  "samples": 10000,
+  "seed": 2026,
+  "models": [
+    {
+      "model_id": "qwen2.5:7b",
+      "accuracy": {
+        "estimate": 0.1355421686746988,
+        "low": 0.11981258366800535,
+        "high": 0.15160642570281124
+      },
+      "consistent_questions": 639,
+      "all_correct_questions": 33,
+      "none_correct_questions": 729
+    },
+    {
+      "model_id": "llama3.1:8b",
+      "accuracy": {
+        "estimate": 0.039491298527443104,
+        "low": 0.03112449799196787,
+        "high": 0.04819277108433735
+      },
+      "consistent_questions": 487,
+      "all_correct_questions": 3,
+      "none_correct_questions": 903
+    },
+    {
+      "model_id": "qwen3:8b",
+      "accuracy": {
+        "estimate": 0.3176037483266399,
+        "low": 0.2938420348058903,
+        "high": 0.3420348058902276
+      },
+      "consistent_questions": 570,
+      "all_correct_questions": 170,
+      "none_correct_questions": 521
+    },
+    {
+      "model_id": "gemma3:4b",
+      "accuracy": {
+        "estimate": 0.12315930388219544,
+        "low": 0.10843373493975904,
+        "high": 0.13888888888888887
+      },
+      "consistent_questions": 415,
+      "all_correct_questions": 34,
+      "none_correct_questions": 755
+    },
+    {
+      "model_id": "mistral:7b",
+      "accuracy": {
+        "estimate": 0.0066934404283801865,
+        "low": 0.003681392235609103,
+        "high": 0.010040160642570281
+      },
+      "consistent_questions": 462,
+      "all_correct_questions": 0,
+      "none_correct_questions": 977
+    }
+  ],
+  "differences": [
+    {
+      "model_a": "qwen2.5:7b",
+      "model_b": "llama3.1:8b",
+      "difference": {
+        "estimate": 0.09605087014725569,
+        "low": 0.08032128514056225,
+        "high": 0.11211512717536812
+      },
+      "a_better_questions": 237,
+      "b_better_questions": 45
+    },
+    {
+      "model_a": "qwen2.5:7b",
+      "model_b": "qwen3:8b",
+      "difference": {
+        "estimate": -0.1820615796519411,
+        "low": -0.20381526104417672,
+        "high": -0.1609772423025435
+      },
+      "a_better_questions": 70,
+      "b_better_questions": 398
+    },
+    {
+      "model_a": "qwen2.5:7b",
+      "model_b": "gemma3:4b",
+      "difference": {
+        "estimate": 0.012382864792503348,
+        "low": -0.003012048192771094,
+        "high": 0.028112449799196776
+      },
+      "a_better_questions": 159,
+      "b_better_questions": 138
+    },
+    {
+      "model_a": "qwen2.5:7b",
+      "model_b": "mistral:7b",
+      "difference": {
+        "estimate": 0.1288487282463186,
+        "low": 0.11311914323962516,
+        "high": 0.14491298527443106
+      },
+      "a_better_questions": 265,
+      "b_better_questions": 11
+    },
+    {
+      "model_a": "llama3.1:8b",
+      "model_b": "qwen3:8b",
+      "difference": {
+        "estimate": -0.2781124497991968,
+        "low": -0.30220883534136544,
+        "high": -0.25468540829986613
+      },
+      "a_better_questions": 29,
+      "b_better_questions": 457
+    },
+    {
+      "model_a": "llama3.1:8b",
+      "model_b": "gemma3:4b",
+      "difference": {
+        "estimate": -0.08366800535475233,
+        "low": -0.09939759036144577,
+        "high": -0.06894243641231593
+      },
+      "a_better_questions": 46,
+      "b_better_questions": 211
+    },
+    {
+      "model_a": "llama3.1:8b",
+      "model_b": "mistral:7b",
+      "difference": {
+        "estimate": 0.03279785809906292,
+        "low": 0.024431057563587683,
+        "high": 0.04149933065595716
+      },
+      "a_better_questions": 87,
+      "b_better_questions": 11
+    },
+    {
+      "model_a": "qwen3:8b",
+      "model_b": "gemma3:4b",
+      "difference": {
+        "estimate": 0.19444444444444448,
+        "low": 0.17302543507362786,
+        "high": 0.21653279785809906
+      },
+      "a_better_questions": 394,
+      "b_better_questions": 61
+    },
+    {
+      "model_a": "qwen3:8b",
+      "model_b": "mistral:7b",
+      "difference": {
+        "estimate": 0.31091030789825974,
+        "low": 0.28747489959839356,
+        "high": 0.3350066934404284
+      },
+      "a_better_questions": 474,
+      "b_better_questions": 3
+    },
+    {
+      "model_a": "gemma3:4b",
+      "model_b": "mistral:7b",
+      "difference": {
+        "estimate": 0.11646586345381525,
+        "low": 0.10174029451137884,
+        "high": 0.13219544846050868
+      },
+      "a_better_questions": 236,
+      "b_better_questions": 8
+    }
+  ]
+}

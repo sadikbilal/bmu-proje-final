@@ -1,0 +1,68 @@
+"""FastAPI uygulamasının giriş noktası."""
+
+from contextlib import asynccontextmanager
+from pathlib import Path
+from typing import Literal
+
+from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+from sqlalchemy import Engine
+from sqlalchemy.exc import SQLAlchemyError
+from starlette.responses import JSONResponse, RedirectResponse
+
+from backend.database import make_engine
+from backend.routes import router
+
+
+class HealthResponse(BaseModel):
+    status: Literal["ok"] = "ok"
+
+
+def health() -> HealthResponse:
+    """API'nin çalıştığını bildirir; veritabanı veya model bağlantısını kontrol etmez."""
+    return HealthResponse()
+
+
+WEB_DIR = Path(__file__).resolve().parents[1] / "web"
+
+
+def create_app(engine: Engine | None = None) -> FastAPI:
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        app.state.engine = engine if engine is not None else make_engine()
+        try:
+            yield
+        finally:
+            if engine is None:
+                app.state.engine.dispose()
+
+    app = FastAPI(
+        title="BMU — Soru Çözümü ve Cevap Doğrulama",
+        description="Matematik çözümleri ve model karşılaştırmaları için API.",
+        version="0.1.0",
+        lifespan=lifespan,
+    )
+    app.add_api_route("/health", health, response_model=HealthResponse, tags=["Sistem"])
+    app.include_router(router)
+    # Tek sayfalık web arayüzü; aynı kaynaktan API'yi çağırır.
+    app.mount("/app", StaticFiles(directory=WEB_DIR, html=True), name="web")
+    app.add_api_route("/", lambda: RedirectResponse("/app/"), include_in_schema=False)
+
+    @app.exception_handler(SQLAlchemyError)
+    async def database_error(request, exc):
+        # SQL, bağlantı adresi ve parolayı HTTP yanıtına taşımayız.
+        return JSONResponse(
+            status_code=503,
+            content={
+                "detail": {
+                    "code": "database_unavailable",
+                    "message": "Veritabanı işlemi tamamlanamadı.",
+                }
+            },
+        )
+
+    return app
+
+
+app = create_app()

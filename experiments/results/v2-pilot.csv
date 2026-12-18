@@ -1,0 +1,385 @@
+attempt_id,question_id,model_id,topic,difficulty,outcome,elapsed_ms,final_answer
+8f4b9697-0c04-542c-b0e6-b332cf68c1e3,YKSD-ANA-001,qwen2.5:7b,calculus,medium,correct,9898.35299599872,1
+17f507f0-f14a-5e57-aa00-49ee0fd76a5c,YKSD-ANA-001,qwen2.5:7b,calculus,medium,correct,5303.551648999928,1
+e6f4d33d-8aa3-566c-963b-fca65f9d6a12,YKSD-ANA-002,qwen2.5:7b,calculus,hard,correct,4290.550067998993,6
+1809396f-b0e0-5da5-9544-3702d5397651,YKSD-ANA-002,qwen2.5:7b,calculus,hard,correct,3505.766815998868,6
+8c6cd620-8573-5e48-9040-c6370caebc5c,YKSD-DIZ-001,qwen2.5:7b,sequences,medium,correct,4458.471780999389,47
+ec5196ab-7359-58c5-bf8a-d689200f8c79,YKSD-DIZ-001,qwen2.5:7b,sequences,medium,correct,3418.6149399993155,47
+a5ccbe9a-5f01-59d3-a398-18a1aef6f071,YKSD-DIZ-002,qwen2.5:7b,sequences,hard,incorrect,3427.292074000434,187
+d9ad5bc5-741a-53f8-84aa-acdf904fd024,YKSD-DIZ-002,qwen2.5:7b,sequences,hard,unverifiable,4000.456384001154,3 + 6 + 12 + 24 + 48 + 96 = 185
+ac356076-f4be-5051-9faa-9561a2ab7960,YKSD-ESI-001,qwen2.5:7b,absolute_inequality,medium,correct,4296.469818000332,21
+a2b13a9b-9617-53d7-80c8-2f1345e07e61,YKSD-ESI-001,qwen2.5:7b,absolute_inequality,medium,correct,5136.048254998968,21
+a3dbb749-c24c-5d7c-b955-85b4f398440d,YKSD-ESI-002,qwen2.5:7b,absolute_inequality,hard,unverifiable,4178.264926998963,-4 * 6 = -24
+c1c8aa7d-bf27-55f6-9e1b-06f5af516e4e,YKSD-ESI-002,qwen2.5:7b,absolute_inequality,hard,incorrect,6074.86918900031,24
+aa6b6b1b-cf4e-5cc0-85e2-b4ae07f2cc46,YKSD-FON-001,qwen2.5:7b,functions,medium,correct,3310.8448150014738,10
+b1a4ad03-7cc0-5acd-81b4-8c5a9e6398a4,YKSD-FON-001,qwen2.5:7b,functions,medium,correct,2801.9935110005463,10
+74832438-165b-50a9-8b58-35ba4d2f4fa9,YKSD-FON-002,qwen2.5:7b,functions,hard,correct,2715.4818770013662,8/3
+1fb0f064-fa76-5683-8ec6-ae9ba654c5b2,YKSD-FON-002,qwen2.5:7b,functions,hard,correct,3417.6769770001556,8/3
+eaad1c7e-9a22-5845-9bb5-d8db044a00df,YKSD-LOG-001,qwen2.5:7b,logarithms,medium,correct,3906.1294150014874,8
+389ce6ce-34c7-5396-8cf4-92287d488117,YKSD-LOG-001,qwen2.5:7b,logarithms,medium,correct,3432.5429760010593,8
+d7507da7-8083-5de3-b506-0867e85b909a,YKSD-LOG-002,qwen2.5:7b,logarithms,hard,correct,3668.147042999408,4
+5aaf4057-1403-51d6-abc9-cd73210b9317,YKSD-LOG-002,qwen2.5:7b,logarithms,hard,correct,4155.759079998461,4
+67bad3a0-c743-55ef-a545-56c13775067f,YKSD-OLS-001,qwen2.5:7b,counting_probability,medium,correct,3847.561587999735,30
+6967ec03-6297-5d9d-8375-b6afa40dc583,YKSD-OLS-001,qwen2.5:7b,counting_probability,medium,correct,4051.1719580008503,30
+c663e18c-a907-5763-99e9-27239706b3da,YKSD-OLS-002,qwen2.5:7b,counting_probability,hard,correct,5207.326639998428,5/6
+22087a0e-f886-5d50-9567-26b327d5421e,YKSD-OLS-002,qwen2.5:7b,counting_probability,hard,correct,4210.2595350006595,5/6
+0697bd9d-10ab-5d8c-bd77-1261077e84c1,YKSD-PKD-001,qwen2.5:7b,polynomials_quadratics,medium,correct,4155.872057001034,29
+6451b2ad-54ac-5f2b-b9cf-fa29d3903a9e,YKSD-PKD-001,qwen2.5:7b,polynomials_quadratics,medium,correct,2810.974375999649,29
+dc49428d-d09c-5ea4-88a4-6ff03d96ae25,YKSD-PKD-002,qwen2.5:7b,polynomials_quadratics,hard,incorrect,7015.6292200008465,5
+05f8dd08-4179-5039-8f1d-a4d329e61e30,YKSD-PKD-002,qwen2.5:7b,polynomials_quadratics,hard,incorrect,6975.391080000918,9
+5ddc31a8-4af8-5d6a-9ff0-e5aae21bf1bf,YKSD-PRB-001,qwen2.5:7b,number_problems,medium,correct,4890.654621998692,54
+420464c4-bf3a-561b-bd00-0c10361b06a0,YKSD-PRB-001,qwen2.5:7b,number_problems,medium,correct,6021.420401000796,54
+bd0261d6-5afb-589c-b99e-1c4188571515,YKSD-PRB-002,qwen2.5:7b,number_problems,hard,incorrect,7980.359327999395,11
+a8535e70-cba4-5fba-ae0d-04b89da33d6c,YKSD-PRB-002,qwen2.5:7b,number_problems,hard,correct,5614.115235001009,8
+b35b990c-fc9a-55dc-bba8-805b7e943bde,YKSD-SAY-001,qwen2.5:7b,divisibility,easy,correct,6297.7912000005745,852
+2a010e2e-f50d-579d-a1b1-641afea3ffb8,YKSD-SAY-001,qwen2.5:7b,divisibility,easy,correct,3136.4054099994974,852
+e1709890-f704-5905-8cf8-71dc4490eceb,YKSD-SAY-002,qwen2.5:7b,divisibility,medium,correct,6858.933053999863,13
+2a385216-da48-5e6c-8865-5694b4285fa1,YKSD-SAY-002,qwen2.5:7b,divisibility,medium,incorrect,7567.3345619998145,0
+5ee1348e-5a8b-5603-b634-6d45b350beef,YKSD-TRG-001,qwen2.5:7b,trigonometry,easy,correct,2279.6690100003616,2
+cf7ed5d9-56cb-5331-aafa-450724c58d54,YKSD-TRG-001,qwen2.5:7b,trigonometry,easy,correct,2517.7251330005674,2
+1aace6a3-78f7-520a-a5a9-7479296c284d,YKSD-TRG-002,qwen2.5:7b,trigonometry,medium,correct,5165.431193001496,31/20
+971443be-7c72-5ce5-ae90-0e2f32831402,YKSD-TRG-002,qwen2.5:7b,trigonometry,medium,correct,6279.0500259998225,31/20
+fbbe1721-f285-5550-b308-242af1bd4ea5,YKSD-USK-001,qwen2.5:7b,exponents_roots,easy,correct,3034.5768179995503,4
+96e9577b-499d-5e76-b75e-107add7da16e,YKSD-USK-001,qwen2.5:7b,exponents_roots,easy,correct,2783.2871159989736,4
+8fcdc03c-9f9f-5588-a539-784faf2ff4bf,YKSD-USK-002,qwen2.5:7b,exponents_roots,medium,correct,3269.0227080001932,4*sqrt(3)
+8b6dfa11-6a38-5539-898a-3b1095a96a9f,YKSD-USK-002,qwen2.5:7b,exponents_roots,medium,correct,4812.466870000208,4*sqrt(3)
+fa155a61-c503-5038-b812-64e88e60efab,YKSD-YUZ-001,qwen2.5:7b,percent_profit,easy,correct,2727.432436999152,680
+dcefcfc5-4aa1-5440-80e4-0bbece806087,YKSD-YUZ-001,qwen2.5:7b,percent_profit,easy,correct,2546.201580000343,680
+dfa1ce2d-b190-5cf6-92d5-a1da6c72cb73,YKSD-YUZ-002,qwen2.5:7b,percent_profit,hard,incorrect,7624.834565000128,15
+a0264629-3206-5008-af07-5c3f22b37340,YKSD-YUZ-002,qwen2.5:7b,percent_profit,hard,incorrect,5912.173952001467,26.6666666667
+df216f40-0703-5a48-aabf-24d20ba8c04d,YKSD-ANA-001,llama3.1:8b,calculus,medium,correct,10874.709842000811,1
+bcd3e632-4e3f-59be-885f-f70e288d341c,YKSD-ANA-001,llama3.1:8b,calculus,medium,correct,3360.038449000058,1
+8e16e2c3-486a-53d0-bdb2-8a4c07018b5f,YKSD-ANA-002,llama3.1:8b,calculus,hard,correct,5918.425677000414,6
+f0541213-47a9-5dcd-9ff3-c972571f2204,YKSD-ANA-002,llama3.1:8b,calculus,hard,correct,4016.4415669987648,8 - 4 + 2
+581c8812-f277-5da3-94df-7557c6d6e7cf,YKSD-DIZ-001,llama3.1:8b,sequences,medium,invalid_response,22903.875691001303,
+b15561a8-6573-556c-858d-c473db6def44,YKSD-DIZ-001,llama3.1:8b,sequences,medium,correct,3996.073272999638,47
+bb09e6be-5233-5d95-8bdb-9179d5917ba0,YKSD-DIZ-002,llama3.1:8b,sequences,hard,correct,4681.334795999646,189
+befbe2cc-cadb-573f-8b18-356064c4259b,YKSD-DIZ-002,llama3.1:8b,sequences,hard,correct,4370.77114100066,189
+c273d251-d996-57b5-b29f-a45b44d92c35,YKSD-ESI-001,llama3.1:8b,absolute_inequality,medium,unverifiable,10032.561312000325,-6 ve 4
+970417a6-210a-51c2-b46d-162a2fd35673,YKSD-ESI-001,llama3.1:8b,absolute_inequality,medium,incorrect,2221.5157959999488,6
+8dc339b2-4beb-590f-8800-5ae4a3eae6f7,YKSD-ESI-002,llama3.1:8b,absolute_inequality,hard,incorrect,3377.7395199995226,-2
+a17385f7-9f73-57fe-90a2-d16c3e66c2b1,YKSD-ESI-002,llama3.1:8b,absolute_inequality,hard,incorrect,10377.245685000162,-12
+7d0166a9-c3a1-56bd-9f49-7470d9981e7a,YKSD-FON-001,llama3.1:8b,functions,medium,correct,2584.6122879993345,10
+f6909729-4129-5057-899a-bacc39ce5847,YKSD-FON-001,llama3.1:8b,functions,medium,correct,2655.4768350015365,10
+a5a4c5ec-cf09-5a6a-a6d1-45e7bd704ef3,YKSD-FON-002,llama3.1:8b,functions,hard,incorrect,15031.525888000033,17/4
+2ab837ec-5d11-58ad-b1c8-755a480b159b,YKSD-FON-002,llama3.1:8b,functions,hard,incorrect,5169.475249998868,13/4
+e6bc11f4-23e0-592c-9df6-905e207e3096,YKSD-LOG-001,llama3.1:8b,logarithms,medium,unverifiable,8467.905083000005,5 + 4 = 9
+449650de-1efc-5876-b580-0c58efd48db8,YKSD-LOG-001,llama3.1:8b,logarithms,medium,incorrect,2677.700652000567,5
+03d4e768-14fc-5781-b518-0cc727005091,YKSD-LOG-002,llama3.1:8b,logarithms,hard,correct,4087.6698560005025,4
+ffdd56c6-78ae-5e6a-87c8-22433ea24a25,YKSD-LOG-002,llama3.1:8b,logarithms,hard,correct,5765.159691998633,4
+3591d212-7c93-53ec-94a7-0b29b33c12b5,YKSD-OLS-001,llama3.1:8b,counting_probability,medium,incorrect,4088.997726999878,60
+fd10d3cc-87a2-5987-aafc-1269b4e69338,YKSD-OLS-001,llama3.1:8b,counting_probability,medium,correct,2531.3556479995896,30
+277dc735-39d5-5f3c-8730-460026da0d69,YKSD-OLS-002,llama3.1:8b,counting_probability,hard,incorrect,7523.584278000271,136/125
+c5f3bc55-d866-5d09-934d-93ea6f8254ed,YKSD-OLS-002,llama3.1:8b,counting_probability,hard,incorrect,7327.770019999662,11/10
+2c2f7a11-ad0e-57a3-ab42-ed0b31d98cc4,YKSD-PKD-001,llama3.1:8b,polynomials_quadratics,medium,correct,4379.644846001611,29
+19c06b88-f515-5e0e-a77e-4f3a824c2cdd,YKSD-PKD-001,llama3.1:8b,polynomials_quadratics,medium,incorrect,4150.495933999991,58
+bc94682a-ccff-5538-af4b-6c104ffbf406,YKSD-PKD-002,llama3.1:8b,polynomials_quadratics,hard,incorrect,10172.40416200002,-4/3
+45b3bc2c-a5b4-50c4-89b1-5743e0fda282,YKSD-PKD-002,llama3.1:8b,polynomials_quadratics,hard,unverifiable,10988.283200000296,a*b = 0
+edbeb045-2b56-552c-bcaa-e685424bde3b,YKSD-PRB-001,llama3.1:8b,number_problems,medium,invalid_response,21825.77185199989,
+570f25ec-c45e-5347-9374-07e565f5b2af,YKSD-PRB-001,llama3.1:8b,number_problems,medium,incorrect,5301.118179000696,6
+04f19386-fcee-5c2d-b442-97ea05f8f213,YKSD-PRB-002,llama3.1:8b,number_problems,hard,invalid_response,21784.227180000016,
+a910b644-1351-55f0-b1e3-d107340cc12e,YKSD-PRB-002,llama3.1:8b,number_problems,hard,incorrect,6892.743280001014,14
+81eda43d-accb-5d41-a4f2-7678792bab2f,YKSD-SAY-001,llama3.1:8b,divisibility,easy,incorrect,2322.2198610001215,924
+3f07851f-c012-58b0-a1ef-e697034a6353,YKSD-SAY-001,llama3.1:8b,divisibility,easy,incorrect,1489.8966119999386,10932
+d5fcd33c-3571-5b99-9dea-fe7537c77ad1,YKSD-SAY-002,llama3.1:8b,divisibility,medium,incorrect,6690.290123999148,9
+3207b7d5-d5f8-5d52-8459-5f3281f6bb03,YKSD-SAY-002,llama3.1:8b,divisibility,medium,incorrect,5561.195956999654,23
+5bee7f2e-9b63-512d-bad6-a92bdb94377f,YKSD-TRG-001,llama3.1:8b,trigonometry,easy,correct,2949.415555000087,2
+7218ac87-b707-5927-aaca-0508efe9ae8b,YKSD-TRG-001,llama3.1:8b,trigonometry,easy,correct,2529.684246001125,2
+cf41ff50-f042-5f6c-801b-1ebc62d57e4b,YKSD-TRG-002,llama3.1:8b,trigonometry,medium,incorrect,5459.463478000544,0.9556
+4a001c29-b704-510c-9da7-cb6685ab28e7,YKSD-TRG-002,llama3.1:8b,trigonometry,medium,incorrect,3670.790752001267,7/5
+dcfc7bf4-c448-5b8a-b0b9-83ccc920e3c1,YKSD-USK-001,llama3.1:8b,exponents_roots,easy,correct,4633.3968519993505,4
+5f22a3eb-dbf6-59a3-b870-cd56c7f9faa0,YKSD-USK-001,llama3.1:8b,exponents_roots,easy,correct,2157.7815959990403,4
+e503b3e1-b985-5b91-aa61-c8001dba8e2d,YKSD-USK-002,llama3.1:8b,exponents_roots,medium,unverifiable,3709.2527849999897,6.928203230275509
+07a8f89c-8fba-5e32-a219-abf7dcc2add6,YKSD-USK-002,llama3.1:8b,exponents_roots,medium,unverifiable,3108.0322320012783,4√3
+284451ec-f0c6-5e80-8358-0b4df2ccfe6b,YKSD-YUZ-001,llama3.1:8b,percent_profit,easy,correct,2979.426717000024,680
+a9b121c4-82e4-582b-b207-91721b79a109,YKSD-YUZ-001,llama3.1:8b,percent_profit,easy,incorrect,2371.5049649999855,92.000
+2090ebbb-db9a-5989-8394-a87140f6fb59,YKSD-YUZ-002,llama3.1:8b,percent_profit,hard,correct,5040.790638000544,420
+449e7777-1ca7-56f0-9b86-a9b320ce76ea,YKSD-YUZ-002,llama3.1:8b,percent_profit,hard,incorrect,18741.705365999223,60
+cd565be2-b748-5822-b030-1819f76f0ac2,YKSD-ANA-001,qwen3:8b,calculus,medium,correct,10002.283165000335,1
+1d114c95-010a-5b88-b97b-66555adee8c1,YKSD-ANA-001,qwen3:8b,calculus,medium,correct,3437.9355029996077,1
+b15622d6-3cf4-5c81-9128-6101a3c46988,YKSD-ANA-002,qwen3:8b,calculus,hard,correct,4217.694556000424,6
+603ea088-f453-5dfd-ba6a-41e1871533b3,YKSD-ANA-002,qwen3:8b,calculus,hard,correct,4288.325477999024,6
+0caed0e7-e064-56b3-a13a-a9a3544ac9bd,YKSD-DIZ-001,qwen3:8b,sequences,medium,correct,4926.432752999972,47
+2bae85d4-760c-5de6-8701-6aff9617e4ee,YKSD-DIZ-001,qwen3:8b,sequences,medium,correct,5541.733469999599,47
+c775732c-88be-5c11-be8f-d7ca1a90761b,YKSD-DIZ-002,qwen3:8b,sequences,hard,correct,4780.988538001111,189
+123ed9b7-e4ab-574b-84b5-898684af4826,YKSD-DIZ-002,qwen3:8b,sequences,hard,correct,3456.897205000132,189
+7c0dd37e-47d6-5d4f-adb8-c294ce2856d1,YKSD-ESI-001,qwen3:8b,absolute_inequality,medium,correct,5708.293003999643,21
+56682c31-6b17-5315-a9ac-9e4eb9130183,YKSD-ESI-001,qwen3:8b,absolute_inequality,medium,correct,7280.987289001132,21
+db096645-f744-566c-a89a-34d9405a29bc,YKSD-ESI-002,qwen3:8b,absolute_inequality,hard,correct,8982.831589999478,-24
+2317ec05-ae6c-5844-8920-17aaa9d14e6a,YKSD-ESI-002,qwen3:8b,absolute_inequality,hard,incorrect,5954.592654999942,6
+d87546b7-04d8-5c90-a3ad-971289431cbe,YKSD-FON-001,qwen3:8b,functions,medium,correct,3409.5588420004788,10
+e2cffb0a-0d99-5aab-bb4b-bc8c4b057b84,YKSD-FON-001,qwen3:8b,functions,medium,correct,2609.3619469993428,10
+7da8b2ad-3963-51c2-baff-55a7d2ca3319,YKSD-FON-002,qwen3:8b,functions,hard,correct,6319.760984999448,8/3
+f696d41b-4dff-5d6a-88ba-ae71d2b9897a,YKSD-FON-002,qwen3:8b,functions,hard,incorrect,4135.996252998666,-2/3
+3ad09d92-fe69-517e-86b7-702a69596cce,YKSD-LOG-001,qwen3:8b,logarithms,medium,correct,3739.663121999911,8
+b6df2d70-8bb7-512d-bd57-b88fe0d64603,YKSD-LOG-001,qwen3:8b,logarithms,medium,correct,3002.5957230009226,8
+61768b68-9ee9-5216-8a9a-60b2a6f4dd7b,YKSD-LOG-002,qwen3:8b,logarithms,hard,correct,3179.2440570006875,4
+4b349cce-da74-5311-984e-7b7b6a10a4c0,YKSD-LOG-002,qwen3:8b,logarithms,hard,correct,6220.669706999615,4
+ee34a607-8935-5e01-b0f1-7ea95f83e45c,YKSD-OLS-001,qwen3:8b,counting_probability,medium,correct,3930.971543999476,30
+89475f20-ab78-5a76-b97d-0a938a44b9cd,YKSD-OLS-001,qwen3:8b,counting_probability,medium,correct,3914.6102870017785,30
+7d8f35a3-c8c8-59ce-9f30-14695388053d,YKSD-OLS-002,qwen3:8b,counting_probability,hard,correct,5572.416539998812,5/6
+ae94015c-74e9-5c83-9b10-b8719eb9d5b1,YKSD-OLS-002,qwen3:8b,counting_probability,hard,correct,4642.277290000493,5/6
+8a4b93de-8fe5-5c9a-b2cc-2586a9af9787,YKSD-PKD-001,qwen3:8b,polynomials_quadratics,medium,correct,5765.778761000547,29
+dc9feb4e-055c-5167-ae70-681a38871065,YKSD-PKD-001,qwen3:8b,polynomials_quadratics,medium,correct,4032.109545998537,29
+18c868cc-349b-5afd-905c-f0e81cd5de49,YKSD-PKD-002,qwen3:8b,polynomials_quadratics,hard,correct,8927.958336998927,3
+1da005cd-b2e1-5971-a840-d5fa26eaebff,YKSD-PKD-002,qwen3:8b,polynomials_quadratics,hard,correct,7093.634973998633,3
+63dbd1e5-c5a0-5741-9e0c-11ff61653f52,YKSD-PRB-001,qwen3:8b,number_problems,medium,incorrect,5601.888078001139,18
+40904136-20cf-58e6-9c57-9094278709ae,YKSD-PRB-001,qwen3:8b,number_problems,medium,correct,5985.331277001023,54
+286952cd-e419-52ff-bf06-f53caabad280,YKSD-PRB-002,qwen3:8b,number_problems,hard,correct,5963.193613999465,8
+fdb446c2-56cd-5f3f-8d3f-41256fce7a0f,YKSD-PRB-002,qwen3:8b,number_problems,hard,correct,6093.954267000299,8
+a59c2437-a34a-50d6-b1f1-495eb63ad587,YKSD-SAY-001,qwen3:8b,divisibility,easy,correct,4323.5374619998765,852
+5e4d6176-727f-5044-8c59-d42780f7a418,YKSD-SAY-001,qwen3:8b,divisibility,easy,correct,3816.3595080004598,852
+2731e802-2ad3-5009-a87b-4525dce4fbd6,YKSD-SAY-002,qwen3:8b,divisibility,medium,correct,6032.589146998362,13
+79afe4b2-b629-56da-b9d2-ac50fea3b9c5,YKSD-SAY-002,qwen3:8b,divisibility,medium,incorrect,6009.540331999233,5
+b5f548b7-6a38-562c-af07-129af4dca347,YKSD-TRG-001,qwen3:8b,trigonometry,easy,correct,2473.529225000675,2
+d0a543be-912c-5592-a86e-2f8f61b5578c,YKSD-TRG-001,qwen3:8b,trigonometry,easy,correct,2432.872565999787,2
+3245aa0a-81f9-59f7-9bef-2cbcf252b2ef,YKSD-TRG-002,qwen3:8b,trigonometry,medium,correct,5585.459092999372,31/20
+acad5821-7661-5e7f-9340-6a558f0d4727,YKSD-TRG-002,qwen3:8b,trigonometry,medium,correct,4715.607447000366,31/20
+4f045e0d-d95d-54dd-a803-f6b7d831032f,YKSD-USK-001,qwen3:8b,exponents_roots,easy,correct,2443.681442000525,4
+47091351-2dcd-5b7b-b606-866958f36e03,YKSD-USK-001,qwen3:8b,exponents_roots,easy,correct,3299.566543000765,4
+97983b0a-9745-511d-82a1-971c33bce23a,YKSD-USK-002,qwen3:8b,exponents_roots,medium,unverifiable,3491.0531459991034,4√3
+308c85ed-c2f7-59e5-af1b-d764e6eb9a26,YKSD-USK-002,qwen3:8b,exponents_roots,medium,unverifiable,3525.5101269995066,4√3
+93e5d537-5ed2-5d4d-9717-0582c06a0630,YKSD-YUZ-001,qwen3:8b,percent_profit,easy,correct,2482.3973279999336,680
+90125a55-10ac-55f6-88ec-4c857d381e11,YKSD-YUZ-001,qwen3:8b,percent_profit,easy,correct,2278.901304000101,680
+a7eb6394-6d28-51fb-b194-c00b5185ea2c,YKSD-YUZ-002,qwen3:8b,percent_profit,hard,correct,5252.385960000538,420
+0b8db7fc-8fa6-57ea-8fc2-589bf7eeaf1b,YKSD-YUZ-002,qwen3:8b,percent_profit,hard,correct,5124.209121999229,420
+92b897ba-6d26-5dfe-8994-672a84a8c5f9,YKSD-ANA-001,deepseek-r1:8b,calculus,medium,invalid_response,22872.636905000036,
+458d5069-c538-5aa2-9c86-7b1091e3176b,YKSD-ANA-001,deepseek-r1:8b,calculus,medium,incorrect,16788.50142400006,2
+7be4b177-5108-5aa9-b8a9-5a5acc060490,YKSD-ANA-002,deepseek-r1:8b,calculus,hard,correct,17434.183748999203,6
+bac04567-3662-5f1d-a4c5-3e97d324fa8b,YKSD-ANA-002,deepseek-r1:8b,calculus,hard,incorrect,13911.006120999446,-3
+0b42fdfd-fbfd-519e-aaf3-4b7599a36885,YKSD-DIZ-001,deepseek-r1:8b,sequences,medium,invalid_response,23286.208602999977,
+a21f37c1-5d4c-5ad7-b472-6117fd77399e,YKSD-DIZ-001,deepseek-r1:8b,sequences,medium,correct,19522.748514998966,47
+ff7ce95a-efc4-5f7b-8f8f-ad2c07fbaa73,YKSD-DIZ-002,deepseek-r1:8b,sequences,hard,invalid_response,23345.15809700133,
+e1aef695-31f2-5d81-bb66-29bb1458aca8,YKSD-DIZ-002,deepseek-r1:8b,sequences,hard,incorrect,15938.303201000963,63
+4f81320a-0372-57da-a925-f2f9086056b8,YKSD-ESI-001,deepseek-r1:8b,absolute_inequality,medium,invalid_response,23380.67310400038,
+c293acea-9398-5d36-92a0-e576a9c91a13,YKSD-ESI-001,deepseek-r1:8b,absolute_inequality,medium,invalid_response,23315.2392840002,
+1af67dfa-94c0-5e3a-9b86-05558ac9e8ad,YKSD-ESI-002,deepseek-r1:8b,absolute_inequality,hard,invalid_response,23382.32715599952,
+2dfbeb20-173b-5e13-b6fb-5a0a28c9ffb3,YKSD-ESI-002,deepseek-r1:8b,absolute_inequality,hard,invalid_response,23304.78781400052,
+a00093bb-bf10-5b20-8488-81962f6a9c4b,YKSD-FON-001,deepseek-r1:8b,functions,medium,correct,21269.63656600128,10
+261ed66a-e713-5e57-b3de-6b970437b62e,YKSD-FON-001,deepseek-r1:8b,functions,medium,correct,11406.54560999974,10
+a9bbac91-3806-5917-beb1-c0071130bb91,YKSD-FON-002,deepseek-r1:8b,functions,hard,invalid_response,23367.052314999455,
+6277f56b-b068-57e2-b3ba-84319bfc40ae,YKSD-FON-002,deepseek-r1:8b,functions,hard,invalid_response,23280.28691899999,
+54325d68-8223-504d-a18f-11acbedaefe5,YKSD-LOG-001,deepseek-r1:8b,logarithms,medium,invalid_response,23297.28927299948,
+c9ea3a9c-2feb-577d-85c6-acc1b02c5d1b,YKSD-LOG-001,deepseek-r1:8b,logarithms,medium,invalid_response,23294.33757699917,
+87c97a3f-884e-52df-b804-8c3bd3d4cac1,YKSD-LOG-002,deepseek-r1:8b,logarithms,hard,incorrect,18837.480600999697,-1/2
+b5cd0c26-a0b9-5fa3-bd38-4d42e042424d,YKSD-LOG-002,deepseek-r1:8b,logarithms,hard,invalid_response,23263.07177200033,
+a7e74886-4c6e-5cc1-bf17-717eeec39e52,YKSD-OLS-001,deepseek-r1:8b,counting_probability,medium,invalid_response,23304.54357399867,
+88435bbd-0128-5d25-bc8c-ec61bdc0895d,YKSD-OLS-001,deepseek-r1:8b,counting_probability,medium,invalid_response,23344.798486999935,
+7d7cbc8e-13d5-5c93-8b8f-01f49dce34d6,YKSD-OLS-002,deepseek-r1:8b,counting_probability,hard,invalid_response,23281.23431700078,
+83c6e0c5-58f6-547e-92e1-72d01bb38260,YKSD-OLS-002,deepseek-r1:8b,counting_probability,hard,invalid_response,23222.079808998387,
+33cd9109-7768-55e5-bb8c-af2a584835bc,YKSD-PKD-001,deepseek-r1:8b,polynomials_quadratics,medium,invalid_response,23318.68613699953,
+3e53e6e5-ed4d-5f0e-9753-f1713d0929f1,YKSD-PKD-001,deepseek-r1:8b,polynomials_quadratics,medium,correct,17083.227267001348,29
+f1a0c167-944c-575b-a9cd-7a8ae10269bf,YKSD-PKD-002,deepseek-r1:8b,polynomials_quadratics,hard,invalid_response,23307.751616999667,
+a8a9a2a9-2d48-54e9-ba6a-8ea132337c7d,YKSD-PKD-002,deepseek-r1:8b,polynomials_quadratics,hard,correct,21585.686225000245,3
+c6530131-5a26-5952-a85a-7ecf613c4441,YKSD-PRB-001,deepseek-r1:8b,number_problems,medium,invalid_response,23351.21261600034,
+1e601978-ab09-5cf8-a14a-b28a4547cd37,YKSD-PRB-001,deepseek-r1:8b,number_problems,medium,correct,19208.957587999976,54
+ec0fe3a5-3eba-5d81-8ac1-6572c5e77c79,YKSD-PRB-002,deepseek-r1:8b,number_problems,hard,invalid_response,23586.228205000225,
+dceba34b-997c-569a-af40-38513b91dec9,YKSD-PRB-002,deepseek-r1:8b,number_problems,hard,invalid_response,23942.41381199936,
+6b3a0920-9105-5454-8aff-d35754bc8169,YKSD-SAY-001,deepseek-r1:8b,divisibility,easy,incorrect,16012.394248000419,-962/1875
+4cc447e3-213d-505c-bc86-a1b3d0fc30eb,YKSD-SAY-001,deepseek-r1:8b,divisibility,easy,invalid_response,23889.151021001453,
+947104ed-9fc8-5f0c-93f7-bb8300a8ab84,YKSD-SAY-002,deepseek-r1:8b,divisibility,medium,invalid_response,23943.575851999412,
+56c9f2af-5442-5e41-a8ee-2cc3b091ca4d,YKSD-SAY-002,deepseek-r1:8b,divisibility,medium,invalid_response,23916.087786999924,
+26aae37d-1587-5142-8d05-e0fe81f173be,YKSD-TRG-001,deepseek-r1:8b,trigonometry,easy,correct,13105.398326000795,2.0
+7de205bb-b859-55cc-b259-a270fc445519,YKSD-TRG-001,deepseek-r1:8b,trigonometry,easy,correct,20049.790434000897,2
+768e50ce-5909-5629-97cd-9f4188c77efb,YKSD-TRG-002,deepseek-r1:8b,trigonometry,medium,invalid_response,23676.533394000217,
+521d6d73-e1c4-59aa-bcca-2d8951f0b2f9,YKSD-TRG-002,deepseek-r1:8b,trigonometry,medium,correct,21175.357910000457,31/20
+6a315399-7cf8-5bbd-8273-f08d35669656,YKSD-USK-001,deepseek-r1:8b,exponents_roots,easy,incorrect,13091.709795999122,8/1
+0c82bd6c-a42d-56fb-9452-70c0bfeee9ba,YKSD-USK-001,deepseek-r1:8b,exponents_roots,easy,invalid_response,23384.6136810007,
+576bfe2c-5d00-59c1-b63a-c8842c119ebd,YKSD-USK-002,deepseek-r1:8b,exponents_roots,medium,correct,13990.867345999504,\sqrt{75} - \sqrt{27} + \sqrt{12}
+4515a3ad-b739-5312-8eee-cbf0317acfb0,YKSD-USK-002,deepseek-r1:8b,exponents_roots,medium,correct,11456.223419001617,4*sqrt(3)
+121b2438-40f8-5cfd-ac5f-501a9c8ae059,YKSD-YUZ-001,deepseek-r1:8b,percent_profit,easy,incorrect,16306.658056000742,42
+a5e92689-bbf2-58c7-abd5-a0631e33ddf5,YKSD-YUZ-001,deepseek-r1:8b,percent_profit,easy,invalid_response,23497.46753599902,
+0bcb3156-b1dc-5b41-9a2c-1f9aca06dc10,YKSD-YUZ-002,deepseek-r1:8b,percent_profit,hard,invalid_response,24056.320764000702,
+0b18c544-218e-538d-962a-0fff83f9bd1a,YKSD-YUZ-002,deepseek-r1:8b,percent_profit,hard,correct,20821.822449999672,420
+b3632a32-a657-5afe-b97f-cd4340287e09,YKSD-ANA-001,qwen2-math:7b,calculus,medium,correct,9480.741951001619,1
+f4ef1da9-949e-5692-935b-f057c978c70c,YKSD-ANA-001,qwen2-math:7b,calculus,medium,correct,4567.443250998622,1
+3b920931-2923-5220-b2e2-f14c6fab211e,YKSD-ANA-002,qwen2-math:7b,calculus,hard,unverifiable,1981.555930000468,8-4+2-0=6
+482342a0-8811-5728-b932-278718e11604,YKSD-ANA-002,qwen2-math:7b,calculus,hard,invalid_response,1137.2723959993891,
+3697203e-d700-5ea5-895c-89a066236699,YKSD-DIZ-001,qwen2-math:7b,sequences,medium,incorrect,1986.4114489992062,41
+b90fdcb4-446b-53e9-82db-c27e154446cb,YKSD-DIZ-001,qwen2-math:7b,sequences,medium,correct,3507.975552998687,47
+8715f772-e654-5086-91cc-630a9cdd390e,YKSD-DIZ-002,qwen2-math:7b,sequences,hard,correct,3264.92232199962,189
+16ec9862-2567-53c0-95af-a9ba51873de9,YKSD-DIZ-002,qwen2-math:7b,sequences,hard,correct,3628.573263000362,189
+a557386e-621f-5622-b7c4-56e0a6ad154e,YKSD-ESI-001,qwen2-math:7b,absolute_inequality,medium,unverifiable,2977.6538040005107,1 + 2 + 3 + 4 + 5 + 6 = 21
+1e430c25-3ca8-54b3-bcb1-eaaca59c9e43,YKSD-ESI-001,qwen2-math:7b,absolute_inequality,medium,correct,5108.341216000554,21
+f7bb0c2e-75d5-51a1-8ab4-e6a5db12dfb5,YKSD-ESI-002,qwen2-math:7b,absolute_inequality,hard,incorrect,1482.6744029996917,8
+406767e2-310c-55dd-a69f-f7cfb43b550b,YKSD-ESI-002,qwen2-math:7b,absolute_inequality,hard,incorrect,1640.1497629994992,42
+8a8c53e2-5e5f-5779-83d8-c1a86b979978,YKSD-FON-001,qwen2-math:7b,functions,medium,correct,2108.734014998845,10
+4f7ef600-437b-5461-bb51-97875ab6d712,YKSD-FON-001,qwen2-math:7b,functions,medium,correct,2055.3872830005275,10
+b8a9c2d2-50df-56c4-9aac-83977255c0da,YKSD-FON-002,qwen2-math:7b,functions,hard,unverifiable,3291.6364100001374,f⁻¹(5) = (5 + 3)/(5 - 2) = 8/3
+395542e4-0ad1-5d09-ac33-601530a8cf63,YKSD-FON-002,qwen2-math:7b,functions,hard,correct,3417.367869998998,8/3
+6067f728-bd72-5f8d-96a9-510d71d45d08,YKSD-LOG-001,qwen2-math:7b,logarithms,medium,correct,3173.429770000439,8
+26ab135a-4e0f-5ff1-8f99-f598e364f9e2,YKSD-LOG-001,qwen2-math:7b,logarithms,medium,correct,2991.051613998934,8
+c965b33d-6095-508f-8ea9-d450543f846d,YKSD-LOG-002,qwen2-math:7b,logarithms,hard,correct,2459.4356340003287,4
+2d28269b-e361-54c9-ac22-049926f5e1f8,YKSD-LOG-002,qwen2-math:7b,logarithms,hard,correct,2869.0372919991205,x = 4
+ecc13221-53f6-5561-8aa3-ac152c746233,YKSD-OLS-001,qwen2-math:7b,counting_probability,medium,provider_error,6374.164852999456,
+c9081094-79f7-5f58-8b7e-9d785d075557,YKSD-OLS-001,qwen2-math:7b,counting_probability,medium,correct,3926.6833840010804,30
+f1df0ecc-81c2-5ad5-bb29-39c7ed804a58,YKSD-OLS-002,qwen2-math:7b,counting_probability,hard,correct,3907.394650999777,5/6
+c82120bd-a44b-5891-9274-d17c51e978ad,YKSD-OLS-002,qwen2-math:7b,counting_probability,hard,correct,6288.301133999994,5/6
+2c70b172-3f1f-5ade-8a41-a7371704793d,YKSD-PKD-001,qwen2-math:7b,polynomials_quadratics,medium,correct,2998.732218000441,29
+e8b01ba4-938b-52be-aff9-7c4ed1cc994c,YKSD-PKD-001,qwen2-math:7b,polynomials_quadratics,medium,correct,4588.681438999629,29
+597d4220-1e44-58ae-9daa-32253c330c6d,YKSD-PKD-002,qwen2-math:7b,polynomials_quadratics,hard,invalid_response,1759.6977810007957,
+4fb31793-1370-5b65-99f4-eba6bb177ba6,YKSD-PKD-002,qwen2-math:7b,polynomials_quadratics,hard,correct,12378.416240999286,3
+a8770fdc-6ac2-56f4-9b9a-23d711e0db77,YKSD-PRB-001,qwen2-math:7b,number_problems,medium,correct,4084.6657429992774,54
+83392656-f75f-50c3-8e99-9baf8b81d7cd,YKSD-PRB-001,qwen2-math:7b,number_problems,medium,unverifiable,9576.32047900006,Babbanın bugünkü yaşı 18 dislike
+86a87f7b-776d-5962-8aa6-d88aad7e5502,YKSD-PRB-002,qwen2-math:7b,number_problems,hard,unverifiable,5555.129824000687,"Berk, 12 günde bitirir"
+1e1079dd-dbd3-530c-b02c-75375714426f,YKSD-PRB-002,qwen2-math:7b,number_problems,hard,correct,4831.972751000649,8
+348b9523-80e3-5d5f-9027-2be81e8b8df2,YKSD-SAY-001,qwen2-math:7b,divisibility,easy,unverifiable,2767.5347789991065,12 + 840 = 852
+52a89b18-f4d9-55c7-ae49-ea1f067ae13b,YKSD-SAY-001,qwen2-math:7b,divisibility,easy,correct,1921.6346260000137,852
+68f27fef-590e-531a-9566-a35f14ad21e9,YKSD-SAY-002,qwen2-math:7b,divisibility,medium,incorrect,7752.783220999845,18
+08401444-6990-5cfa-8542-9e1dc6ae0584,YKSD-SAY-002,qwen2-math:7b,divisibility,medium,incorrect,8079.515700999764,1190
+de3c261c-f735-5abc-8b03-cfddd8e51718,YKSD-TRG-001,qwen2-math:7b,trigonometry,easy,correct,2117.638805999377,2
+af0d990d-6263-560f-b52d-2c84b1bd4079,YKSD-TRG-001,qwen2-math:7b,trigonometry,easy,unverifiable,2260.1126699992165,1/2 + 1/2 + 1 = 2
+9eab6b13-0370-51e4-b212-946e9e536558,YKSD-TRG-002,qwen2-math:7b,trigonometry,medium,incorrect,4405.349579999893,17/20
+a22dcbbd-d5bf-5811-baf2-63406de3f026,YKSD-TRG-002,qwen2-math:7b,trigonometry,medium,correct,3781.7357129988523,31/20
+bd37b10e-2014-50fe-b27a-41fa1cccd15f,YKSD-USK-001,qwen2-math:7b,exponents_roots,easy,correct,1837.4856780010305,4
+373f1562-e5fc-5974-95c9-d10d2259162b,YKSD-USK-001,qwen2-math:7b,exponents_roots,easy,correct,2510.953655000776,4
+c31fcf8d-79da-581a-a350-848952be9497,YKSD-USK-002,qwen2-math:7b,exponents_roots,medium,unverifiable,2217.2130979997746,5√3 - 3√3 + 2√3 = 4√3
+616df06d-ae83-5ebe-85c4-7bdeb73112a5,YKSD-USK-002,qwen2-math:7b,exponents_roots,medium,unverifiable,2429.904347000047,5√3 - 3√3 + 2√3 = 4√3
+9464611a-5cd1-5899-a2fe-25637a8d2340,YKSD-YUZ-001,qwen2-math:7b,percent_profit,easy,correct,2551.8619249996846,680
+72e363ef-4e0b-52ee-a52f-3ed59655be4e,YKSD-YUZ-001,qwen2-math:7b,percent_profit,easy,correct,2553.7065120006446,680
+999387e7-5146-5a6b-8f5b-5a1f4c9be529,YKSD-YUZ-002,qwen2-math:7b,percent_profit,hard,incorrect,3575.8335039990925,60
+a43fde1a-f9d9-504d-9a24-827531fcb9cb,YKSD-YUZ-002,qwen2-math:7b,percent_profit,hard,correct,4552.848129000267,420
+f8f98a36-be3d-580d-a354-1ef28579540f,YKSD-ANA-001,gemma3:4b,calculus,medium,incorrect,6631.6154380001535,19
+adcbbf7f-0cc5-5642-bda9-e11166b60a96,YKSD-ANA-001,gemma3:4b,calculus,medium,correct,2243.8226329995814,1
+b5d2a3bd-eda9-551f-9934-38d83d9de0f0,YKSD-ANA-002,gemma3:4b,calculus,hard,correct,2223.6404080013017,6
+6c6e6859-5383-5633-94e3-d684c50ee048,YKSD-ANA-002,gemma3:4b,calculus,hard,correct,3596.670205999544,6
+1cad0f0a-1662-5a0f-9f27-0efde9c5b8d2,YKSD-DIZ-001,gemma3:4b,sequences,medium,correct,2636.888834000274,47
+8c47e568-f7bb-5ad0-a4f8-f8fbcb62bc13,YKSD-DIZ-001,gemma3:4b,sequences,medium,correct,4235.158239998782,47
+a8e2aa85-516e-5b88-9824-a06bc2e64737,YKSD-DIZ-002,gemma3:4b,sequences,hard,correct,3369.3343060003826,189
+4d093f36-11b4-5bcd-8f0a-83924c6e4fbe,YKSD-DIZ-002,gemma3:4b,sequences,hard,correct,3078.6923020004906,189
+9a413d3f-cf0d-52bc-9570-d3eaa196464c,YKSD-ESI-001,gemma3:4b,absolute_inequality,medium,unverifiable,2408.461733999502,3+4+5+6 = 18
+8623bc1a-cf55-5774-8c92-7efb62cb1c80,YKSD-ESI-001,gemma3:4b,absolute_inequality,medium,incorrect,1575.6599209998967,6
+dabb0807-0479-5748-b161-d56f8d4fe238,YKSD-ESI-002,gemma3:4b,absolute_inequality,hard,incorrect,1998.2313820000854,36
+5a2c9d93-b773-56c2-854c-6f0382691630,YKSD-ESI-002,gemma3:4b,absolute_inequality,hard,correct,2051.078778000374,-24
+48fad18b-4123-50ce-9ac8-1ceffd7976b2,YKSD-FON-001,gemma3:4b,functions,medium,correct,1653.89970599972,10
+46e28898-5478-54c4-8afc-ed385a0ba50b,YKSD-FON-001,gemma3:4b,functions,medium,correct,2251.574003999849,10
+e5d65e71-ec9e-52b6-8d4b-90e7d9f8b156,YKSD-FON-002,gemma3:4b,functions,hard,correct,3278.663418999713,8/3
+a9b5c3a2-d037-51bf-8294-d54c5895c124,YKSD-FON-002,gemma3:4b,functions,hard,correct,3040.906972999437,8/3
+f6ade1c1-e0ef-5e76-8f03-9943b6b487b0,YKSD-LOG-001,gemma3:4b,logarithms,medium,correct,3980.245687000206,8
+a8b79f1a-1fa1-56eb-8e20-6c480f943118,YKSD-LOG-001,gemma3:4b,logarithms,medium,correct,3244.1248420000193,8
+0b4a96aa-850c-5f44-8859-ef542bf0ecf4,YKSD-LOG-002,gemma3:4b,logarithms,hard,correct,3095.989737999844,4
+b6c8f0c2-be5d-56c9-90a7-c957beb7fc75,YKSD-LOG-002,gemma3:4b,logarithms,hard,correct,3014.6738160001405,4
+bf012e30-9d0b-5d89-93dc-108a3c1a6a3b,YKSD-OLS-001,gemma3:4b,counting_probability,medium,correct,3686.347193999609,30
+ba2ae224-a6c7-5c36-90f2-f9bdeef31fea,YKSD-OLS-001,gemma3:4b,counting_probability,medium,correct,2695.632608001688,30
+714dc15d-64ea-578d-a0c7-7c65271670f4,YKSD-OLS-002,gemma3:4b,counting_probability,hard,correct,4763.203765000071,5/6
+a602f407-bde5-5a6c-bc07-af56a6d12d94,YKSD-OLS-002,gemma3:4b,counting_probability,hard,incorrect,4239.71366799924,1/6
+be21a305-b83c-5848-b9e4-3450075f4665,YKSD-PKD-001,gemma3:4b,polynomials_quadratics,medium,correct,2761.759788998461,29
+d679983c-c8e3-578d-950c-47b9d333140f,YKSD-PKD-001,gemma3:4b,polynomials_quadratics,medium,correct,2603.588772000876,29
+30ac1d2a-3201-53c9-9002-fd21c917bdc5,YKSD-PKD-002,gemma3:4b,polynomials_quadratics,hard,correct,6604.838238999946,3
+70bf79a2-1058-57d7-ac0e-48405bd1e084,YKSD-PKD-002,gemma3:4b,polynomials_quadratics,hard,incorrect,5388.922090000051,45/4
+7dc4fc96-c5c7-5d53-955e-6b3898ff0050,YKSD-PRB-001,gemma3:4b,number_problems,medium,incorrect,3408.700370999213,27
+712c0e95-af7f-5f6f-aec4-c7ecd7e7af6b,YKSD-PRB-001,gemma3:4b,number_problems,medium,correct,4217.355695000151,54
+a28f254c-10a5-5443-a73a-9959ed173fda,YKSD-PRB-002,gemma3:4b,number_problems,hard,correct,5494.952704000752,8
+8da5ea0b-60e6-521d-9e42-73e94b41739d,YKSD-PRB-002,gemma3:4b,number_problems,hard,invalid_response,15281.929179000144,
+56428d30-3aa8-5ec2-a99a-a9bb264d3438,YKSD-SAY-001,gemma3:4b,divisibility,easy,correct,4437.78569099959,852
+a00c1194-5959-540e-999b-44603f4f0c6e,YKSD-SAY-001,gemma3:4b,divisibility,easy,correct,4188.107605001278,852
+80bccc7e-af8c-57e3-b770-b95bc7be0fd7,YKSD-SAY-002,gemma3:4b,divisibility,medium,incorrect,5749.05518399828,4
+b021dc81-7134-5c57-a5cd-a5f3d619cb55,YKSD-SAY-002,gemma3:4b,divisibility,medium,incorrect,6474.526226000307,9
+065bba35-0883-50f5-a9d0-07e986bf0ee3,YKSD-TRG-001,gemma3:4b,trigonometry,easy,incorrect,1354.103875999499,1
+301ba8b4-46a2-5306-8bf0-f9b2e4b36339,YKSD-TRG-001,gemma3:4b,trigonometry,easy,incorrect,1171.8175440000778,1
+0e8d19d5-c29b-54a9-8cf6-3996742c7202,YKSD-TRG-002,gemma3:4b,trigonometry,medium,incorrect,3245.5479519994697,17/20
+f8555cac-ec45-5c2d-b5dc-6230f6419372,YKSD-TRG-002,gemma3:4b,trigonometry,medium,correct,3304.9308770005155,3/4 + 4/5
+0d8c60ce-4357-50d1-a5be-f6f51cc79511,YKSD-USK-001,gemma3:4b,exponents_roots,easy,correct,1635.3012319996196,32 * 64 / 512
+bd48374f-2ef5-53a9-852f-2d4d828df44e,YKSD-USK-001,gemma3:4b,exponents_roots,easy,correct,2131.574950999493,4
+4fc3e4a6-5139-51af-8d02-7b22671e4fb7,YKSD-USK-002,gemma3:4b,exponents_roots,medium,incorrect,1660.122004999721,5*sqrt(3) + 3*sqrt(3) + 2*sqrt(3)
+7c26f919-7216-5ecb-a4c5-0f11aef6c89f,YKSD-USK-002,gemma3:4b,exponents_roots,medium,incorrect,1587.977768998826,5*sqrt(3) + 3*sqrt(3) + 2*sqrt(3)
+be0bace4-a6c6-5815-986d-e7c494002179,YKSD-YUZ-001,gemma3:4b,percent_profit,easy,correct,1869.484337999893,680
+9a460d98-64dd-53f4-a351-c4c7dafa5eb0,YKSD-YUZ-001,gemma3:4b,percent_profit,easy,correct,1638.9447279998421,680
+ef02e28a-8a3d-5b75-9758-9854fec387a6,YKSD-YUZ-002,gemma3:4b,percent_profit,hard,correct,3563.7483970003814,420
+19464f78-eaf0-5789-a439-c286faff3733,YKSD-YUZ-002,gemma3:4b,percent_profit,hard,correct,9009.463757000049,420
+e33bb2ec-b07d-53c1-8a5c-b331b2a591e6,YKSD-ANA-001,mistral:7b,calculus,medium,incorrect,16026.730577999842,-1
+c63c6acb-e052-514e-bcf1-181fac1a7cc1,YKSD-ANA-001,mistral:7b,calculus,medium,incorrect,6516.1472680010775,-12
+43f917d5-420c-5b83-ba12-fdfd81b4fdca,YKSD-ANA-002,mistral:7b,calculus,hard,incorrect,4491.170589999456,2/3
+77337844-29d5-51e5-b080-2f8921d01471,YKSD-ANA-002,mistral:7b,calculus,hard,unverifiable,11328.68724599939,Integral(x^2 - 2) dx aralarında 0 ve 2 arasında (8/3 + C)
+91a32d05-e075-5ca0-bccf-cd65cef98c67,YKSD-DIZ-001,mistral:7b,sequences,medium,incorrect,7896.768394999526,30
+137697a5-160b-59cd-9550-fe4040c6d97d,YKSD-DIZ-001,mistral:7b,sequences,medium,unverifiable,3822.5133460000507,(12 * (cbrt(a7)))^4 = (12 * 12^2)^4 = 285.31640625
+41978e0e-5312-52b5-ac5a-2ad739024a58,YKSD-DIZ-002,mistral:7b,sequences,hard,incorrect,6348.833321000711,278
+c5f1bc51-f889-5f35-b395-d5c0a5369dc2,YKSD-DIZ-002,mistral:7b,sequences,hard,incorrect,9771.775627999887,41.3074218
+461429c2-3304-5721-86cc-3244a1a4126c,YKSD-ESI-001,mistral:7b,absolute_inequality,medium,unverifiable,6011.303309000141,"Deneme listesi olanağı yüksek olduğundan, bu soruyu şimdilik yazılmamıştır. Hesaplanan sonuçta tam sayı değerinde olması beklenmektedir"
+a5904a1e-f579-5477-bcf8-b562a892fd10,YKSD-ESI-001,mistral:7b,absolute_inequality,medium,unverifiable,5940.110039000501,(7 + sqrt(24))/2 ve (7 - sqrt(24))/2 arasındaki tam sayılar toplamı
+54de132e-b236-52db-aff9-3efb9278754a,YKSD-ESI-002,mistral:7b,absolute_inequality,hard,incorrect,6154.801097000018,8
+79e4666a-0dac-53da-9d93-5b49fe4ec4a9,YKSD-ESI-002,mistral:7b,absolute_inequality,hard,unverifiable,9602.60659099913,X gerçek sayılar içinde bulunan değerlerin çarpımı yoktur
+57653f8f-1c6d-5ed1-a52b-dd7282d917ec,YKSD-FON-001,mistral:7b,functions,medium,correct,5334.876599001291,10
+f1cece52-03c4-5981-a1a8-db598f4da5c3,YKSD-FON-001,mistral:7b,functions,medium,correct,4670.556574999864,10
+97d4a129-fa6b-5100-af98-db5934659b50,YKSD-FON-002,mistral:7b,functions,hard,unverifiable,4590.090601999691,f⁻¹(5) ≈ 2.66667
+bb522bb5-dd1d-5e7a-a5e7-d10282d47571,YKSD-FON-002,mistral:7b,functions,hard,unverifiable,6979.765113999747,f⁻¹(5) = 4/10
+534b20fc-ef9b-5ca0-9506-ea9aeafc67dc,YKSD-LOG-001,mistral:7b,logarithms,medium,incorrect,6239.496764999785,4.000
+136bbd6c-3f34-57ea-b5f8-9d09f0c89c0f,YKSD-LOG-001,mistral:7b,logarithms,medium,unverifiable,3529.0956610006106,3 - 1.5 + 3 = 4.5
+0575a051-afd9-5b66-af86-6ed4bcf0a7fe,YKSD-LOG-002,mistral:7b,logarithms,hard,unverifiable,8125.949692999711,log_2(48-4)
+f08ee65c-f90d-51aa-950c-bfd3546d4df4,YKSD-LOG-002,mistral:7b,logarithms,hard,unverifiable,10007.621242000823,The real number x that satisfies the equation is approximately 5.58505
+e167ab1a-fb53-593c-8cc8-5855e8fd5da0,YKSD-OLS-001,mistral:7b,counting_probability,medium,unverifiable,3855.682825000258,Farklı gruplar oluşturmak için 5*3-2-1=7 tane farklı seçim yapılabilir
+9fbfc7ae-5db0-5267-863b-e847cd99d9e1,YKSD-OLS-001,mistral:7b,counting_probability,medium,incorrect,7598.407552999561,5
+be8916ca-cf53-5926-a8f7-47cd0549d417,YKSD-OLS-002,mistral:7b,counting_probability,hard,unverifiable,10404.370969999945,En az bir kırmızı topu seçmeye gidenlerin olasılığı: 52/120
+04beb01a-8993-55aa-8c7d-2ce776dd6073,YKSD-OLS-002,mistral:7b,counting_probability,hard,incorrect,6681.131584999093,0.4
+fb0b3b03-7494-57b2-b4df-823ca422a9c0,YKSD-PKD-001,mistral:7b,polynomials_quadratics,medium,unverifiable,5944.575213001372,x1^2 + x2^2 = (±sqrt((-7² - 4*10)/4))² + ((±sqrt((-7² - 4*10)/4))²)
+6062f94d-de51-5e38-87ac-85352b5fbfa2,YKSD-PKD-001,mistral:7b,polynomials_quadratics,medium,incorrect,4301.87614299939,(7+sqrt(49-4*10))/2 + (7-sqrt(49-4*10))/2
+483841d5-5e40-5b18-8b2b-4f3554af6b7f,YKSD-PKD-002,mistral:7b,polynomials_quadratics,hard,unverifiable,7948.747962998823,(P(2) + 2*P'(2))/(4^2 - 1)
+6d475728-2a02-56bc-9948-7a97fd79938d,YKSD-PKD-002,mistral:7b,polynomials_quadratics,hard,unverifiable,7648.509857001045,a · b = 1/6 * r
+4e377684-1e4b-5eae-b81d-305b069e3c37,YKSD-PRB-001,mistral:7b,number_problems,medium,unverifiable,5424.503039001138,(c1 + c2) / 2 - 6
+d61703cd-15a7-5186-930c-1b6c382fd196,YKSD-PRB-001,mistral:7b,number_problems,medium,unverifiable,7986.795890999929,(2 * (Babannın yaşı / 3)) - 6
+19c54358-3469-5cb0-a064-600894be4563,YKSD-PRB-002,mistral:7b,number_problems,hard,incorrect,9463.530651000838,12.8
+28868811-1486-5a6b-84a6-854229f665ff,YKSD-PRB-002,mistral:7b,number_problems,hard,incorrect,16186.974185999134,(100 / (1 - (4 * (1/12 + 1/18)) / (1/12 + 1/18)))
+eab7a786-cfd3-5a28-adc9-356bb77a92af,YKSD-SAY-001,mistral:7b,divisibility,easy,incorrect,5950.058690999867,59
+f526a9a4-e7e3-5367-bda3-6b2d441551db,YKSD-SAY-001,mistral:7b,divisibility,easy,incorrect,6482.087693000722,27 + sqrt(21316)
+86c0862f-285b-539d-a9bb-c334d0a37644,YKSD-SAY-002,mistral:7b,divisibility,medium,unverifiable,9314.56125799923,"A'nın değerlerinin toplamı, sorunun hesaplanması sonucunda elde edilecek değerdir"
+dea0674e-0bef-58f8-955f-a214bd8e9062,YKSD-SAY-002,mistral:7b,divisibility,medium,incorrect,8562.835743001415,14
+5df3b4cb-90b2-5296-be44-01c9dae14841,YKSD-TRG-001,mistral:7b,trigonometry,easy,incorrect,6625.848002000566,(√((1+sqrt(3))/2))/2 + (sqrt(3)/2) + 1
+839563c8-57c7-5653-ae05-ecfe1a8a8792,YKSD-TRG-001,mistral:7b,trigonometry,easy,unverifiable,3938.1545840005856,sin(π/6) + cos(π/3) + 1
+5799eba6-7bcc-5ca3-b51b-f33ec2048d9a,YKSD-TRG-002,mistral:7b,trigonometry,medium,incorrect,7319.23967900002,7/5
+543fb2e7-91e9-5ef7-9a20-71acb22acdb7,YKSD-TRG-002,mistral:7b,trigonometry,medium,incorrect,7795.276369000931,(3/5) / sqrt(1 - (9/25)) + sqrt(24/25)
+57a69707-a70d-580b-91fc-9f5ab06a726a,YKSD-USK-001,mistral:7b,exponents_roots,easy,incorrect,5009.274381000068,28
+b0381b1a-912f-5c76-b854-b5b42ab76ec1,YKSD-USK-001,mistral:7b,exponents_roots,easy,correct,2530.980258999989,4
+90923499-3678-540f-bfe8-b8ae29776147,YKSD-USK-002,mistral:7b,exponents_roots,medium,unverifiable,4864.030089000153,6.96415061493785
+cc635fcd-578b-59d6-8915-19a92b1018d1,YKSD-USK-002,mistral:7b,exponents_roots,medium,unverifiable,4448.377970000365,8.66025403784448 - 5.19615242270663 + 3.46410161513775 = 6.00805061513775
+a3135e45-2689-544f-bac3-ff0b58f941c7,YKSD-YUZ-001,mistral:7b,percent_profit,easy,correct,2873.32174400035,680
+8edde1b8-9050-56e8-ba67-3aac135490f3,YKSD-YUZ-001,mistral:7b,percent_profit,easy,unverifiable,2577.51694199942,120 TL
+edd9ec4a-79a0-5dff-a7ea-fda24d9a492a,YKSD-YUZ-002,mistral:7b,percent_profit,hard,unverifiable,5289.22805000002,15.75 TL
+8afe5ef0-0dab-5f91-8b58-5dbf30dd8b82,YKSD-YUZ-002,mistral:7b,percent_profit,hard,incorrect,5428.147373000684,84
+3614078c-90be-505c-926c-2566b2d1e3d1,YKSD-ANA-001,bazobehram/turkish-gemma-9b-t1,calculus,medium,correct,14118.404394999743,1
+bddce47f-9ed3-5395-b7ac-58cd08f1795f,YKSD-ANA-001,bazobehram/turkish-gemma-9b-t1,calculus,medium,correct,6904.081397000482,1
+27280c7f-000b-5883-aaf9-9a390f0cdf54,YKSD-ANA-002,bazobehram/turkish-gemma-9b-t1,calculus,hard,correct,5367.301915999633,6
+2b378fcc-fc06-5d05-b2cd-6a168c85e0b6,YKSD-ANA-002,bazobehram/turkish-gemma-9b-t1,calculus,hard,correct,6862.782514999708,6
+bbecbb29-fbb8-56a1-ab44-f707753acad1,YKSD-DIZ-001,bazobehram/turkish-gemma-9b-t1,sequences,medium,correct,8097.5066119990515,47
+97a857ac-ebec-5255-929b-bc644f720405,YKSD-DIZ-001,bazobehram/turkish-gemma-9b-t1,sequences,medium,correct,5462.700969999787,47
+bec4cdcd-f125-55d8-a32a-f47c55e8ee3d,YKSD-DIZ-002,bazobehram/turkish-gemma-9b-t1,sequences,hard,correct,7044.450731000325,189
+0afc484d-3955-5248-a08f-813811192008,YKSD-DIZ-002,bazobehram/turkish-gemma-9b-t1,sequences,hard,correct,6031.134213999394,189
+39dc82a1-bec8-5168-a9f3-49e3dbffcf87,YKSD-ESI-001,bazobehram/turkish-gemma-9b-t1,absolute_inequality,medium,correct,9006.841776999863,21
+aeb7bdcf-767e-550a-955f-7759c3e88009,YKSD-ESI-001,bazobehram/turkish-gemma-9b-t1,absolute_inequality,medium,incorrect,3457.442949000324,36
+1a7ee65b-4915-5e5c-af50-eef698b6bc86,YKSD-ESI-002,bazobehram/turkish-gemma-9b-t1,absolute_inequality,hard,unverifiable,20001.76447100057,(-4) * 6 = -24
+f5a2a212-5e25-5b28-8cab-0fc6f6cdac8b,YKSD-ESI-002,bazobehram/turkish-gemma-9b-t1,absolute_inequality,hard,unverifiable,15756.76360000034,(-4) * 6 = -24
+939fa474-ed13-5501-89f8-cb8cc9c81070,YKSD-FON-001,bazobehram/turkish-gemma-9b-t1,functions,medium,correct,4480.186296001193,10
+8d0be7ba-618b-5379-b267-f314ca988c38,YKSD-FON-001,bazobehram/turkish-gemma-9b-t1,functions,medium,incorrect,3240.8516819996294,35
+7b5e35db-d913-55ac-be10-f8a8a32c397d,YKSD-FON-002,bazobehram/turkish-gemma-9b-t1,functions,hard,incorrect,5983.777014000225,8.0
+59ac08ec-f372-54a4-9864-b583df4389ba,YKSD-FON-002,bazobehram/turkish-gemma-9b-t1,functions,hard,correct,6187.477769999532,8/3
+3e6339d7-7d62-55b6-b675-8bfb25d76b88,YKSD-LOG-001,bazobehram/turkish-gemma-9b-t1,logarithms,medium,correct,6809.035684000264,8
+01ff3c97-53b3-5d92-b4fe-2c77520ddcd4,YKSD-LOG-001,bazobehram/turkish-gemma-9b-t1,logarithms,medium,incorrect,5091.099668999959,4
+61ef3c39-9963-5361-9741-c4e9945202d0,YKSD-LOG-002,bazobehram/turkish-gemma-9b-t1,logarithms,hard,correct,6765.004786000645,4
+ae6ed281-ee50-5eb9-8e6a-241914c5914f,YKSD-LOG-002,bazobehram/turkish-gemma-9b-t1,logarithms,hard,correct,6378.189893999661,4
+9026f331-b0b2-5549-9e96-c4acaaab7b31,YKSD-OLS-001,bazobehram/turkish-gemma-9b-t1,counting_probability,medium,correct,8913.095820000308,30
+a96bcc70-ad93-5706-be66-ff6fc100b6c1,YKSD-OLS-001,bazobehram/turkish-gemma-9b-t1,counting_probability,medium,correct,3857.0252829995297,30
+f71f3b0f-5f87-5c91-b4a1-821ed3868c65,YKSD-OLS-002,bazobehram/turkish-gemma-9b-t1,counting_probability,hard,unverifiable,4606.78974000075,..
+a2929d36-afa7-5596-afce-df9d5910b99b,YKSD-OLS-002,bazobehram/turkish-gemma-9b-t1,counting_probability,hard,correct,7473.165425000843,5/6
+7c947cff-e6d0-548b-b477-b2b8072b80e1,YKSD-PKD-001,bazobehram/turkish-gemma-9b-t1,polynomials_quadratics,medium,correct,4535.091689000183,29
+5418366e-f498-5452-89ee-45d99fcacd17,YKSD-PKD-001,bazobehram/turkish-gemma-9b-t1,polynomials_quadratics,medium,correct,8225.824531000399,29
+a6a197d0-45f0-5234-9cac-d47294e67429,YKSD-PKD-002,bazobehram/turkish-gemma-9b-t1,polynomials_quadratics,hard,incorrect,4558.791704999749,5
+bb65b244-0a56-5bc7-ad67-fcc0509e7559,YKSD-PKD-002,bazobehram/turkish-gemma-9b-t1,polynomials_quadratics,hard,incorrect,7667.606000000887,45/8
+0ae166df-2241-520d-9da7-5b0a018040b0,YKSD-PRB-001,bazobehram/turkish-gemma-9b-t1,number_problems,medium,correct,13012.033121000059,54
+011b7c15-6ec4-5644-b722-7b1d71f65aee,YKSD-PRB-001,bazobehram/turkish-gemma-9b-t1,number_problems,medium,correct,16044.41630600013,54
+9a1b76ff-c8ce-591e-835c-f271517a8116,YKSD-PRB-002,bazobehram/turkish-gemma-9b-t1,number_problems,hard,incorrect,6408.889985999849,5/9
+08788590-215a-5e56-ae82-a70622b0f18a,YKSD-PRB-002,bazobehram/turkish-gemma-9b-t1,number_problems,hard,correct,11174.036370999602,8
+b9455e10-ba87-5b6e-95ff-1a50dc54f6cd,YKSD-SAY-001,bazobehram/turkish-gemma-9b-t1,divisibility,easy,incorrect,6352.837012000236,132
+12bfb478-1524-54e8-bcd1-f6431ff9dde3,YKSD-SAY-001,bazobehram/turkish-gemma-9b-t1,divisibility,easy,incorrect,7620.568045000255,432
+705317bb-bf0e-511d-9685-6774395d95fa,YKSD-SAY-002,bazobehram/turkish-gemma-9b-t1,divisibility,medium,incorrect,14490.046902001268,4
+10ec8592-771c-5a0e-b048-3f29475e728a,YKSD-SAY-002,bazobehram/turkish-gemma-9b-t1,divisibility,medium,correct,23779.491738001525,13
+5025a52f-edbe-5a42-8656-2bb9dd0bfa71,YKSD-TRG-001,bazobehram/turkish-gemma-9b-t1,trigonometry,easy,incorrect,4262.508042000263,1.5
+7bcd6ee5-7f6a-5427-9417-6805ea818417,YKSD-TRG-001,bazobehram/turkish-gemma-9b-t1,trigonometry,easy,correct,3725.630626999191,2
+05584cde-205d-56f7-b2e2-7b9f795204f0,YKSD-TRG-002,bazobehram/turkish-gemma-9b-t1,trigonometry,medium,incorrect,6251.190222999867,0.625
+3ee0d1b9-c7f6-560b-be2f-386b0cc8892e,YKSD-TRG-002,bazobehram/turkish-gemma-9b-t1,trigonometry,medium,correct,8737.479181998424,31/20
+78253b57-a354-539e-8a42-dcb60b31cf6e,YKSD-USK-001,bazobehram/turkish-gemma-9b-t1,exponents_roots,easy,correct,8628.051622001294,4
+6665afea-bc85-5cdd-a9e8-7727d730f304,YKSD-USK-001,bazobehram/turkish-gemma-9b-t1,exponents_roots,easy,correct,5150.631728000008,4
+64d03482-680f-51f2-91ff-2edfb60e3a4d,YKSD-USK-002,bazobehram/turkish-gemma-9b-t1,exponents_roots,medium,correct,7427.838630001133,4*sqrt(3)
+c3154ea9-8828-5058-846d-f8226db5f76c,YKSD-USK-002,bazobehram/turkish-gemma-9b-t1,exponents_roots,medium,unverifiable,5733.49294000036,4\sqrt{3}
+d469dd74-e1fa-5fa3-830f-354a6268942d,YKSD-YUZ-001,bazobehram/turkish-gemma-9b-t1,percent_profit,easy,correct,5474.63113699996,680
+ad27ac59-f23a-5660-bac3-9a74f0b48e48,YKSD-YUZ-001,bazobehram/turkish-gemma-9b-t1,percent_profit,easy,correct,3053.8558160005778,680
+c14de981-6ca9-5ab5-b059-ffa3554e7e4f,YKSD-YUZ-002,bazobehram/turkish-gemma-9b-t1,percent_profit,hard,correct,8611.932226000135,420
+5a8999a8-c1c6-56e3-b6d2-9dc754c73606,YKSD-YUZ-002,bazobehram/turkish-gemma-9b-t1,percent_profit,hard,invalid_response,4695.300667999618,

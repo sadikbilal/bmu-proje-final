@@ -1,0 +1,12 @@
+question_id,label,adim_dogrulugu,tutarlilik,eksiksizlik,aciklik,etiketler,not
+EVAL-ARI-006,B,2,1,2,1,dil,"Yeniden ifadede '7'in 4'ten çıkardığı' denmiş, işlem doğru"
+EVAL-LIN-002,A,2,1,2,2,,Tek adımlı 3x=18 denkleminde 18/3=6 işlemi tam ve yeterli
+EVAL-LIN-024,A,0,0,0,0,yanlış_yorum;kavram;hesap;tutarsızlık;biçim,"Bölme çarpma olarak okunmuş, ara adımlar ve son cevap tutarsız"
+EVAL-POL-021,B,2,1,2,1,dil,"Satır sonlarında açık '=' bırakılmış ve yeniden ifade bozuk ('2 değerini bulmak istendi')"
+EVAL-POL-007,B,2,1,2,2,,Sorunsuz çözüm
+EVAL-POL-029,B,2,1,2,2,,Sorunsuz çözüm
+EVAL-ARI-024,B,2,1,2,1,dil,Yeniden ifade cümlesi anlatım bozukluğu içeriyor
+EVAL-POL-007,A,2,1,2,1,dil,Satır sonlarında '=' artıkları ve gereksiz tekrar var
+EVAL-POL-010,A,2,1,2,1,dil,"'3'e x değerini atarız' ifadesi ters kurulmuş"
+EVAL-LIN-024,B,2,1,2,2,,İçler dışlar çarpımı ve adımlar tam
+

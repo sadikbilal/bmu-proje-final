@@ -1,0 +1,31 @@
+question_id,label,adim_dogrulugu,tutarlilik,eksiksizlik,aciklik,etiketler,not
+EVAL-ARI-002,A,2,1,2,1,dil,Yeniden ifade ters ("15'den çıkarılıyor")
+EVAL-ARI-002,B,2,1,2,2,,
+EVAL-ARI-006,A,2,1,2,2,,
+EVAL-ARI-006,B,2,1,2,1,dil,Yeniden ifade yanlış ("7'in 4'ten çıkardığı")
+EVAL-ARI-021,A,2,1,2,2,,
+EVAL-ARI-021,B,2,1,1,2,biçim,8/6 sadeleştirilmemiş; değer doğru
+EVAL-ARI-024,A,2,1,2,2,,
+EVAL-ARI-024,B,2,1,2,1,dil,Yeniden ifadede gereksiz tekrar
+EVAL-ARI-030,A,2,1,2,1,dil,Parantez içi açıklama bozuk
+EVAL-ARI-030,B,0,1,1,2,hesap;biçim,-63/32 = -1.96875 iken -1.953125 yazılmış; kesirli soruya ondalık cevap
+EVAL-LIN-002,A,2,1,1,2,eksik_adım,x = 18/3 gerekçesi yazılmamış
+EVAL-LIN-002,B,2,1,2,1,dil,Yeniden ifade soru cümlesi; 2. adım karışık
+EVAL-LIN-004,A,2,1,2,2,,Dolaylı (-1 ile çarpma) ama doğru
+EVAL-LIN-004,B,0,1,2,1,kavram;dil,"""2/2 = 1'i yaydık"" ile x = -36; -2'ye bölme yapılmamış"
+EVAL-LIN-022,A,2,1,2,2,,
+EVAL-LIN-022,B,2,1,2,2,,
+EVAL-LIN-024,A,0,0,0,0,yanlış_yorum;kavram;hesap;tutarsızlık;biçim,Bölme 5 katı diye okunmuş; işaret ve çarpma hataları; 215/35 = 43/7 iken 61/7 yazılmış; ondalık cevap
+EVAL-LIN-024,B,2,1,2,2,,
+EVAL-LIN-029,A,,,,,biçim,Geçerli yanıt yok (invalid_response); puanlanmadı
+EVAL-LIN-029,B,2,1,2,1,dil,"Yeniden ifade anlaşılmaz; ""Bellekte eşitlik sabitleri"""
+EVAL-POL-007,A,2,1,2,1,dil,"Yarım satırlar; ""16 + 3 ="" tekrarı"
+EVAL-POL-007,B,2,1,2,2,,
+EVAL-POL-010,A,2,1,2,1,dil,"""3'e x değerini atarız"" ters ifade"
+EVAL-POL-010,B,2,1,2,2,,
+EVAL-POL-020,A,0,1,2,1,hesap;dil,-1 + 4 - 4 = 1 yazılmış (doğrusu -1); satırlar tekrarlanıyor
+EVAL-POL-020,B,2,1,2,2,,
+EVAL-POL-021,A,2,1,2,2,,
+EVAL-POL-021,B,2,1,2,2,,
+EVAL-POL-029,A,2,1,2,2,,
+EVAL-POL-029,B,2,1,2,2,,

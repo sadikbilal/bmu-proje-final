@@ -1,0 +1,93 @@
+[
+  {
+    "id": "B01", "title": "Proje iskeleti, geliştirme ortamı ve CI kurulumu", "phase": "Vize", "week": "5–11 Ekim",
+    "goal": "FastAPI, Streamlit ve PostgreSQL için tekrar kurulabilir bir başlangıç oluşturmak.",
+    "depends_on": [],
+    "acceptance": ["Python sürümü ve bağımlılıklar sabitlenir; backend, frontend ve tests yapısı oluşturulur.", "FastAPI /health ucu ve Streamlit başlangıç sayfası çalışır.", "Docker Compose PostgreSQL hizmeti, .env.example ve kurulum komutları belgelenir; gizli bilgiler commit edilmez.", "Sağlık kontrolü testi ile biçim/lint kontrolü GitHub Actions üzerinde geçer."],
+    "demo": "Temiz ortamda kurulum ve çalışan sağlık kontrolü."
+  },
+  {
+    "id": "B02", "title": "Soru şeması ve 30 soruluk doğrulanmış geliştirme kümesi", "phase": "Vize", "week": "12–18 Ekim",
+    "goal": "Üç konu için kaynakları ve cevapları kontrol edilmiş küçük bir geliştirme kümesi oluşturmak.",
+    "depends_on": ["B01"],
+    "acceptance": ["Aritmetik, doğrusal denklem ve polinom konularından 10'ar soru hazırlanır.", "Her soruda kararlı kimlik, metin, konu, zorluk, cevap türü, cevap, varsayımlar, kaynak ve kontrol bilgisi vardır.", "Cevaplar elle çözülür ve uygun olanlar bağımsız hesaplamayla kontrol edilir.", "Şema doğrulaması eksik alanları, tekrar eden kimlikleri ve geçersiz cevapları yakalar; veri kümesi sürümlenir."],
+    "demo": "Örnek sorular, çözülmüş cevap anahtarları ve veri doğrulama çıktısı."
+  },
+  {
+    "id": "B03", "title": "SymPy tabanlı son-cevap doğrulama servisi", "phase": "Vize", "week": "12–18 Ekim",
+    "goal": "Desteklenen cevap türlerini kesin veya tanımlı toleranslarla doğrulamak.",
+    "depends_on": ["B02"],
+    "acceptance": ["correct, incorrect ve unverifiable durumları neden kodlarıyla döner.", "Tam sayı/kesir, ondalık toleransı ve desteklenen tek değişkenli ifadeler işlenir; tanım kümesi korunur.", "Model/kullanıcı metni eval ile veya doğrudan SymPy metin ayrıştırıcısıyla çalıştırılmaz; izinli dil, uzunluk/karmaşıklık sınırı ve işlem zaman aşımı vardır.", "Eşdeğer kesir, işaret hatası, tolerans sınırı, tanımsız nokta, bozuk ve pahalı girdi testleri geçer.", "Son cevabın doğrulanmasının tüm çözüm adımlarını kanıtlamadığı belgelenir."],
+    "demo": "Doğru, yanlış ve doğrulanamayan örneklerle test sonuçları."
+  },
+  {
+    "id": "B04", "title": "LLM sağlayıcı sözleşmesi ve deterministik sahte sağlayıcı", "phase": "Vize", "week": "19–25 Ekim",
+    "goal": "API anahtarı olmadan geliştirme yaparken gerçek model bağlantısına hazır bir sözleşme kurmak.",
+    "depends_on": ["B01"],
+    "acceptance": ["Açıklama adımları ve son cevap ayrı alanlar olarak modellenir.", "Sahte sağlayıcı doğru, yanlış, bozuk yanıt ve zaman aşımı senaryolarını deterministik üretir.", "Sağlayıcı girdisine doğrulanmış cevap anahtarı eklenmez; sahte yanıtlar ayrı test fixture'larında tutulur.", "Model kimliği, prompt sürümü, ayarlar, süre ve varsa kullanım bilgileri taşınır; sahte yanıtlar açıkça işaretlenir.", "Sözleşme ve hata senaryoları test edilir; ağ bağlantısı gerekmez."],
+    "demo": "Aynı soruda kontrollü sahte sağlayıcı senaryoları."
+  },
+  {
+    "id": "B05", "title": "Çözüm API'si ve PostgreSQL kayıt akışı", "phase": "Vize", "week": "19–25 Ekim",
+    "goal": "Soru, sağlayıcı ve doğrulayıcıyı tek bir kalıcı çözüm akışında birleştirmek.",
+    "depends_on": ["B02", "B03", "B04"],
+    "acceptance": ["Soru, deney, çözüm denemesi ve doğrulama tabloları migration ile oluşturulur.", "GET /questions, POST /solve ve GET /attempts/{id} uçları çalışır.", "Ham yanıt, son cevap, doğrulama durumu, neden, süre ve sürüm bilgileri kaydedilir.", "Bulunamayan soru, geçersiz istek, sağlayıcı hatası ve DB hatası için kontrollü sonuçlar vardır.", "PostgreSQL üzerinde çözme-kaydetme-okuma entegrasyon testi geçer."],
+    "demo": "Bir soru çözülür ve uygulama yeniden başladıktan sonra kayıt okunur."
+  },
+  {
+    "id": "B06", "title": "Streamlit soru çözme ve doğrulama ekranı", "phase": "Vize", "week": "26 Ekim–1 Kasım",
+    "goal": "Hocaya gösterilebilecek uçtan uca kullanıcı akışını tamamlamak.",
+    "depends_on": ["B05"],
+    "acceptance": ["Kullanıcı kayıtlı soru ve sağlayıcı seçip çözümü başlatabilir.", "Açıklama, son cevap, doğrulama durumu/nedeni ve süre okunaklı gösterilir.", "Sahte sağlayıcı kullanıldığı açıkça görünür; doğrulanamayan sonuç doğru veya yanlış diye gösterilmez.", "Yüklenme, API erişilememesi ve sağlayıcı hatası durumları ele alınır.", "Arayüz doğrudan DB yerine FastAPI kullanır; uçtan uca demo adımları belgelenir."],
+    "demo": "Tarayıcıdan doğru, yanlış ve doğrulanamayan çözüm gösterimi."
+  },
+  {
+    "id": "B07", "title": "Vize demosu, ara rapor ve hoca geri bildirimi", "phase": "Vize", "week": "2–8 Kasım",
+    "goal": "Çalışan prototipi sunup final kapsamını geri bildirimle netleştirmek.",
+    "depends_on": ["B06"],
+    "acceptance": ["Temiz kurulum yönergesi uygulanarak sahte sağlayıcı demosu doğrulanır.", "Amaç, kapsam, mimari, veri örnekleri, doğrulama yaklaşımı ve eksikler ara raporda anlatılır.", "Kısa demo senaryosu ve kritik test sonuçları eklenir; sahte veriler model başarımı diye sunulmaz.", "Hocanın geri bildirimi haftalık rapora ve gerekiyorsa yeni issue'lara aktarılır."],
+    "demo": "Vize sunumu ve çalışır prototip."
+  },
+  {
+    "id": "B08", "title": "Gerçek sağlayıcı seçimi ve en az iki model entegrasyonu", "phase": "Final", "week": "9–15 Kasım",
+    "goal": "Bütçe, donanım ve erişime göre gerçek modelleri mevcut sağlayıcı sözleşmesine bağlamak.",
+    "depends_on": ["B07"],
+    "acceptance": ["Kullanıcıyla API/yerel seçenek, bütçe ve iki model kimliği belirlenir; seçim gerekçesi kaydedilir.", "İki model aynı sağlayıcı sözleşmesiyle çağrılabilir; cevap anahtarı modele gitmez.", "Zaman aşımı, kota, yeniden deneme sınırı ve biçim bozukluğu kontrollü işlenir.", "Anahtarlar ortam değişkenlerinden alınır; loglara veya repoya yazılmaz.", "Küçük geliştirme örnekleminde gerçek çağrılar doğrulanır; CI gerçek ücretli çağrı yapmaz."],
+    "demo": "Aynı soruya iki gerçek modelin yanıtı ve doğrulaması."
+  },
+  {
+    "id": "B09", "title": "Tekrar üretilebilir toplu deney çalıştırıcısı", "phase": "Final", "week": "16–22 Kasım",
+    "goal": "Tüm modelleri aynı soru ve ayarlarla ölçüp başarısız denemeleri de kaydetmek.",
+    "depends_on": ["B08"],
+    "acceptance": ["Veri kümesi/model/prompt sürümleri, ayarlar ve tekrar sayısı yapılandırmada tutulur.", "Soru/model başına üç tekrar hedeflenir; bütçe kısıtı varsa azaltma ve gerekçesi kaydedilir.", "Başarılı, servis hatalı, bozuk yanıtlı ve doğrulanamayan denemeler ayrı sayılır; retry kayıtları korunur.", "Kesilen deney kararlı deneme kimlikleriyle mükerrer kayıt üretmeden sürdürülebilir.", "Sonuçlar CSV/JSON olarak dışa aktarılır; sahte sağlayıcıyla deterministik deney testi geçer."],
+    "demo": "Bir komutla küçük deney çalıştırma ve sonuç dosyası."
+  },
+  {
+    "id": "B10", "title": "90 soruluk bağımsız değerlendirme kümesi ve deney protokolünü dondurma", "phase": "Final", "week": "23–29 Kasım",
+    "goal": "Prompt geliştirmesinden ayrı bir kümede karşılaştırma yapmak.",
+    "depends_on": ["B02", "B09"],
+    "acceptance": ["Üç konu için en az 30'ar soru hazırlanır; zorluk tanımları ve kaynak/izin bilgileri kaydedilir.", "Cevaplar elle ve uygun hesaplama araçlarıyla kontrol edilir; belirsiz sorular çıkarılır.", "Geliştirme kümesiyle aynı/çok benzer sorular ayıklanır; değerlendirme kümesi prompt ayarı için kullanılmaz.", "Veri kümesi sürümü veya hash'i, model ayarları, toleranslar, retry politikası ve birincil ölçüm deney öncesi sabitlenir."],
+    "demo": "Kontrol edilmiş değerlendirme kümesi ve yazılı deney protokolü."
+  },
+  {
+    "id": "B11", "title": "Model karşılaştırma deneyleri ve hata analizi", "phase": "Final", "week": "30 Kasım–13 Aralık",
+    "goal": "Gerçek deney sonuçlarını ölçmek ve açıklamalardaki hataları insan incelemesiyle ayırmak.",
+    "depends_on": ["B10"],
+    "acceptance": ["Dondurulmuş kümede iki gerçek modelin deneyleri yapılır ve ham kayıtlar saklanır.", "Doğru/planlanan deneme oranı, konu/zorluk kırılımı, servis/biçim hatası ve unverifiable oranı raporlanır.", "Medyan/p95 süre ve mevcutsa token kullanımı raporlanır; tekrarlar bağımsız soru gibi sayılmaz.", "Önceden seçilmiş konu dengeli en az 15 soruda her iki modelin açıklamaları aynı rubrikle incelenir.", "Tek değerlendirici, küçük veri kümesi, model sürümü ve doğrulayıcı kapsamı sınırlılıkları açıklanır."],
+    "demo": "Karşılaştırma tablosu, hata örnekleri ve insan incelemesi."
+  },
+  {
+    "id": "B12", "title": "Deney sonuçları ve model karşılaştırma paneli", "phase": "Final", "week": "14–20 Aralık",
+    "goal": "Gerçek deneyleri Streamlit üzerinden anlaşılır biçimde karşılaştırmak.",
+    "depends_on": ["B06", "B11"],
+    "acceptance": ["Deney özeti API'si ve Streamlit karşılaştırma ekranı oluşturulur.", "Model/konu bazlı doğruluk, örnek sayıları, hata dağılımı ve süreler gösterilir.", "Her ölçümün paydası ve doğrulanamayanların nasıl işlendiği görünürdür; sahte/gerçek sonuçlar karıştırılmaz.", "Seçilen sorunun model yanıtlarına inilebilir ve sonuçlar dışa aktarılabilir.", "Ekrandaki sayılar kayıtlı deney çıktılarıyla karşılaştırılır."],
+    "demo": "İki modelin sonuçlarını filtreleyerek inceleme."
+  },
+  {
+    "id": "B13", "title": "Final raporu, temiz kurulum ve sunum provası", "phase": "Final", "week": "21 Aralık–3 Ocak",
+    "goal": "Uygulamayı ve bilimsel değerlendirmeyi teslim edilebilir hale getirmek.",
+    "depends_on": ["B11", "B12"],
+    "acceptance": ["Rapor amaç, yöntem, veri, model ayarları, ölçümler, hata örnekleri, sınırlılıklar ve kaynakları içerir.", "README kurulum/çalıştırma/test/deney komutlarıyla tamamlanır ve temiz ortamda uygulanır.", "Kritik testler ve CI geçer; kalan eksikler açıkça listelenir.", "Sunum ve kısa demo hazırlanır; canlı API erişimi yoksa kayıtlı sonuçlar ve etiketli sahte sağlayıcı kullanılabilir.", "Teslim sürümü etiketlenir; kod, rapor ve deney çıktıları arasında sürüm ilişkisi kaydedilir."],
+    "demo": "Final sunumu, çalışan uygulama ve yeniden üretilebilir deney paketi."
+  }
+]

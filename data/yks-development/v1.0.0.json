@@ -1,0 +1,864 @@
+{
+  "schema_version": "1.1.0",
+  "dataset_id": "bmu-yks-development",
+  "version": "1.0.0",
+  "split": "development",
+  "questions": [
+    {
+      "id": "YKSD-PRB-001",
+      "text": "Bir babanın yaşı, iki çocuğunun yaşları toplamının 3 katıdır. 6 yıl sonra babanın yaşı, çocuklarının yaşları toplamının 2 katı olacaktır. Babanın bugünkü yaşı kaçtır?",
+      "topic": "number_problems",
+      "difficulty": "medium",
+      "answer": {
+        "type": "integer",
+        "value": "54"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Cevap sadeleştirilmiş kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "computed",
+        "expression": "3*(2*12 - 6)"
+      },
+      "worked_solution": [
+        "Çocukların yaşları toplamı S olsun; babanın yaşı 3S olur.",
+        "6 yıl sonra baba 3S + 6, çocukların toplamı S + 12 yaşında olur: 3S + 6 = 2(S + 12).",
+        "3S + 6 = 2S + 24, buradan S = 18.",
+        "Babanın yaşı 3 · 18 = 54."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için TYT/AYT konularına göre yazıldı; ÖSYM veya başka bir soru bankasından kopyalanmadı.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-26",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": "Sadık Bilal Şan",
+        "human_reviewed_on": "2026-10-26"
+      }
+    },
+    {
+      "id": "YKSD-PRB-002",
+      "text": "Ali bir işi tek başına 12 günde, Berk aynı işi tek başına 18 günde bitirebiliyor. İkisi birlikte 4 gün çalıştıktan sonra Ali işi bırakıyor. Kalan işi Berk tek başına kaç günde bitirir?",
+      "topic": "number_problems",
+      "difficulty": "hard",
+      "answer": {
+        "type": "integer",
+        "value": "8"
+      },
+      "domain": "real",
+      "assumptions": [
+        "İşçiler sabit hızla çalışır."
+      ],
+      "problem": {
+        "kind": "computed",
+        "expression": "(1 - 4*(1/12 + 1/18))*18"
+      },
+      "worked_solution": [
+        "Birlikte bir günde 1/12 + 1/18 = 5/36 iş yapılır.",
+        "4 günde 4 · 5/36 = 5/9 iş yapılır; kalan iş 4/9.",
+        "Berk bir günde 1/18 iş yapar: (4/9) ÷ (1/18) = 8 gün."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için TYT/AYT konularına göre yazıldı; ÖSYM veya başka bir soru bankasından kopyalanmadı.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-26",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": "Sadık Bilal Şan",
+        "human_reviewed_on": "2026-10-26"
+      }
+    },
+    {
+      "id": "YKSD-YUZ-001",
+      "text": "Etiket fiyatı 800 TL olan bir ceket %15 indirimle satılıyor. Ceketin indirimli fiyatı kaç TL'dir?",
+      "topic": "percent_profit",
+      "difficulty": "easy",
+      "answer": {
+        "type": "integer",
+        "value": "680"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Cevap sadeleştirilmiş kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "computed",
+        "expression": "800*(100 - 15)/100"
+      },
+      "worked_solution": [
+        "800 TL'nin %15'i 800 · 15/100 = 120 TL.",
+        "İndirimli fiyat 800 - 120 = 680 TL."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için TYT/AYT konularına göre yazıldı; ÖSYM veya başka bir soru bankasından kopyalanmadı.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-26",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": "Sadık Bilal Şan",
+        "human_reviewed_on": "2026-10-26"
+      }
+    },
+    {
+      "id": "YKSD-YUZ-002",
+      "text": "Bir tüccar aldığı malın fiyatını %40 artırarak etiket fiyatını belirliyor. Daha sonra etiket fiyatı üzerinden %25 indirim yaparak malı satıyor ve 21 TL kâr ediyor. Malın alış fiyatı kaç TL'dir?",
+      "topic": "percent_profit",
+      "difficulty": "hard",
+      "answer": {
+        "type": "integer",
+        "value": "420"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Cevap sadeleştirilmiş kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "computed",
+        "expression": "21/(140*75/10000 - 1)"
+      },
+      "worked_solution": [
+        "Alış fiyatı A olsun; etiket fiyatı 1,4A olur.",
+        "%25 indirimle satış fiyatı 1,4A · 0,75 = 1,05A olur.",
+        "Kâr 1,05A - A = 0,05A = 21, buradan A = 420 TL."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için TYT/AYT konularına göre yazıldı; ÖSYM veya başka bir soru bankasından kopyalanmadı.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-26",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": "Sadık Bilal Şan",
+        "human_reviewed_on": "2026-10-26"
+      }
+    },
+    {
+      "id": "YKSD-SAY-001",
+      "text": "EBOB(84, 120) + EKOK(84, 120) toplamı kaçtır?",
+      "topic": "divisibility",
+      "difficulty": "easy",
+      "answer": {
+        "type": "integer",
+        "value": "852"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Cevap sadeleştirilmiş kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "computed",
+        "expression": "12 + 84*120/12"
+      },
+      "worked_solution": [
+        "84 = 2^2 · 3 · 7 ve 120 = 2^3 · 3 · 5.",
+        "EBOB = 2^2 · 3 = 12, EKOK = 2^3 · 3 · 5 · 7 = 840.",
+        "12 + 840 = 852."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için TYT/AYT konularına göre yazıldı; ÖSYM veya başka bir soru bankasından kopyalanmadı.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-26",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": "Sadık Bilal Şan",
+        "human_reviewed_on": "2026-10-26"
+      }
+    },
+    {
+      "id": "YKSD-SAY-002",
+      "text": "Dört basamaklı 7a2b sayısı hem 5 hem de 9 ile tam bölünebilmektedir. Buna göre a'nın alabileceği farklı değerlerin toplamı kaçtır?",
+      "topic": "divisibility",
+      "difficulty": "medium",
+      "answer": {
+        "type": "integer",
+        "value": "13"
+      },
+      "domain": "real",
+      "assumptions": [
+        "a ve b birer rakamdır."
+      ],
+      "problem": {
+        "kind": "computed",
+        "expression": "0 + 9 + 4"
+      },
+      "worked_solution": [
+        "5 ile bölünebilme için b = 0 veya b = 5.",
+        "9 ile bölünebilme için 7 + a + 2 + b = 9 + a + b toplamı 9'un katı olmalı: a + b = 0 veya a + b = 9.",
+        "b = 0 için a = 0 veya a = 9; b = 5 için a = 4.",
+        "Farklı a değerleri 0, 4, 9; toplamları 13."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için TYT/AYT konularına göre yazıldı; ÖSYM veya başka bir soru bankasından kopyalanmadı.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-26",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": "Sadık Bilal Şan",
+        "human_reviewed_on": "2026-10-26"
+      }
+    },
+    {
+      "id": "YKSD-USK-001",
+      "text": "2^5 · 4^3 / 8^3 işleminin sonucu kaçtır?",
+      "topic": "exponents_roots",
+      "difficulty": "easy",
+      "answer": {
+        "type": "integer",
+        "value": "4"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Cevap sadeleştirilmiş kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "computed",
+        "expression": "2^5*4^3/8^3"
+      },
+      "worked_solution": [
+        "4^3 = 2^6 ve 8^3 = 2^9.",
+        "2^5 · 2^6 / 2^9 = 2^(5 + 6 - 9) = 2^2 = 4."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için TYT/AYT konularına göre yazıldı; ÖSYM veya başka bir soru bankasından kopyalanmadı.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-26",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": "Sadık Bilal Şan",
+        "human_reviewed_on": "2026-10-26"
+      }
+    },
+    {
+      "id": "YKSD-USK-002",
+      "text": "√75 − √27 + √12 ifadesinin eşiti nedir?",
+      "topic": "exponents_roots",
+      "difficulty": "medium",
+      "answer": {
+        "type": "algebraic",
+        "value": "4*sqrt(3)"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Cevap sadeleştirilmiş kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "computed",
+        "expression": "sqrt(75) - sqrt(27) + sqrt(12)"
+      },
+      "worked_solution": [
+        "√75 = 5√3, √27 = 3√3, √12 = 2√3.",
+        "5√3 - 3√3 + 2√3 = 4√3."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için TYT/AYT konularına göre yazıldı; ÖSYM veya başka bir soru bankasından kopyalanmadı.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-26",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": "Sadık Bilal Şan",
+        "human_reviewed_on": "2026-10-26"
+      }
+    },
+    {
+      "id": "YKSD-ESI-001",
+      "text": "|2x − 7| ≤ 5 eşitsizliğini sağlayan x tam sayılarının toplamı kaçtır?",
+      "topic": "absolute_inequality",
+      "difficulty": "medium",
+      "answer": {
+        "type": "integer",
+        "value": "21"
+      },
+      "domain": "real",
+      "assumptions": [
+        "x bir tam sayıdır."
+      ],
+      "problem": {
+        "kind": "computed",
+        "expression": "1 + 2 + 3 + 4 + 5 + 6"
+      },
+      "worked_solution": [
+        "-5 ≤ 2x - 7 ≤ 5, buradan 2 ≤ 2x ≤ 12 ve 1 ≤ x ≤ 6.",
+        "Tam sayılar 1, 2, 3, 4, 5, 6; toplamları 21."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için TYT/AYT konularına göre yazıldı; ÖSYM veya başka bir soru bankasından kopyalanmadı.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-26",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": "Sadık Bilal Şan",
+        "human_reviewed_on": "2026-10-26"
+      }
+    },
+    {
+      "id": "YKSD-ESI-002",
+      "text": "|x − 3| + |x + 1| = 10 denklemini sağlayan x gerçek sayılarının çarpımı kaçtır?",
+      "topic": "absolute_inequality",
+      "difficulty": "hard",
+      "answer": {
+        "type": "integer",
+        "value": "-24"
+      },
+      "domain": "real",
+      "assumptions": [
+        "x bir gerçek sayıdır."
+      ],
+      "problem": {
+        "kind": "computed",
+        "expression": "6*(-4)"
+      },
+      "worked_solution": [
+        "x ≥ 3 için (x - 3) + (x + 1) = 2x - 2 = 10, x = 6.",
+        "-1 ≤ x < 3 için (3 - x) + (x + 1) = 4 ≠ 10; çözüm yok.",
+        "x < -1 için (3 - x) - (x + 1) = 2 - 2x = 10, x = -4.",
+        "Çözümlerin çarpımı 6 · (-4) = -24."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için TYT/AYT konularına göre yazıldı; ÖSYM veya başka bir soru bankasından kopyalanmadı.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-26",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": "Sadık Bilal Şan",
+        "human_reviewed_on": "2026-10-26"
+      }
+    },
+    {
+      "id": "YKSD-OLS-001",
+      "text": "5 kız ve 3 erkek öğrenci arasından 2 kız ve 1 erkekten oluşan kaç farklı grup seçilebilir?",
+      "topic": "counting_probability",
+      "difficulty": "medium",
+      "answer": {
+        "type": "integer",
+        "value": "30"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Grup içinde sıra önemli değildir."
+      ],
+      "problem": {
+        "kind": "computed",
+        "expression": "5*4/2*3"
+      },
+      "worked_solution": [
+        "2 kız C(5, 2) = 10 farklı şekilde seçilir.",
+        "1 erkek C(3, 1) = 3 farklı şekilde seçilir.",
+        "Toplam 10 · 3 = 30 grup."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için TYT/AYT konularına göre yazıldı; ÖSYM veya başka bir soru bankasından kopyalanmadı.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-26",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": "Sadık Bilal Şan",
+        "human_reviewed_on": "2026-10-26"
+      }
+    },
+    {
+      "id": "YKSD-OLS-002",
+      "text": "Bir torbada 4 kırmızı ve 6 mavi top vardır. Torbadan aynı anda rastgele 3 top çekiliyor. Çekilen toplardan en az birinin kırmızı olma olasılığı kaçtır?",
+      "topic": "counting_probability",
+      "difficulty": "hard",
+      "answer": {
+        "type": "rational",
+        "value": "5/6"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Toplar renk dışında özdeştir ve her üçlü eşit olasılıklıdır."
+      ],
+      "problem": {
+        "kind": "computed",
+        "expression": "1 - (6*5*4)/(10*9*8)"
+      },
+      "worked_solution": [
+        "Tüm seçimler C(10, 3) = 120.",
+        "Hiç kırmızı olmayan seçimler C(6, 3) = 20.",
+        "İstenen olasılık 1 - 20/120 = 5/6."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için TYT/AYT konularına göre yazıldı; ÖSYM veya başka bir soru bankasından kopyalanmadı.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-26",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": "Sadık Bilal Şan",
+        "human_reviewed_on": "2026-10-26"
+      }
+    },
+    {
+      "id": "YKSD-FON-001",
+      "text": "f(x) = 3x − 5 ve g(x) = x^2 + 1 olduğuna göre (f ∘ g)(2) kaçtır?",
+      "topic": "functions",
+      "difficulty": "medium",
+      "answer": {
+        "type": "integer",
+        "value": "10"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Cevap sadeleştirilmiş kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "computed",
+        "expression": "3*(2^2 + 1) - 5"
+      },
+      "worked_solution": [
+        "g(2) = 2^2 + 1 = 5.",
+        "(f ∘ g)(2) = f(5) = 3 · 5 - 5 = 10."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için TYT/AYT konularına göre yazıldı; ÖSYM veya başka bir soru bankasından kopyalanmadı.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-26",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": "Sadık Bilal Şan",
+        "human_reviewed_on": "2026-10-26"
+      }
+    },
+    {
+      "id": "YKSD-FON-002",
+      "text": "f(x) = (2x + 3)/(x − 1) fonksiyonu için f⁻¹(5) değeri kaçtır?",
+      "topic": "functions",
+      "difficulty": "hard",
+      "answer": {
+        "type": "rational",
+        "value": "8/3"
+      },
+      "domain": "real",
+      "assumptions": [
+        "f, tanımlı olduğu kümede bire birdir."
+      ],
+      "problem": {
+        "kind": "computed",
+        "expression": "(5 + 3)/(5 - 2)"
+      },
+      "worked_solution": [
+        "f⁻¹(5) = a ise f(a) = 5 olur: (2a + 3)/(a - 1) = 5.",
+        "2a + 3 = 5a - 5, buradan 3a = 8.",
+        "a = 8/3."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için TYT/AYT konularına göre yazıldı; ÖSYM veya başka bir soru bankasından kopyalanmadı.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-26",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": "Sadık Bilal Şan",
+        "human_reviewed_on": "2026-10-26"
+      }
+    },
+    {
+      "id": "YKSD-PKD-001",
+      "text": "x^2 − 7x + 10 = 0 denkleminin kökleri x1 ve x2 olduğuna göre x1^2 + x2^2 toplamı kaçtır?",
+      "topic": "polynomials_quadratics",
+      "difficulty": "medium",
+      "answer": {
+        "type": "integer",
+        "value": "29"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Cevap sadeleştirilmiş kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "computed",
+        "expression": "7^2 - 2*10"
+      },
+      "worked_solution": [
+        "Kökler toplamı x1 + x2 = 7, kökler çarpımı x1 · x2 = 10.",
+        "x1^2 + x2^2 = (x1 + x2)^2 - 2 · x1 · x2 = 49 - 20 = 29."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için TYT/AYT konularına göre yazıldı; ÖSYM veya başka bir soru bankasından kopyalanmadı.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-26",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": "Sadık Bilal Şan",
+        "human_reviewed_on": "2026-10-26"
+      }
+    },
+    {
+      "id": "YKSD-PKD-002",
+      "text": "P(x) polinomunun x − 2 ile bölümünden kalan 7, x + 1 ile bölümünden kalan −2'dir. P(x) polinomunun (x − 2)(x + 1) ile bölümünden kalan ax + b olduğuna göre a · b çarpımı kaçtır?",
+      "topic": "polynomials_quadratics",
+      "difficulty": "hard",
+      "answer": {
+        "type": "integer",
+        "value": "3"
+      },
+      "domain": "real",
+      "assumptions": [
+        "a ve b gerçek sayılardır."
+      ],
+      "problem": {
+        "kind": "computed",
+        "expression": "((7 + 2)/3)*(7 - 2*(7 + 2)/3)"
+      },
+      "worked_solution": [
+        "P(x) = (x - 2)(x + 1)Q(x) + ax + b yazılır.",
+        "P(2) = 2a + b = 7 ve P(-1) = -a + b = -2.",
+        "Taraf tarafa çıkarınca 3a = 9, a = 3; b = 7 - 6 = 1.",
+        "a · b = 3 · 1 = 3."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için TYT/AYT konularına göre yazıldı; ÖSYM veya başka bir soru bankasından kopyalanmadı.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-26",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": "Sadık Bilal Şan",
+        "human_reviewed_on": "2026-10-26"
+      }
+    },
+    {
+      "id": "YKSD-LOG-001",
+      "text": "log_2(48) − log_2(3) + log_3(81) işleminin sonucu kaçtır?",
+      "topic": "logarithms",
+      "difficulty": "medium",
+      "answer": {
+        "type": "integer",
+        "value": "8"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Cevap sadeleştirilmiş kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "computed",
+        "expression": "4 + 4"
+      },
+      "worked_solution": [
+        "log_2(48) - log_2(3) = log_2(48/3) = log_2(16) = 4.",
+        "log_3(81) = 4, çünkü 3^4 = 81.",
+        "4 + 4 = 8."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için TYT/AYT konularına göre yazıldı; ÖSYM veya başka bir soru bankasından kopyalanmadı.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-26",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": "Sadık Bilal Şan",
+        "human_reviewed_on": "2026-10-26"
+      }
+    },
+    {
+      "id": "YKSD-LOG-002",
+      "text": "2^(x+1) + 2^x = 48 denklemini sağlayan x gerçek sayısı kaçtır?",
+      "topic": "logarithms",
+      "difficulty": "hard",
+      "answer": {
+        "type": "integer",
+        "value": "4"
+      },
+      "domain": "real",
+      "assumptions": [
+        "x bir gerçek sayıdır."
+      ],
+      "problem": {
+        "kind": "computed",
+        "expression": "4"
+      },
+      "worked_solution": [
+        "2^(x+1) = 2 · 2^x olduğundan 2 · 2^x + 2^x = 3 · 2^x = 48.",
+        "2^x = 16 = 2^4, buradan x = 4."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için TYT/AYT konularına göre yazıldı; ÖSYM veya başka bir soru bankasından kopyalanmadı.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-26",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": "Sadık Bilal Şan",
+        "human_reviewed_on": "2026-10-26"
+      }
+    },
+    {
+      "id": "YKSD-DIZ-001",
+      "text": "Bir aritmetik dizide a3 = 11 ve a7 = 27 olduğuna göre a12 kaçtır?",
+      "topic": "sequences",
+      "difficulty": "medium",
+      "answer": {
+        "type": "integer",
+        "value": "47"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Cevap sadeleştirilmiş kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "computed",
+        "expression": "11 + (12 - 3)*(27 - 11)/(7 - 3)"
+      },
+      "worked_solution": [
+        "a7 - a3 = 4d = 16, buradan ortak fark d = 4.",
+        "a12 = a3 + 9d = 11 + 36 = 47."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için TYT/AYT konularına göre yazıldı; ÖSYM veya başka bir soru bankasından kopyalanmadı.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-26",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": "Sadık Bilal Şan",
+        "human_reviewed_on": "2026-10-26"
+      }
+    },
+    {
+      "id": "YKSD-DIZ-002",
+      "text": "İlk terimi 3 ve ortak çarpanı 2 olan geometrik dizinin ilk 6 teriminin toplamı kaçtır?",
+      "topic": "sequences",
+      "difficulty": "hard",
+      "answer": {
+        "type": "integer",
+        "value": "189"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Cevap sadeleştirilmiş kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "computed",
+        "expression": "3*(2^6 - 1)/(2 - 1)"
+      },
+      "worked_solution": [
+        "Terimler 3, 6, 12, 24, 48, 96.",
+        "Toplam formülü: 3 · (2^6 - 1)/(2 - 1) = 3 · 63 = 189."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için TYT/AYT konularına göre yazıldı; ÖSYM veya başka bir soru bankasından kopyalanmadı.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-26",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": "Sadık Bilal Şan",
+        "human_reviewed_on": "2026-10-26"
+      }
+    },
+    {
+      "id": "YKSD-TRG-001",
+      "text": "sin 30° + cos 60° + tan 45° toplamı kaçtır?",
+      "topic": "trigonometry",
+      "difficulty": "easy",
+      "answer": {
+        "type": "integer",
+        "value": "2"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Açılar derece cinsindendir."
+      ],
+      "problem": {
+        "kind": "computed",
+        "expression": "1/2 + 1/2 + 1"
+      },
+      "worked_solution": [
+        "sin 30° = 1/2, cos 60° = 1/2, tan 45° = 1.",
+        "1/2 + 1/2 + 1 = 2."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için TYT/AYT konularına göre yazıldı; ÖSYM veya başka bir soru bankasından kopyalanmadı.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-26",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": "Sadık Bilal Şan",
+        "human_reviewed_on": "2026-10-26"
+      }
+    },
+    {
+      "id": "YKSD-TRG-002",
+      "text": "0° < x < 90° ve sin x = 3/5 olduğuna göre tan x + cos x toplamı kaçtır?",
+      "topic": "trigonometry",
+      "difficulty": "medium",
+      "answer": {
+        "type": "rational",
+        "value": "31/20"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Açılar derece cinsindendir."
+      ],
+      "problem": {
+        "kind": "computed",
+        "expression": "(3/5)/sqrt(1 - (3/5)^2) + sqrt(1 - (3/5)^2)"
+      },
+      "worked_solution": [
+        "x dar açı olduğundan cos x = √(1 - 9/25) = 4/5.",
+        "tan x = sin x / cos x = (3/5)/(4/5) = 3/4.",
+        "tan x + cos x = 3/4 + 4/5 = 15/20 + 16/20 = 31/20."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için TYT/AYT konularına göre yazıldı; ÖSYM veya başka bir soru bankasından kopyalanmadı.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-26",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": "Sadık Bilal Şan",
+        "human_reviewed_on": "2026-10-26"
+      }
+    },
+    {
+      "id": "YKSD-ANA-001",
+      "text": "f(x) = x^3 − 4x^2 + 5x olduğuna göre f'(2) kaçtır?",
+      "topic": "calculus",
+      "difficulty": "medium",
+      "answer": {
+        "type": "integer",
+        "value": "1"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Cevap sadeleştirilmiş kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "computed",
+        "expression": "3*2^2 - 8*2 + 5"
+      },
+      "worked_solution": [
+        "f'(x) = 3x^2 - 8x + 5.",
+        "f'(2) = 12 - 16 + 5 = 1."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için TYT/AYT konularına göre yazıldı; ÖSYM veya başka bir soru bankasından kopyalanmadı.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-26",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": "Sadık Bilal Şan",
+        "human_reviewed_on": "2026-10-26"
+      }
+    },
+    {
+      "id": "YKSD-ANA-002",
+      "text": "∫_0^2 (3x^2 − 2x + 1) dx belirli integralinin değeri kaçtır?",
+      "topic": "calculus",
+      "difficulty": "hard",
+      "answer": {
+        "type": "integer",
+        "value": "6"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Cevap sadeleştirilmiş kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "computed",
+        "expression": "2^3 - 2^2 + 2"
+      },
+      "worked_solution": [
+        "Bir ilkel fonksiyon F(x) = x^3 - x^2 + x.",
+        "F(2) - F(0) = (8 - 4 + 2) - 0 = 6."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için TYT/AYT konularına göre yazıldı; ÖSYM veya başka bir soru bankasından kopyalanmadı.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-26",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": "Sadık Bilal Şan",
+        "human_reviewed_on": "2026-10-26"
+      }
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "experiment_id": "1b32b6e6-a9c4-42c6-9836-e1983e9c0f35",
+  "kind": "batch",
+  "configuration": {
+    "models": [
+      "qwen2.5:7b",
+      "llama3.1:8b"
+    ],
+    "is_mock": false,
+    "repeats": 3,
+    "provider": "ollama",
+    "scenario": null,
+    "settings": {
+      "seed": 0,
+      "temperature": 0.7,
+      "timeout_seconds": 120.0,
+      "max_output_tokens": 1024
+    },
+    "dataset_id": "bmu-evaluation",
+    "ollama_url": "http://127.0.0.1:11434",
+    "seed_policy": "settings.seed + tekrar sırası",
+    "question_ids": [
+      "EVAL-ARI-001",
+      "EVAL-ARI-002",
+      "EVAL-ARI-003",
+      "EVAL-ARI-004",
+      "EVAL-ARI-005",
+      "EVAL-ARI-006",
+      "EVAL-ARI-007",
+      "EVAL-ARI-008",
+      "EVAL-ARI-009",
+      "EVAL-ARI-010",
+      "EVAL-ARI-011",
+      "EVAL-ARI-012",
+      "EVAL-ARI-013",
+      "EVAL-ARI-014",
+      "EVAL-ARI-015",
+      "EVAL-ARI-016",
+      "EVAL-ARI-017",
+      "EVAL-ARI-018",
+      "EVAL-ARI-019",
+      "EVAL-ARI-020",
+      "EVAL-ARI-021",
+      "EVAL-ARI-022",
+      "EVAL-ARI-023",
+      "EVAL-ARI-024",
+      "EVAL-ARI-025",
+      "EVAL-ARI-026",
+      "EVAL-ARI-027",
+      "EVAL-ARI-028",
+      "EVAL-ARI-029",
+      "EVAL-ARI-030",
+      "EVAL-LIN-001",
+      "EVAL-LIN-002",
+      "EVAL-LIN-003",
+      "EVAL-LIN-004",
+      "EVAL-LIN-005",
+      "EVAL-LIN-006",
+      "EVAL-LIN-007",
+      "EVAL-LIN-008",
+      "EVAL-LIN-009",
+      "EVAL-LIN-010",
+      "EVAL-LIN-011",
+      "EVAL-LIN-012",
+      "EVAL-LIN-013",
+      "EVAL-LIN-014",
+      "EVAL-LIN-015",
+      "EVAL-LIN-016",
+      "EVAL-LIN-017",
+      "EVAL-LIN-018",
+      "EVAL-LIN-019",
+      "EVAL-LIN-020",
+      "EVAL-LIN-021",
+      "EVAL-LIN-022",
+      "EVAL-LIN-023",
+      "EVAL-LIN-024",
+      "EVAL-LIN-025",
+      "EVAL-LIN-026",
+      "EVAL-LIN-027",
+      "EVAL-LIN-028",
+      "EVAL-LIN-029",
+      "EVAL-LIN-030",
+      "EVAL-POL-001",
+      "EVAL-POL-002",
+      "EVAL-POL-003",
+      "EVAL-POL-004",
+      "EVAL-POL-005",
+      "EVAL-POL-006",
+      "EVAL-POL-007",
+      "EVAL-POL-008",
+      "EVAL-POL-009",
+      "EVAL-POL-010",
+      "EVAL-POL-011",
+      "EVAL-POL-012",
+      "EVAL-POL-013",
+      "EVAL-POL-014",
+      "EVAL-POL-015",
+      "EVAL-POL-016",
+      "EVAL-POL-017",
+      "EVAL-POL-018",
+      "EVAL-POL-019",
+      "EVAL-POL-020",
+      "EVAL-POL-021",
+      "EVAL-POL-022",
+      "EVAL-POL-023",
+      "EVAL-POL-024",
+      "EVAL-POL-025",
+      "EVAL-POL-026",
+      "EVAL-POL-027",
+      "EVAL-POL-028",
+      "EVAL-POL-029",
+      "EVAL-POL-030"
+    ],
+    "retry_policy": "yeniden deneme yok",
+    "model_digests": {
+      "qwen2.5:7b": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "llama3.1:8b": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e"
+    },
+    "dataset_sha256": "6587574a59e4f364534909d57b7393d25fa24f6decbfcb63c64551e2f2a15e3e",
+    "prompt_version": "math-solution-v2",
+    "dataset_version": "1.0.0",
+    "planned_attempts": 540,
+    "verifier_version": "2",
+    "attempt_id_scheme": "uuid5(experiment_id, model|question|repeat)"
+  },
+  "planned_attempts": 540,
+  "completed_attempts": 540,
+  "models": [
+    {
+      "model_id": "qwen2.5:7b",
+      "attempts": 270,
+      "outcomes": {
+        "correct": 235,
+        "incorrect": 27,
+        "unverifiable": 8,
+        "invalid_response": 0,
+        "timeout": 0,
+        "provider_error": 0
+      },
+      "accuracy": 0.8703703703703703,
+      "accuracy_valid_only": 0.8969465648854962,
+      "by_topic": {
+        "arithmetic": {
+          "attempts": 90,
+          "correct": 83,
+          "accuracy": 0.9222222222222223
+        },
+        "linear_equation": {
+          "attempts": 90,
+          "correct": 81,
+          "accuracy": 0.9
+        },
+        "polynomial": {
+          "attempts": 90,
+          "correct": 71,
+          "accuracy": 0.7888888888888889
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "attempts": 108,
+          "correct": 100,
+          "accuracy": 0.9259259259259259
+        },
+        "hard": {
+          "attempts": 54,
+          "correct": 40,
+          "accuracy": 0.7407407407407407
+        },
+        "medium": {
+          "attempts": 108,
+          "correct": 95,
+          "accuracy": 0.8796296296296297
+        }
+      },
+      "median_ms": 2208.0280315001346,
+      "p95_ms": 4728.50731339995
+    },
+    {
+      "model_id": "llama3.1:8b",
+      "attempts": 270,
+      "outcomes": {
+        "correct": 189,
+        "incorrect": 61,
+        "unverifiable": 7,
+        "invalid_response": 13,
+        "timeout": 0,
+        "provider_error": 0
+      },
+      "accuracy": 0.7,
+      "accuracy_valid_only": 0.756,
+      "by_topic": {
+        "arithmetic": {
+          "attempts": 90,
+          "correct": 64,
+          "accuracy": 0.7111111111111111
+        },
+        "linear_equation": {
+          "attempts": 90,
+          "correct": 55,
+          "accuracy": 0.6111111111111112
+        },
+        "polynomial": {
+          "attempts": 90,
+          "correct": 70,
+          "accuracy": 0.7777777777777778
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "attempts": 108,
+          "correct": 95,
+          "accuracy": 0.8796296296296297
+        },
+        "hard": {
+          "attempts": 54,
+          "correct": 22,
+          "accuracy": 0.4074074074074074
+        },
+        "medium": {
+          "attempts": 108,
+          "correct": 72,
+          "accuracy": 0.6666666666666666
+        }
+      },
+      "median_ms": 2378.6139300004834,
+      "p95_ms": 9457.244312749935
+    }
+  ]
+}

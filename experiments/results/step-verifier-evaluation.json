@@ -1,0 +1,461 @@
+{
+  "experiment_id": "1b32b6e6-a9c4-42c6-9836-e1983e9c0f35",
+  "total_attempts": 540,
+  "total_steps": 2074,
+  "step_status_counts": {
+    "verified": 1026,
+    "calculation_error": 82,
+    "text_only": 94,
+    "unparsed": 872
+  },
+  "correct_attempts": 424,
+  "correct_flagged": 6,
+  "false_positive_rate": 0.0142,
+  "hesap_total": 58,
+  "hesap_caught": 38,
+  "hesap_recall": 0.6552,
+  "by_error_label": {
+    "biçim": {
+      "total": 10,
+      "caught": 1,
+      "recall": 0.1
+    },
+    "eksik_adım": {
+      "total": 6,
+      "caught": 2,
+      "recall": 0.3333
+    },
+    "hesap": {
+      "total": 58,
+      "caught": 38,
+      "recall": 0.6552
+    },
+    "kavram": {
+      "total": 26,
+      "caught": 7,
+      "recall": 0.2692
+    },
+    "kesilme": {
+      "total": 12,
+      "caught": 0,
+      "recall": 0.0
+    },
+    "tutarsızlık": {
+      "total": 2,
+      "caught": 0,
+      "recall": 0.0
+    },
+    "yanlış_yorum": {
+      "total": 2,
+      "caught": 0,
+      "recall": 0.0
+    }
+  },
+  "flagged_correct_details": [
+    {
+      "attempt_id": "1c13771c-0548-560c-ae64-3b3b603d9f63",
+      "question_id": "EVAL-ARI-027",
+      "model_id": "llama3.1:8b",
+      "failed_checks": [
+        {
+          "step_index": 4,
+          "lhs": "69632/1024",
+          "op": "=",
+          "rhs": "138624/2048",
+          "lhs_val": "68",
+          "rhs_val": "1083/16"
+        },
+        {
+          "step_index": 4,
+          "lhs": "36339449856/536870912",
+          "op": "=",
+          "rhs": "72678909712/1073741824",
+          "lhs_val": "1083/16",
+          "rhs_val": "4542431857/67108864"
+        },
+        {
+          "step_index": 5,
+          "lhs": "68/55",
+          "op": "=",
+          "rhs": "68",
+          "lhs_val": "68/55",
+          "rhs_val": "68"
+        },
+        {
+          "step_index": 5,
+          "lhs": "69632/1024",
+          "op": "=",
+          "rhs": "138624/2048",
+          "lhs_val": "68",
+          "rhs_val": "1083/16"
+        },
+        {
+          "step_index": 5,
+          "lhs": "36339449856/536870912",
+          "op": "=",
+          "rhs": "72678909712/1073741824",
+          "lhs_val": "1083/16",
+          "rhs_val": "4542431857/67108864"
+        }
+      ]
+    },
+    {
+      "attempt_id": "17b6d083-aea8-55a6-b321-8fa1d6609168",
+      "question_id": "EVAL-LIN-020",
+      "model_id": "llama3.1:8b",
+      "failed_checks": [
+        {
+          "step_index": 3,
+          "lhs": "(8x - 4)/3 = (x + 2)/1",
+          "op": "⇒",
+          "rhs": "(8x - 4)*1/1 = (x + 2)*3/3",
+          "lhs_val": "{2}",
+          "rhs_val": "{6/7}"
+        },
+        {
+          "step_index": 3,
+          "lhs": "(8x - 4)*1/1 = (x + 2)*3/3",
+          "op": "⇒",
+          "rhs": "8x - 4 = 3x + 6",
+          "lhs_val": "{6/7}",
+          "rhs_val": "{2}"
+        },
+        {
+          "step_index": 3,
+          "lhs": "(8x - 4)/3 = (x + 2)/1",
+          "op": "⇒",
+          "rhs": "(8x - 4)*1/1 = (x + 2)*3/3",
+          "lhs_val": "{2}",
+          "rhs_val": "{6/7}"
+        },
+        {
+          "step_index": 3,
+          "lhs": "(8x - 4)*1/1 = (x + 2)*3/3",
+          "op": "⇒",
+          "rhs": "8x - 4 = 3x + 6",
+          "lhs_val": "{6/7}",
+          "rhs_val": "{2}"
+        },
+        {
+          "step_index": 4,
+          "lhs": "(8x - 3x)*1/1 = (3x + 6 + 4)*1/1",
+          "op": "⇒",
+          "rhs": "5x = 10",
+          "lhs_val": "{5}",
+          "rhs_val": "{2}"
+        },
+        {
+          "step_index": 4,
+          "lhs": "(8x - 3x)*1/1 = (3x + 6 + 4)*1/1",
+          "op": "⇒",
+          "rhs": "5x = 10",
+          "lhs_val": "{5}",
+          "rhs_val": "{2}"
+        }
+      ]
+    },
+    {
+      "attempt_id": "c39b0599-81a8-54aa-a01e-9beef4423b68",
+      "question_id": "EVAL-POL-003",
+      "model_id": "llama3.1:8b",
+      "failed_checks": [
+        {
+          "step_index": 1,
+          "lhs": "-3*(-3) + 5",
+          "op": "=",
+          "rhs": "-3*3 + 5",
+          "lhs_val": "14",
+          "rhs_val": "-4"
+        },
+        {
+          "step_index": 2,
+          "lhs": "-3*3",
+          "op": "=",
+          "rhs": "9",
+          "lhs_val": "-9",
+          "rhs_val": "9"
+        },
+        {
+          "step_index": 3,
+          "lhs": "-3*3 + 5",
+          "op": "=",
+          "rhs": "9 + 5",
+          "lhs_val": "-4",
+          "rhs_val": "14"
+        }
+      ]
+    },
+    {
+      "attempt_id": "ce7585c3-5b81-5737-8726-6e0e57f72a5c",
+      "question_id": "EVAL-POL-004",
+      "model_id": "qwen2.5:7b",
+      "failed_checks": [
+        {
+          "step_index": 1,
+          "lhs": "-2^2",
+          "op": "=",
+          "rhs": "4",
+          "lhs_val": "-4",
+          "rhs_val": "4"
+        }
+      ]
+    },
+    {
+      "attempt_id": "193e8ddc-13a5-50d6-9993-425ba6f63337",
+      "question_id": "EVAL-POL-012",
+      "model_id": "llama3.1:8b",
+      "failed_checks": [
+        {
+          "step_index": 2,
+          "lhs": "-1^2",
+          "op": "=",
+          "rhs": "1",
+          "lhs_val": "-1",
+          "rhs_val": "1"
+        },
+        {
+          "step_index": 4,
+          "lhs": "-1^2 -1 + 3",
+          "op": "=",
+          "rhs": "1 -1 + 3",
+          "lhs_val": "1",
+          "rhs_val": "3"
+        }
+      ]
+    },
+    {
+      "attempt_id": "c12188c0-71cd-5a38-a9dd-bced528e1808",
+      "question_id": "EVAL-POL-013",
+      "model_id": "llama3.1:8b",
+      "failed_checks": [
+        {
+          "step_index": 12,
+          "lhs": "123",
+          "op": "=",
+          "rhs": "123 - 4",
+          "lhs_val": "123",
+          "rhs_val": "119"
+        }
+      ]
+    }
+  ],
+  "caught_hesap_sample": [
+    {
+      "attempt_id": "31c071f3-3c18-59df-83a3-89fe809b303e",
+      "question_id": "EVAL-ARI-013",
+      "model_id": "llama3.1:8b",
+      "note": "6/7 için pay 42 alınmış (36 olmalı).",
+      "detected": [
+        "7/42 + 6/7 = (7+42)/42 (43/42 != 7/6)"
+      ]
+    },
+    {
+      "attempt_id": "5edddeca-7a84-5d37-9f17-ec5928e322af",
+      "question_id": "EVAL-ARI-014",
+      "model_id": "llama3.1:8b",
+      "note": "(7/9)(3/7) = 1; sonrası anlamsız.",
+      "detected": [
+        "(7/9) * (3/7) = 1 (1/3 != 1)",
+        "(7*3 + 7*9)/9*3 = (21 + 63)/27 (28 != 28/9)",
+        "(7*3 + 7*9)/9*3 = (21 + 63)/27 (28 != 28/9)",
+        "(84/27) * (9/7) = 84/27 (4 != 28/9)",
+        "(84/27) * (3/7) = 28/27 (4/3 != 28/27)"
+      ]
+    },
+    {
+      "attempt_id": "a338ecc1-f2c5-5802-aa5d-f7dab180b794",
+      "question_id": "EVAL-ARI-014",
+      "model_id": "llama3.1:8b",
+      "note": "(7/9)(3/7) = 1.",
+      "detected": [
+        "(7/9) * (3/7) = 1 (1/3 != 1)"
+      ]
+    },
+    {
+      "attempt_id": "909c6136-e31e-5b09-a4dc-d1c0d006b252",
+      "question_id": "EVAL-ARI-015",
+      "model_id": "llama3.1:8b",
+      "note": "2/9 = 0/72; sonrası anlamsız.",
+      "detected": [
+        "−0/72 - 72/72 = −3/72 (-1 != -1/24)"
+      ]
+    },
+    {
+      "attempt_id": "d379e4af-0afa-5e89-a9fa-4d49c408bcd4",
+      "question_id": "EVAL-ARI-015",
+      "model_id": "llama3.1:8b",
+      "note": "2/9 = 64/72.",
+      "detected": [
+        "2/9 = 64/72 (2/9 != 8/9)",
+        "-17/72 * 11 = -17/6 (-187/72 != -17/6)"
+      ]
+    },
+    {
+      "attempt_id": "8b4ad45f-ac0b-597a-8380-6e09d55fda09",
+      "question_id": "EVAL-ARI-019",
+      "model_id": "llama3.1:8b",
+      "note": "490/24 = 245/24.",
+      "detected": [
+        "49/2.4 = 49/24 * 5/1 (245/12 != 245/24)"
+      ]
+    },
+    {
+      "attempt_id": "742f9100-070f-5bb1-ab24-1424ebf0e727",
+      "question_id": "EVAL-ARI-019",
+      "model_id": "llama3.1:8b",
+      "note": "490/24 = 25.",
+      "detected": [
+        "Sonuçta 490/24 = 25/1 (245/12 != 25)"
+      ]
+    },
+    {
+      "attempt_id": "cf2d4578-0e04-5ee7-a877-c03f861d69dd",
+      "question_id": "EVAL-ARI-023",
+      "model_id": "llama3.1:8b",
+      "note": "8/7 ≈ 1,14 yuvarlamasıyla 4,08; virgüllü ondalık.",
+      "detected": [
+        "8/7 = 1,14 (8/7 != 57/50)"
+      ]
+    },
+    {
+      "attempt_id": "492f136f-23b9-5c64-8236-d8d5424e16fb",
+      "question_id": "EVAL-ARI-026",
+      "model_id": "llama3.1:8b",
+      "note": "4/3 = 108/27.",
+      "detected": [
+        "(-1/27) + 4/3 = -1/27 + 108/27 (35/27 != 107/27)"
+      ]
+    },
+    {
+      "attempt_id": "4894a874-ec46-572c-a162-0902548eeb33",
+      "question_id": "EVAL-ARI-026",
+      "model_id": "llama3.1:8b",
+      "note": "4/3 = 108/27.",
+      "detected": [
+        "4/3 = 108/27 (4/3 != 4)"
+      ]
+    }
+  ],
+  "missed_hesap_details": [
+    {
+      "attempt_id": "06cc5098-dba5-56f6-8e13-3876e815af2b",
+      "question_id": "EVAL-ARI-015",
+      "model_id": "qwen2.5:7b",
+      "note": "2/9 payı -16/72 yazılmış."
+    },
+    {
+      "attempt_id": "d763ffa5-f9b3-519c-a209-c0931227aaed",
+      "question_id": "EVAL-LIN-003",
+      "model_id": "llama3.1:8b",
+      "note": "-12005/2401 = -5.02 (doğrusu -5)."
+    },
+    {
+      "attempt_id": "6caec8ad-3ec0-55b0-88e0-22fa953fb7c4",
+      "question_id": "EVAL-LIN-010",
+      "model_id": "qwen2.5:7b",
+      "note": "4x/4 = -4/4 adımında -x = -1."
+    },
+    {
+      "attempt_id": "6dddd608-cfc9-574a-bbc6-1977880aa11a",
+      "question_id": "EVAL-LIN-020",
+      "model_id": "llama3.1:8b",
+      "note": "6 ile çarpımda katsayılar yanlış (2 ve 3)."
+    },
+    {
+      "attempt_id": "efcf77d3-29c2-5b0d-87bc-b72ac2f3fb79",
+      "question_id": "EVAL-LIN-021",
+      "model_id": "qwen2.5:7b",
+      "note": "x = -8 iken -x = -8 yazılmış."
+    },
+    {
+      "attempt_id": "adbfbd15-6b28-5152-bd71-be73e3676e66",
+      "question_id": "EVAL-LIN-022",
+      "model_id": "llama3.1:8b",
+      "note": "-37 + 45 = -2."
+    },
+    {
+      "attempt_id": "1c5ae180-02cb-56e6-b4a1-490185887fa8",
+      "question_id": "EVAL-LIN-025",
+      "model_id": "qwen2.5:7b",
+      "note": "Doğru ifadeden (-605/363 · 6/5) sonra -605/305."
+    },
+    {
+      "attempt_id": "43773f24-cf25-5e21-b359-ff5d8a3a4cf6",
+      "question_id": "EVAL-LIN-025",
+      "model_id": "qwen2.5:7b",
+      "note": "3/2 - 2/3 = 1/2."
+    },
+    {
+      "attempt_id": "62f31071-bd1b-5340-b45e-d6f33905dcc6",
+      "question_id": "EVAL-LIN-026",
+      "model_id": "llama3.1:8b",
+      "note": "-21 = x - 11 adımından x = 10."
+    },
+    {
+      "attempt_id": "0040b8f2-5b10-5967-8f58-ac0021698ecb",
+      "question_id": "EVAL-LIN-027",
+      "model_id": "qwen2.5:7b",
+      "note": "-96/25 = -480/100."
+    },
+    {
+      "attempt_id": "6a24a04a-5f5f-5ea0-b78e-23c06e66403b",
+      "question_id": "EVAL-LIN-030",
+      "model_id": "llama3.1:8b",
+      "note": "6x - 2x = 2x."
+    },
+    {
+      "attempt_id": "27c256c9-4130-5f36-845e-85be8b53d2e3",
+      "question_id": "EVAL-POL-009",
+      "model_id": "qwen2.5:7b",
+      "note": "2·(-1) = 2."
+    },
+    {
+      "attempt_id": "08b418de-21e0-518a-88a1-634f76f44d55",
+      "question_id": "EVAL-POL-010",
+      "model_id": "llama3.1:8b",
+      "note": "-x terimi +3 olarak alınmış."
+    },
+    {
+      "attempt_id": "0bed1215-ad09-5b96-991b-fcef1c35a60e",
+      "question_id": "EVAL-POL-012",
+      "model_id": "qwen2.5:7b",
+      "note": "-(-1) = 1 bulunmuş, toplamda -1 kullanılmış."
+    },
+    {
+      "attempt_id": "f36f43ab-9994-528e-b8aa-110d12ad84ef",
+      "question_id": "EVAL-POL-019",
+      "model_id": "qwen2.5:7b",
+      "note": "+x terimi -x olarak yazılmış."
+    },
+    {
+      "attempt_id": "1b351f9b-0685-546d-87bf-8348f01a47f4",
+      "question_id": "EVAL-POL-019",
+      "model_id": "llama3.1:8b",
+      "note": "-5/9 - 1/3 = -5/9."
+    },
+    {
+      "attempt_id": "d3bed805-ca93-51a3-be53-eb2e3fb8004e",
+      "question_id": "EVAL-POL-021",
+      "model_id": "qwen2.5:7b",
+      "note": "x terimi 2x olarak hesaplanmış."
+    },
+    {
+      "attempt_id": "cfdf66b0-ba15-5d0e-bc02-3e4efd716dc4",
+      "question_id": "EVAL-POL-024",
+      "model_id": "llama3.1:8b",
+      "note": "-(5/2)·4 = -5."
+    },
+    {
+      "attempt_id": "34f512c4-cb28-5627-8b62-bde5881d6e16",
+      "question_id": "EVAL-POL-026",
+      "model_id": "qwen2.5:7b",
+      "note": "-1/4 yerine ikinci kez -3/4 kullanılmış."
+    },
+    {
+      "attempt_id": "1e966442-71d5-5d5e-b71a-b1936e6044bc",
+      "question_id": "EVAL-POL-030",
+      "model_id": "qwen2.5:7b",
+      "note": "2(-1/2) yerine -2(-1/2) yazılmış."
+    }
+  ]
+}

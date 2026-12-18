@@ -1,0 +1,92 @@
+{
+  "seed": 2026,
+  "explanations_evaluated": 10,
+  "error_labels_evaluated": 20,
+  "rubric_by_criterion": {
+    "adim_dogrulugu": {
+      "n": 10,
+      "matches": 10,
+      "agreement": 1.0,
+      "cohens_kappa": 1.0,
+      "weighted_kappa": 1.0
+    },
+    "tutarlilik": {
+      "n": 10,
+      "matches": 10,
+      "agreement": 1.0,
+      "cohens_kappa": 1.0,
+      "weighted_kappa": 1.0
+    },
+    "eksiksizlik": {
+      "n": 10,
+      "matches": 9,
+      "agreement": 0.9,
+      "cohens_kappa": 0.6296,
+      "weighted_kappa": 0.8718
+    },
+    "aciklik": {
+      "n": 10,
+      "matches": 9,
+      "agreement": 0.9,
+      "cohens_kappa": 0.8305,
+      "weighted_kappa": 0.8837
+    }
+  },
+  "rubric_overall": {
+    "n": 40,
+    "matches": 38,
+    "agreement": 0.95,
+    "cohens_kappa": 0.9115,
+    "weighted_kappa": 0.9441
+  },
+  "error_labels": {
+    "n": 20,
+    "matches": 18,
+    "agreement": 0.9,
+    "cohens_kappa": 0.8467
+  },
+  "rubric_disagreements": [
+    {
+      "question_id": "EVAL-LIN-002",
+      "label": "A",
+      "model_id": "qwen2.5:7b",
+      "criterion": "eksiksizlik",
+      "model_score": 1,
+      "human_score": 2,
+      "model_note": "x = 18/3 gerekçesi yazılmamış",
+      "human_note": "Tek adımlı 3x=18 denkleminde 18/3=6 işlemi tam ve yeterli"
+    },
+    {
+      "question_id": "EVAL-POL-021",
+      "label": "B",
+      "model_id": "llama3.1:8b",
+      "criterion": "aciklik",
+      "model_score": 2,
+      "human_score": 1,
+      "model_note": "",
+      "human_note": "Satır sonlarında açık '=' bırakılmış ve yeniden ifade bozuk ('2 değerini bulmak istendi')"
+    }
+  ],
+  "label_disagreements": [
+    {
+      "attempt_id": "cf2d4578-0e04-5ee7-a877-c03f861d69dd",
+      "question_id": "EVAL-ARI-023",
+      "model_id": "llama3.1:8b",
+      "outcome": "unverifiable",
+      "model_label": "hesap",
+      "human_label": "biçim",
+      "model_note": "8/7 ≈ 1,14 yuvarlamasıyla 4,08; virgüllü ondalık.",
+      "human_note": "Kesir yerine ondalık yuvarlama (8/7 ≈ 1,14) ve virgüllü ondalık (4,08) kullanılmış"
+    },
+    {
+      "attempt_id": "d3bed805-ca93-51a3-be53-eb2e3fb8004e",
+      "question_id": "EVAL-POL-021",
+      "model_id": "qwen2.5:7b",
+      "outcome": "incorrect",
+      "model_label": "hesap",
+      "human_label": "yanlış_yorum",
+      "model_note": "x terimi 2x olarak hesaplanmış.",
+      "human_note": "Polinomdaki +x terimi +2x olarak okunup 2*2=4 hesaplanmış; aritmetik işlemler kendi içinde hatasız"
+    }
+  ]
+}

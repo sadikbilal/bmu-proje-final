@@ -1,0 +1,215 @@
+{
+  "fixture_version": "mock-v1",
+  "questions": {
+    "DEV-ARI-001": {
+      "prompt_sha256": "6754ea16914a214877fc666fc4a395347276fbbefda71388b88cccf208682261",
+      "correct": "{\"steps\": [\"18 + 27 = 45.\", \"45 - 9 = 36.\"], \"final_answer\": \"36\"}",
+      "incorrect": "{\"steps\": [\"18 + 27 = 45.\", \"Son işlem sonucunda 37 elde edilir.\"], \"final_answer\": \"37\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-ARI-002": {
+      "prompt_sha256": "1bf99a26eda1f0a3c7685fdc725ade7e85e67996ad233320787db283f556ff32",
+      "correct": "{\"steps\": [\"Önce çarpma: 7 × 8 = 56.\", \"56 - 12 = 44.\"], \"final_answer\": \"44\"}",
+      "incorrect": "{\"steps\": [\"Önce çarpma: 7 × 8 = 56.\", \"Son işlem sonucunda 45 elde edilir.\"], \"final_answer\": \"45\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-ARI-003": {
+      "prompt_sha256": "b8b4d9634ed98ae9715c71143407ddc3b7e50b69da1c43a9c897f05f9d3353b1",
+      "correct": "{\"steps\": [\"Parantez içi 36 + 24 = 60.\", \"60 / 5 = 12.\"], \"final_answer\": \"12\"}",
+      "incorrect": "{\"steps\": [\"Parantez içi 36 + 24 = 60.\", \"Son işlem sonucunda 13 elde edilir.\"], \"final_answer\": \"13\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-ARI-004": {
+      "prompt_sha256": "b879be636c6ed7c038c5e40f9cc82fcaa43fdc813b4da41c885c77770ef410ed",
+      "correct": "{\"steps\": [\"Önce çarpma: 3 × 5 = 15.\", \"-8 + 15 = 7.\"], \"final_answer\": \"7\"}",
+      "incorrect": "{\"steps\": [\"Önce çarpma: 3 × 5 = 15.\", \"Son işlem sonucunda 8 elde edilir.\"], \"final_answer\": \"8\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-ARI-005": {
+      "prompt_sha256": "037e52d7cbf55a61fd17743ebc01356d027f9388b756aa7d2116ccbf3921fd27",
+      "correct": "{\"steps\": [\"Ortak payda 12: 3/4 = 9/12 ve 5/6 = 10/12.\", \"9/12 + 10/12 = 19/12.\"], \"final_answer\": \"19/12\"}",
+      "incorrect": "{\"steps\": [\"Ortak payda 12: 3/4 = 9/12 ve 5/6 = 10/12.\", \"Son işlem sonucunda 31/12 elde edilir.\"], \"final_answer\": \"31/12\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-ARI-006": {
+      "prompt_sha256": "a0773266a9dd4ac7752f370b075f50449c3f942f07732f22a5936ca9fe7db214",
+      "correct": "{\"steps\": [\"İkinci kesri ters çevirerek çarp: (7 × 15) / (9 × 14).\", \"105/126 = 5/6.\"], \"final_answer\": \"5/6\"}",
+      "incorrect": "{\"steps\": [\"İkinci kesri ters çevirerek çarp: (7 × 15) / (9 × 14).\", \"Son işlem sonucunda 11/6 elde edilir.\"], \"final_answer\": \"11/6\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-ARI-007": {
+      "prompt_sha256": "f298398f275fda4f1faff122a40c5f67ed3df3710ea77b978660ef47e7d2efc1",
+      "correct": "{\"steps\": [\"5/2 - 3/4 = 10/4 - 3/4 = 7/4.\", \"(7/4) × 8 = 14.\"], \"final_answer\": \"14\"}",
+      "incorrect": "{\"steps\": [\"5/2 - 3/4 = 10/4 - 3/4 = 7/4.\", \"Son işlem sonucunda 15 elde edilir.\"], \"final_answer\": \"15\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-ARI-008": {
+      "prompt_sha256": "8caf23403546dfd2647fd678d6875097113bbfeb775c92347ef6484ca0c17b83",
+      "correct": "{\"steps\": [\"120 × 15/100 = 18.\", \"18 + 7 = 25.\"], \"final_answer\": \"25\"}",
+      "incorrect": "{\"steps\": [\"120 × 15/100 = 18.\", \"Son işlem sonucunda 26 elde edilir.\"], \"final_answer\": \"26\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-ARI-009": {
+      "prompt_sha256": "15c70350f994764314cac8ceddd0eee4de0a580e7a0ba7bbeb981f538794e09a",
+      "correct": "{\"steps\": [\"2/3 - 5/12 = 8/12 - 5/12 = 1/4.\", \"(1/4) / (7/8) = (1/4) × (8/7) = 2/7.\"], \"final_answer\": \"2/7\"}",
+      "incorrect": "{\"steps\": [\"2/3 - 5/12 = 8/12 - 5/12 = 1/4.\", \"Son işlem sonucunda 9/7 elde edilir.\"], \"final_answer\": \"9/7\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-ARI-010": {
+      "prompt_sha256": "7a25192dfdac361b9f91adc0aa7bb18cf3ff9ce5168561e649ac31a370737ba3",
+      "correct": "{\"steps\": [\"(-3/5) × (10/9) = -30/45 = -2/3.\", \"-2/3 + 7/6 = -4/6 + 7/6 = 3/6 = 1/2.\"], \"final_answer\": \"1/2\"}",
+      "incorrect": "{\"steps\": [\"(-3/5) × (10/9) = -30/45 = -2/3.\", \"Son işlem sonucunda 3/2 elde edilir.\"], \"final_answer\": \"3/2\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-LIN-001": {
+      "prompt_sha256": "140434c4916a431b3747373d3f3a7883da19ffe412e97391ebdadb7aecc7e5bf",
+      "correct": "{\"steps\": [\"Her iki taraftan 7 çıkar: x = 19 - 7 = 12.\", \"Kontrol: 12 + 7 = 19.\"], \"final_answer\": \"12\"}",
+      "incorrect": "{\"steps\": [\"Her iki taraftan 7 çıkar: x = 19 - 7 = 12.\", \"Son işlem sonucunda 13 elde edilir.\"], \"final_answer\": \"13\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-LIN-002": {
+      "prompt_sha256": "0c01069edbb5da17cbb3ff63dd4cffe118415848c1f9ca818f3f443fa1e0cb8e",
+      "correct": "{\"steps\": [\"Her iki tarafı 4 ile böl: x = 28/4 = 7.\", \"Kontrol: 4 × 7 = 28.\"], \"final_answer\": \"7\"}",
+      "incorrect": "{\"steps\": [\"Her iki tarafı 4 ile böl: x = 28/4 = 7.\", \"Son işlem sonucunda 8 elde edilir.\"], \"final_answer\": \"8\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-LIN-003": {
+      "prompt_sha256": "573033f04da2db4b0a0b5e3ea8281d5d35054133c68e0d1f2fa7b2797e8e296b",
+      "correct": "{\"steps\": [\"5 ekle: 3x = 21; 3 ile böl: x = 7.\", \"Kontrol: 3 × 7 - 5 = 16.\"], \"final_answer\": \"7\"}",
+      "incorrect": "{\"steps\": [\"5 ekle: 3x = 21; 3 ile böl: x = 7.\", \"Son işlem sonucunda 8 elde edilir.\"], \"final_answer\": \"8\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-LIN-004": {
+      "prompt_sha256": "6da21660aefd746bc6ecad7e56abf14e4eff70db6f6c7489b31d36f3c121c705",
+      "correct": "{\"steps\": [\"9 çıkar: -2x = -8; -2 ile böl: x = 4.\", \"Kontrol: -2 × 4 + 9 = 1.\"], \"final_answer\": \"4\"}",
+      "incorrect": "{\"steps\": [\"9 çıkar: -2x = -8; -2 ile böl: x = 4.\", \"Son işlem sonucunda 5 elde edilir.\"], \"final_answer\": \"5\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-LIN-005": {
+      "prompt_sha256": "c6a1a6bbb10bfe15d431fcbadd0b0c3d719d2acb42e5f192241259e15f1efa7f",
+      "correct": "{\"steps\": [\"2x ve 4 çıkar: 3x = 15; x = 5.\", \"Kontrol: sol taraf 29, sağ taraf 29.\"], \"final_answer\": \"5\"}",
+      "incorrect": "{\"steps\": [\"2x ve 4 çıkar: 3x = 15; x = 5.\", \"Son işlem sonucunda 6 elde edilir.\"], \"final_answer\": \"6\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-LIN-006": {
+      "prompt_sha256": "028bf782bc45c458fe1cd862e5a9021d86df87e58a432eba6a577aba85c22958",
+      "correct": "{\"steps\": [\"Parantezi aç: 2x - 6 = x + 8.\", \"x çıkarıp 6 ekle: x = 14. Kontrol: 2 × 11 = 14 + 8 = 22.\"], \"final_answer\": \"14\"}",
+      "incorrect": "{\"steps\": [\"Parantezi aç: 2x - 6 = x + 8.\", \"Son işlem sonucunda 15 elde edilir.\"], \"final_answer\": \"15\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-LIN-007": {
+      "prompt_sha256": "932c71bbdaccec5610cbf8a2358426f3475e34ee5ef90ce85a144bce7037ccb6",
+      "correct": "{\"steps\": [\"Her iki tarafı 3 ile çarp: x + 2 = 15.\", \"x = 13. Kontrol: (13 + 2)/3 = 5.\"], \"final_answer\": \"13\"}",
+      "incorrect": "{\"steps\": [\"Her iki tarafı 3 ile çarp: x + 2 = 15.\", \"Son işlem sonucunda 14 elde edilir.\"], \"final_answer\": \"14\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-LIN-008": {
+      "prompt_sha256": "52dad8ef1999fb793c8811c21662b9ac8ad0e8afb6751eed5db45f8c8e7dcaa9",
+      "correct": "{\"steps\": [\"4 ile çarp: 3x - 1 = 2x + 10.\", \"x = 11. Kontrol: 32/4 = 16/2 = 8.\"], \"final_answer\": \"11\"}",
+      "incorrect": "{\"steps\": [\"4 ile çarp: 3x - 1 = 2x + 10.\", \"Son işlem sonucunda 12 elde edilir.\"], \"final_answer\": \"12\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-LIN-009": {
+      "prompt_sha256": "c8d30b49d44f2d60787d56e5361445c84578b903791ce408f2315875a47c957d",
+      "correct": "{\"steps\": [\"12 ile çarp: 8x - 10 = 3x + 7.\", \"5x = 17; x = 17/5.\", \"Kontrol: sol taraf 34/15 - 5/6 = 43/30; sağ taraf 17/20 + 7/12 = 43/30.\"], \"final_answer\": \"17/5\"}",
+      "incorrect": "{\"steps\": [\"12 ile çarp: 8x - 10 = 3x + 7.\", \"5x = 17; x = 17/5.\", \"Son işlem sonucunda 22/5 elde edilir.\"], \"final_answer\": \"22/5\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-LIN-010": {
+      "prompt_sha256": "47f8d7ba4d0e4a8ae4fb3c191a3a398cab3880f8d5a6241acffd2d4a0a8c059a",
+      "correct": "{\"steps\": [\"Sol tarafı aç: 6x - 3 - 2x - 8 = 4x - 11.\", \"4x - 11 = 5x + 7 olduğundan x = -18.\", \"Kontrol: sol taraf 3 × (-37) - 2 × (-14) = -83; sağ taraf -90 + 7 = -83.\"], \"final_answer\": \"-18\"}",
+      "incorrect": "{\"steps\": [\"Sol tarafı aç: 6x - 3 - 2x - 8 = 4x - 11.\", \"4x - 11 = 5x + 7 olduğundan x = -18.\", \"Son işlem sonucunda -17 elde edilir.\"], \"final_answer\": \"-17\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-POL-001": {
+      "prompt_sha256": "bc4e9409c40ba0fea8605b8fbf9a0c00c55b0b63879a719b0a5866425e641351",
+      "correct": "{\"steps\": [\"x yerine 4 yaz: P(4) = 2 × 4 + 3.\", \"8 + 3 = 11.\"], \"final_answer\": \"11\"}",
+      "incorrect": "{\"steps\": [\"x yerine 4 yaz: P(4) = 2 × 4 + 3.\", \"Son işlem sonucunda 12 elde edilir.\"], \"final_answer\": \"12\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-POL-002": {
+      "prompt_sha256": "8348d80410f1dcd8508e1be2bdb19128250a384a062a4b1efa713bb9a8978f51",
+      "correct": "{\"steps\": [\"P(3) = 3^2 - 4 = 9 - 4.\", \"P(3) = 5.\"], \"final_answer\": \"5\"}",
+      "incorrect": "{\"steps\": [\"P(3) = 3^2 - 4 = 9 - 4.\", \"Son işlem sonucunda 6 elde edilir.\"], \"final_answer\": \"6\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-POL-003": {
+      "prompt_sha256": "35ff24ef0f2c5427b92d302bc2b730d8c207d8c31fe7754a6a12058dad9346e2",
+      "correct": "{\"steps\": [\"P(-2) = (-2)^2 + 2 × (-2) + 1.\", \"4 - 4 + 1 = 1.\"], \"final_answer\": \"1\"}",
+      "incorrect": "{\"steps\": [\"P(-2) = (-2)^2 + 2 × (-2) + 1.\", \"Son işlem sonucunda 2 elde edilir.\"], \"final_answer\": \"2\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-POL-004": {
+      "prompt_sha256": "df79cfdc9f30816be5fb5de574bdaa54d45a5f7874c85d6b43096aa323932b00",
+      "correct": "{\"steps\": [\"x = 0 olduğunda x içeren terimler sıfırdır.\", \"P(0) = 0 - 0 + 5 = 5.\"], \"final_answer\": \"5\"}",
+      "incorrect": "{\"steps\": [\"x = 0 olduğunda x içeren terimler sıfırdır.\", \"Son işlem sonucunda 6 elde edilir.\"], \"final_answer\": \"6\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-POL-005": {
+      "prompt_sha256": "fe8a21c554504abfba5d744eda1638a25ab371fb691b71250783fbcbec39321c",
+      "correct": "{\"steps\": [\"P(-1) = 2 × (-1)^3 - (-1) + 4.\", \"-2 + 1 + 4 = 3.\"], \"final_answer\": \"3\"}",
+      "incorrect": "{\"steps\": [\"P(-1) = 2 × (-1)^3 - (-1) + 4.\", \"Son işlem sonucunda 4 elde edilir.\"], \"final_answer\": \"4\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-POL-006": {
+      "prompt_sha256": "17495c688afb026afaba0bcd40c4a23a9cdcf6c0d98e20c7661c2c8fc04f2e49",
+      "correct": "{\"steps\": [\"P(2) = 8 - 2 × 4 + 6 - 1.\", \"8 - 8 + 6 - 1 = 5.\"], \"final_answer\": \"5\"}",
+      "incorrect": "{\"steps\": [\"P(2) = 8 - 2 × 4 + 6 - 1.\", \"Son işlem sonucunda 6 elde edilir.\"], \"final_answer\": \"6\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-POL-007": {
+      "prompt_sha256": "a920745a9bf1fb4dceb4ebacabf3856ef29c515140cf294e8a0eb666bb4ca1fc",
+      "correct": "{\"steps\": [\"P(1/2) = 4 × (1/4) - 3/2 + 2.\", \"1 - 3/2 + 2 = 3/2.\"], \"final_answer\": \"3/2\"}",
+      "incorrect": "{\"steps\": [\"P(1/2) = 4 × (1/4) - 3/2 + 2.\", \"Son işlem sonucunda 5/2 elde edilir.\"], \"final_answer\": \"5/2\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-POL-008": {
+      "prompt_sha256": "26d026c63f60dd0f641e1b8e001f81285283481a226578600bc69903a0f82de8",
+      "correct": "{\"steps\": [\"P(3) = 9/2 + 9/2 - 2.\", \"9 - 2 = 7.\"], \"final_answer\": \"7\"}",
+      "incorrect": "{\"steps\": [\"P(3) = 9/2 + 9/2 - 2.\", \"Son işlem sonucunda 8 elde edilir.\"], \"final_answer\": \"8\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-POL-009": {
+      "prompt_sha256": "0b5d669722db6b3d2a1ef60292e71980db08fe42a9df187ae81a384d4743e0fb",
+      "correct": "{\"steps\": [\"P(-2) = 16 - 2 × (-8) - 2 - 6.\", \"16 + 16 - 2 - 6 = 24.\"], \"final_answer\": \"24\"}",
+      "incorrect": "{\"steps\": [\"P(-2) = 16 - 2 × (-8) - 2 - 6.\", \"Son işlem sonucunda 25 elde edilir.\"], \"final_answer\": \"25\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    },
+    "DEV-POL-010": {
+      "prompt_sha256": "7a45e94ff2fbf37e6ed1fdc419a01200cced77b95966868434f28c2813a094fb",
+      "correct": "{\"steps\": [\"P(2/3) = (3/2) × (8/27) - (5/4) × (4/9) + (1/2) × (2/3) - 1.\", \"4/9 - 5/9 + 1/3 - 1 = (4 - 5 + 3 - 9)/9 = -7/9.\"], \"final_answer\": \"-7/9\"}",
+      "incorrect": "{\"steps\": [\"P(2/3) = (3/2) × (8/27) - (5/4) × (4/9) + (1/2) × (2/3) - 1.\", \"Son işlem sonucunda 2/9 elde edilir.\"], \"final_answer\": \"2/9\"}",
+      "unverifiable": "{\"steps\": [\"Çözüm bu test senaryosunda desteklenmeyen gösterimle verildi.\"], \"final_answer\": \"sonuç belirsiz\"}",
+      "malformed": "{\"steps\": [\"Yanıt yarıda kesildi\"], \"final_answer\":"
+    }
+  }
+}

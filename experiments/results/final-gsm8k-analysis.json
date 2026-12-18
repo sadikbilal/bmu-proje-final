@@ -1,0 +1,44 @@
+{
+  "is_mock": false,
+  "questions": 100,
+  "repeats": 3,
+  "samples": 10000,
+  "seed": 2026,
+  "models": [
+    {
+      "model_id": "qwen2.5:7b",
+      "accuracy": {
+        "estimate": 0.6533333333333333,
+        "low": 0.5866666666666667,
+        "high": 0.7166666666666667
+      },
+      "consistent_questions": 43,
+      "all_correct_questions": 37,
+      "none_correct_questions": 12
+    },
+    {
+      "model_id": "llama3.1:8b",
+      "accuracy": {
+        "estimate": 0.5633333333333332,
+        "low": 0.4933333333333333,
+        "high": 0.6333333333333333
+      },
+      "consistent_questions": 43,
+      "all_correct_questions": 29,
+      "none_correct_questions": 21
+    }
+  ],
+  "differences": [
+    {
+      "model_a": "qwen2.5:7b",
+      "model_b": "llama3.1:8b",
+      "difference": {
+        "estimate": 0.09000000000000008,
+        "low": 0.010000000000000009,
+        "high": 0.16666666666666674
+      },
+      "a_better_questions": 40,
+      "b_better_questions": 26
+    }
+  ]
+}

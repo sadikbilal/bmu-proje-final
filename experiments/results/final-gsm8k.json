@@ -1,0 +1,220 @@
+{
+  "experiment_id": "604e7738-72ae-4311-b538-b8cdaa72f4ac",
+  "kind": "batch",
+  "configuration": {
+    "models": [
+      "qwen2.5:7b",
+      "llama3.1:8b"
+    ],
+    "is_mock": false,
+    "repeats": 3,
+    "provider": "ollama",
+    "scenario": null,
+    "settings": {
+      "seed": 0,
+      "temperature": 0.7,
+      "timeout_seconds": 120.0,
+      "max_output_tokens": 1024
+    },
+    "dataset_id": "gsm8k-sample",
+    "ollama_url": "http://127.0.0.1:11434",
+    "seed_policy": "settings.seed + tekrar sırası",
+    "question_ids": [
+      "GSM-0005",
+      "GSM-0018",
+      "GSM-0023",
+      "GSM-0050",
+      "GSM-0051",
+      "GSM-0067",
+      "GSM-0100",
+      "GSM-0156",
+      "GSM-0165",
+      "GSM-0183",
+      "GSM-0185",
+      "GSM-0200",
+      "GSM-0210",
+      "GSM-0226",
+      "GSM-0238",
+      "GSM-0243",
+      "GSM-0249",
+      "GSM-0264",
+      "GSM-0288",
+      "GSM-0291",
+      "GSM-0306",
+      "GSM-0414",
+      "GSM-0430",
+      "GSM-0457",
+      "GSM-0459",
+      "GSM-0468",
+      "GSM-0491",
+      "GSM-0514",
+      "GSM-0515",
+      "GSM-0529",
+      "GSM-0550",
+      "GSM-0588",
+      "GSM-0589",
+      "GSM-0598",
+      "GSM-0602",
+      "GSM-0631",
+      "GSM-0633",
+      "GSM-0644",
+      "GSM-0655",
+      "GSM-0698",
+      "GSM-0713",
+      "GSM-0731",
+      "GSM-0745",
+      "GSM-0756",
+      "GSM-0771",
+      "GSM-0815",
+      "GSM-0817",
+      "GSM-0818",
+      "GSM-0825",
+      "GSM-0862",
+      "GSM-0863",
+      "GSM-0866",
+      "GSM-0873",
+      "GSM-0881",
+      "GSM-0888",
+      "GSM-0905",
+      "GSM-0922",
+      "GSM-0937",
+      "GSM-0938",
+      "GSM-0940",
+      "GSM-0946",
+      "GSM-0963",
+      "GSM-0964",
+      "GSM-0982",
+      "GSM-0983",
+      "GSM-0989",
+      "GSM-1006",
+      "GSM-1007",
+      "GSM-1022",
+      "GSM-1029",
+      "GSM-1031",
+      "GSM-1039",
+      "GSM-1050",
+      "GSM-1052",
+      "GSM-1053",
+      "GSM-1062",
+      "GSM-1073",
+      "GSM-1076",
+      "GSM-1103",
+      "GSM-1119",
+      "GSM-1123",
+      "GSM-1124",
+      "GSM-1137",
+      "GSM-1141",
+      "GSM-1143",
+      "GSM-1148",
+      "GSM-1157",
+      "GSM-1174",
+      "GSM-1180",
+      "GSM-1184",
+      "GSM-1201",
+      "GSM-1203",
+      "GSM-1225",
+      "GSM-1231",
+      "GSM-1232",
+      "GSM-1259",
+      "GSM-1274",
+      "GSM-1276",
+      "GSM-1285",
+      "GSM-1308"
+    ],
+    "retry_policy": "yeniden deneme yok",
+    "model_digests": {
+      "qwen2.5:7b": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "llama3.1:8b": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e"
+    },
+    "dataset_sha256": "f3e10d78ecb7a7d6d068e4f03c1c43b8ea9e14dd7dc9855dff93061e5f669b20",
+    "prompt_version": "math-solution-v2",
+    "dataset_version": "1.0.0",
+    "planned_attempts": 600,
+    "verifier_version": "2",
+    "attempt_id_scheme": "uuid5(experiment_id, model|question|repeat)"
+  },
+  "planned_attempts": 600,
+  "completed_attempts": 600,
+  "models": [
+    {
+      "model_id": "qwen2.5:7b",
+      "attempts": 300,
+      "outcomes": {
+        "correct": 196,
+        "incorrect": 56,
+        "unverifiable": 46,
+        "invalid_response": 2,
+        "timeout": 0,
+        "provider_error": 0
+      },
+      "accuracy": 0.6533333333333333,
+      "accuracy_valid_only": 0.7777777777777778,
+      "by_topic": {
+        "word_problem": {
+          "attempts": 300,
+          "correct": 196,
+          "accuracy": 0.6533333333333333
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "attempts": 87,
+          "correct": 73,
+          "accuracy": 0.8390804597701149
+        },
+        "hard": {
+          "attempts": 63,
+          "correct": 24,
+          "accuracy": 0.38095238095238093
+        },
+        "medium": {
+          "attempts": 150,
+          "correct": 99,
+          "accuracy": 0.66
+        }
+      },
+      "median_ms": 3583.7495720002153,
+      "p95_ms": 6008.119346649711
+    },
+    {
+      "model_id": "llama3.1:8b",
+      "attempts": 300,
+      "outcomes": {
+        "correct": 169,
+        "incorrect": 115,
+        "unverifiable": 3,
+        "invalid_response": 13,
+        "timeout": 0,
+        "provider_error": 0
+      },
+      "accuracy": 0.5633333333333334,
+      "accuracy_valid_only": 0.5950704225352113,
+      "by_topic": {
+        "word_problem": {
+          "attempts": 300,
+          "correct": 169,
+          "accuracy": 0.5633333333333334
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "attempts": 87,
+          "correct": 60,
+          "accuracy": 0.6896551724137931
+        },
+        "hard": {
+          "attempts": 63,
+          "correct": 19,
+          "accuracy": 0.30158730158730157
+        },
+        "medium": {
+          "attempts": 150,
+          "correct": 90,
+          "accuracy": 0.6
+        }
+      },
+      "median_ms": 3081.3821289998486,
+      "p95_ms": 8226.245939650744
+    }
+  ]
+}

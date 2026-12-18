@@ -1,0 +1,4 @@
+# Veri ve deney kayıtları bayt bayt korunur: SHA-256 deney kaydına bağlı (Windows CRLF dönüşümü yok).
+data/** -text
+experiments/** -text
+*.ps1 text eol=crlf

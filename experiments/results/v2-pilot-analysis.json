@@ -1,0 +1,407 @@
+{
+  "is_mock": false,
+  "questions": 24,
+  "repeats": 2,
+  "samples": 10000,
+  "seed": 2026,
+  "models": [
+    {
+      "model_id": "qwen2.5:7b",
+      "accuracy": {
+        "estimate": 0.7916666666666666,
+        "low": 0.625,
+        "high": 0.9375
+      },
+      "consistent_questions": 20,
+      "all_correct_questions": 18,
+      "none_correct_questions": 4
+    },
+    {
+      "model_id": "llama3.1:8b",
+      "accuracy": {
+        "estimate": 0.3958333333333333,
+        "low": 0.22916666666666666,
+        "high": 0.5625
+      },
+      "consistent_questions": 14,
+      "all_correct_questions": 7,
+      "none_correct_questions": 12
+    },
+    {
+      "model_id": "qwen3:8b",
+      "accuracy": {
+        "estimate": 0.875,
+        "low": 0.7708333333333334,
+        "high": 0.9583333333333334
+      },
+      "consistent_questions": 20,
+      "all_correct_questions": 19,
+      "none_correct_questions": 1
+    },
+    {
+      "model_id": "deepseek-r1:8b",
+      "accuracy": {
+        "estimate": 0.2708333333333333,
+        "low": 0.125,
+        "high": 0.4166666666666667
+      },
+      "consistent_questions": 11,
+      "all_correct_questions": 3,
+      "none_correct_questions": 14
+    },
+    {
+      "model_id": "qwen2-math:7b",
+      "accuracy": {
+        "estimate": 0.6041666666666666,
+        "low": 0.4583333333333333,
+        "high": 0.75
+      },
+      "consistent_questions": 12,
+      "all_correct_questions": 9,
+      "none_correct_questions": 4
+    },
+    {
+      "model_id": "gemma3:4b",
+      "accuracy": {
+        "estimate": 0.6875,
+        "low": 0.5416666666666666,
+        "high": 0.8333333333333334
+      },
+      "consistent_questions": 16,
+      "all_correct_questions": 13,
+      "none_correct_questions": 4
+    },
+    {
+      "model_id": "mistral:7b",
+      "accuracy": {
+        "estimate": 0.08333333333333333,
+        "low": 0.0,
+        "high": 0.1875
+      },
+      "consistent_questions": 12,
+      "all_correct_questions": 1,
+      "none_correct_questions": 21
+    },
+    {
+      "model_id": "bazobehram/turkish-gemma-9b-t1",
+      "accuracy": {
+        "estimate": 0.6458333333333334,
+        "low": 0.5,
+        "high": 0.7708333333333334
+      },
+      "consistent_questions": 13,
+      "all_correct_questions": 10,
+      "none_correct_questions": 3
+    }
+  ],
+  "differences": [
+    {
+      "model_a": "qwen2.5:7b",
+      "model_b": "llama3.1:8b",
+      "difference": {
+        "estimate": 0.3958333333333333,
+        "low": 0.16666666666666674,
+        "high": 0.6041666666666667
+      },
+      "a_better_questions": 14,
+      "b_better_questions": 2
+    },
+    {
+      "model_a": "qwen2.5:7b",
+      "model_b": "qwen3:8b",
+      "difference": {
+        "estimate": -0.08333333333333337,
+        "low": -0.27083333333333337,
+        "high": 0.10416666666666663
+      },
+      "a_better_questions": 3,
+      "b_better_questions": 5
+    },
+    {
+      "model_a": "qwen2.5:7b",
+      "model_b": "deepseek-r1:8b",
+      "difference": {
+        "estimate": 0.5208333333333333,
+        "low": 0.31250000000000006,
+        "high": 0.7083333333333334
+      },
+      "a_better_questions": 17,
+      "b_better_questions": 2
+    },
+    {
+      "model_a": "qwen2.5:7b",
+      "model_b": "qwen2-math:7b",
+      "difference": {
+        "estimate": 0.1875,
+        "low": 0.0,
+        "high": 0.35416666666666674
+      },
+      "a_better_questions": 11,
+      "b_better_questions": 3
+    },
+    {
+      "model_a": "qwen2.5:7b",
+      "model_b": "gemma3:4b",
+      "difference": {
+        "estimate": 0.10416666666666663,
+        "low": -0.10416666666666663,
+        "high": 0.3125
+      },
+      "a_better_questions": 8,
+      "b_better_questions": 4
+    },
+    {
+      "model_a": "qwen2.5:7b",
+      "model_b": "mistral:7b",
+      "difference": {
+        "estimate": 0.7083333333333333,
+        "low": 0.5416666666666666,
+        "high": 0.8541666666666667
+      },
+      "a_better_questions": 19,
+      "b_better_questions": 0
+    },
+    {
+      "model_a": "qwen2.5:7b",
+      "model_b": "bazobehram/turkish-gemma-9b-t1",
+      "difference": {
+        "estimate": 0.14583333333333326,
+        "low": -0.02083333333333326,
+        "high": 0.29166666666666674
+      },
+      "a_better_questions": 9,
+      "b_better_questions": 2
+    },
+    {
+      "model_a": "llama3.1:8b",
+      "model_b": "qwen3:8b",
+      "difference": {
+        "estimate": -0.4791666666666667,
+        "low": -0.6458333333333333,
+        "high": -0.3125
+      },
+      "a_better_questions": 0,
+      "b_better_questions": 16
+    },
+    {
+      "model_a": "llama3.1:8b",
+      "model_b": "deepseek-r1:8b",
+      "difference": {
+        "estimate": 0.125,
+        "low": -0.06250000000000003,
+        "high": 0.33333333333333337
+      },
+      "a_better_questions": 7,
+      "b_better_questions": 4
+    },
+    {
+      "model_a": "llama3.1:8b",
+      "model_b": "qwen2-math:7b",
+      "difference": {
+        "estimate": -0.20833333333333331,
+        "low": -0.375,
+        "high": -0.02083333333333337
+      },
+      "a_better_questions": 2,
+      "b_better_questions": 11
+    },
+    {
+      "model_a": "llama3.1:8b",
+      "model_b": "gemma3:4b",
+      "difference": {
+        "estimate": -0.2916666666666667,
+        "low": -0.45833333333333337,
+        "high": -0.10416666666666663
+      },
+      "a_better_questions": 2,
+      "b_better_questions": 14
+    },
+    {
+      "model_a": "llama3.1:8b",
+      "model_b": "mistral:7b",
+      "difference": {
+        "estimate": 0.3125,
+        "low": 0.16666666666666663,
+        "high": 0.4791666666666667
+      },
+      "a_better_questions": 10,
+      "b_better_questions": 0
+    },
+    {
+      "model_a": "llama3.1:8b",
+      "model_b": "bazobehram/turkish-gemma-9b-t1",
+      "difference": {
+        "estimate": -0.25000000000000006,
+        "low": -0.3958333333333333,
+        "high": -0.10416666666666669
+      },
+      "a_better_questions": 2,
+      "b_better_questions": 13
+    },
+    {
+      "model_a": "qwen3:8b",
+      "model_b": "deepseek-r1:8b",
+      "difference": {
+        "estimate": 0.6041666666666667,
+        "low": 0.3958333333333333,
+        "high": 0.7916666666666666
+      },
+      "a_better_questions": 20,
+      "b_better_questions": 1
+    },
+    {
+      "model_a": "qwen3:8b",
+      "model_b": "qwen2-math:7b",
+      "difference": {
+        "estimate": 0.27083333333333337,
+        "low": 0.16666666666666663,
+        "high": 0.3958333333333333
+      },
+      "a_better_questions": 12,
+      "b_better_questions": 0
+    },
+    {
+      "model_a": "qwen3:8b",
+      "model_b": "gemma3:4b",
+      "difference": {
+        "estimate": 0.1875,
+        "low": 0.0625,
+        "high": 0.33333333333333337
+      },
+      "a_better_questions": 8,
+      "b_better_questions": 1
+    },
+    {
+      "model_a": "qwen3:8b",
+      "model_b": "mistral:7b",
+      "difference": {
+        "estimate": 0.7916666666666666,
+        "low": 0.6458333333333334,
+        "high": 0.9166666666666666
+      },
+      "a_better_questions": 22,
+      "b_better_questions": 0
+    },
+    {
+      "model_a": "qwen3:8b",
+      "model_b": "bazobehram/turkish-gemma-9b-t1",
+      "difference": {
+        "estimate": 0.22916666666666663,
+        "low": 0.08333333333333326,
+        "high": 0.375
+      },
+      "a_better_questions": 11,
+      "b_better_questions": 2
+    },
+    {
+      "model_a": "deepseek-r1:8b",
+      "model_b": "qwen2-math:7b",
+      "difference": {
+        "estimate": -0.3333333333333333,
+        "low": -0.5625,
+        "high": -0.10416666666666669
+      },
+      "a_better_questions": 3,
+      "b_better_questions": 13
+    },
+    {
+      "model_a": "deepseek-r1:8b",
+      "model_b": "gemma3:4b",
+      "difference": {
+        "estimate": -0.4166666666666667,
+        "low": -0.625,
+        "high": -0.16666666666666669
+      },
+      "a_better_questions": 2,
+      "b_better_questions": 16
+    },
+    {
+      "model_a": "deepseek-r1:8b",
+      "model_b": "mistral:7b",
+      "difference": {
+        "estimate": 0.1875,
+        "low": 0.04166666666666666,
+        "high": 0.33333333333333337
+      },
+      "a_better_questions": 9,
+      "b_better_questions": 2
+    },
+    {
+      "model_a": "deepseek-r1:8b",
+      "model_b": "bazobehram/turkish-gemma-9b-t1",
+      "difference": {
+        "estimate": -0.37500000000000006,
+        "low": -0.5833333333333333,
+        "high": -0.16666666666666669
+      },
+      "a_better_questions": 4,
+      "b_better_questions": 16
+    },
+    {
+      "model_a": "qwen2-math:7b",
+      "model_b": "gemma3:4b",
+      "difference": {
+        "estimate": -0.08333333333333337,
+        "low": -0.22916666666666674,
+        "high": 0.0625
+      },
+      "a_better_questions": 4,
+      "b_better_questions": 7
+    },
+    {
+      "model_a": "qwen2-math:7b",
+      "model_b": "mistral:7b",
+      "difference": {
+        "estimate": 0.5208333333333333,
+        "low": 0.39583333333333326,
+        "high": 0.6458333333333334
+      },
+      "a_better_questions": 19,
+      "b_better_questions": 0
+    },
+    {
+      "model_a": "qwen2-math:7b",
+      "model_b": "bazobehram/turkish-gemma-9b-t1",
+      "difference": {
+        "estimate": -0.04166666666666674,
+        "low": -0.18750000000000006,
+        "high": 0.10416666666666663
+      },
+      "a_better_questions": 5,
+      "b_better_questions": 6
+    },
+    {
+      "model_a": "gemma3:4b",
+      "model_b": "mistral:7b",
+      "difference": {
+        "estimate": 0.6041666666666666,
+        "low": 0.45833333333333326,
+        "high": 0.75
+      },
+      "a_better_questions": 19,
+      "b_better_questions": 0
+    },
+    {
+      "model_a": "gemma3:4b",
+      "model_b": "bazobehram/turkish-gemma-9b-t1",
+      "difference": {
+        "estimate": 0.04166666666666663,
+        "low": -0.10416666666666674,
+        "high": 0.20833333333333331
+      },
+      "a_better_questions": 7,
+      "b_better_questions": 6
+    },
+    {
+      "model_a": "mistral:7b",
+      "model_b": "bazobehram/turkish-gemma-9b-t1",
+      "difference": {
+        "estimate": -0.5625,
+        "low": -0.7083333333333334,
+        "high": -0.39583333333333337
+      },
+      "a_better_questions": 1,
+      "b_better_questions": 20
+    }
+  ]
+}

@@ -1,0 +1,3060 @@
+{
+  "experiment_ids": [
+    "604e7738-72ae-4311-b538-b8cdaa72f4ac"
+  ],
+  "dataset_id": "gsm8k-sample",
+  "is_mock": false,
+  "models": [
+    "llama3.1:8b"
+  ],
+  "questions": 100,
+  "outcomes": {
+    "correct": 62,
+    "incorrect": 6,
+    "unverifiable": 0,
+    "tie": 32,
+    "no_answer": 0
+  },
+  "accuracy": 0.62,
+  "model_accuracy": {
+    "llama3.1:8b": 0.5633333333333334
+  },
+  "any_correct": 0.79,
+  "by_agreement": {
+    "majority": {
+      "attempts": 35,
+      "correct": 32,
+      "accuracy": 0.9142857142857143
+    },
+    "plurality": {
+      "attempts": 3,
+      "correct": 1,
+      "accuracy": 0.3333333333333333
+    },
+    "tie": {
+      "attempts": 32,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "unanimous": {
+      "attempts": 30,
+      "correct": 29,
+      "accuracy": 0.9666666666666667
+    }
+  },
+  "key_disputed": [],
+  "results": [
+    {
+      "question_id": "GSM-0005",
+      "topic": "word_problem",
+      "difficulty": "hard",
+      "expected": "64",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "64",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "152",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "64",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0018",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "7",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "7",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "3",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "7",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0023",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "8",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "8",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "8",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0050",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "294",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "294",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "42264",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "294",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0051",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "5",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "10",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "48",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "5",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0067",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "595",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "595",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "595",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0100",
+      "topic": "word_problem",
+      "difficulty": "hard",
+      "expected": "175",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "460",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "115",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "155",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0156",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "1400",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "1400",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "1400",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0165",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "77",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "77",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "67",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "77",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0183",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "2",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-2",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "-62",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "2",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0185",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "30",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "30",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "60",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "30",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0200",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "55",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "55",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "55",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0210",
+      "topic": "word_problem",
+      "difficulty": "hard",
+      "expected": "10",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "15",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "9",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0226",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "33",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "33",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "32",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "37",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0238",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "68",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "67",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "68",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "48",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0243",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "250",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "250",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "250",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0249",
+      "topic": "word_problem",
+      "difficulty": "hard",
+      "expected": "5600",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "400",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "1000",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0264",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "400",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "400",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "400",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0288",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "3",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "3",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "1",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "3",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0291",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "2",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-2",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "3/8",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "2",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0306",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "10",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "10",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "20",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "10",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0414",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "56",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "56",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "24",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "56",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0430",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "132",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "132",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "140",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "132",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0457",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "45",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "45",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "50",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "45",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0459",
+      "topic": "word_problem",
+      "difficulty": "hard",
+      "expected": "2",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "2",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "4",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "2",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0468",
+      "topic": "word_problem",
+      "difficulty": "hard",
+      "expected": "120",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "120",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "240",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "120",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0491",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "16",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "16",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "8",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "40",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0514",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "90000",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "30000",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "30000",
+      "support": 0.3333333333333333,
+      "agreement": "plurality",
+      "outcome": "incorrect",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0515",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "160",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "160",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "288",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "160",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0529",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "11",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "11",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "11",
+      "support": 0.3333333333333333,
+      "agreement": "plurality",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0550",
+      "topic": "word_problem",
+      "difficulty": "hard",
+      "expected": "27",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "27",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "27",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0588",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "52",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "52",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "5267/100",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "52",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0589",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "15",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "15/2",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "5/2",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "5",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0598",
+      "topic": "word_problem",
+      "difficulty": "hard",
+      "expected": "69",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "67",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "69",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "14",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0602",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "5",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "5",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "5",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0631",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "4800",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "4800",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "3600",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "4800",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0633",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "5",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "5",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "5",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0644",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "29",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "29",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "29",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0655",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "10",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "10",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "10",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0698",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "720",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "720",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "1200",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "720",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0713",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "576",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "576",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "576",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0731",
+      "topic": "word_problem",
+      "difficulty": "hard",
+      "expected": "1",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "3",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "3",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "incorrect",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0745",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "1100",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "6100",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "1100",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "6500",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0756",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "22",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "22",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "20",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "22",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0771",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "3",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "3",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "15/4",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "3",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0815",
+      "topic": "word_problem",
+      "difficulty": "hard",
+      "expected": "4",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "5",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "10",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "5",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "incorrect",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0817",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "15",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "15",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "15",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0818",
+      "topic": "word_problem",
+      "difficulty": "hard",
+      "expected": "16",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "-8",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "16",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "32",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0825",
+      "topic": "word_problem",
+      "difficulty": "hard",
+      "expected": "153",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "267",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "177",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "1035/4",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0862",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "40",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "48",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "4000",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "40",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0863",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "110",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "110",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "100",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "110",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0866",
+      "topic": "word_problem",
+      "difficulty": "hard",
+      "expected": "28",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "36",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "28",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "84",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0873",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "12",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "12",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "12",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0881",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "16",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "14",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "14",
+      "support": 0.3333333333333333,
+      "agreement": "plurality",
+      "outcome": "incorrect",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0888",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "10",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "10",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "10",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0905",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "5",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "7",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "5",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "11",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0922",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "60",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "60",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "60",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0937",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "159",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "159",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "159",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0938",
+      "topic": "word_problem",
+      "difficulty": "hard",
+      "expected": "4",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "6",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "4",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0940",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "280",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "280",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "280",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0946",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "450",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "450",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "520",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0963",
+      "topic": "word_problem",
+      "difficulty": "hard",
+      "expected": "147",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "78",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "57",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "6",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0964",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "200",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "200",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "10",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "200",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0982",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "12",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "12",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "12",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0983",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "15",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "15",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "15",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-0989",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "45",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "45",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "45",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1006",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "826",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "4118/5",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "823",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "8230",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1007",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "34",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "34",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "34",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1022",
+      "topic": "word_problem",
+      "difficulty": "hard",
+      "expected": "12",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "15",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "20",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "15",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "incorrect",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1029",
+      "topic": "word_problem",
+      "difficulty": "hard",
+      "expected": "34",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "27",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "12",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "27",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "incorrect",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1031",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "5",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "6",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "7",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "183",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1039",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "160",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "160",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "140",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "160",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1050",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "655",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "655",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "655",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1052",
+      "topic": "word_problem",
+      "difficulty": "hard",
+      "expected": "110",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "110",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "160",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "110",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1053",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "55",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "55",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "55",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1062",
+      "topic": "word_problem",
+      "difficulty": "hard",
+      "expected": "482",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "482",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "482",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1073",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "21",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "291",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "41",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "271",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1076",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "162",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "162",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "162",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1103",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "90",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "12",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "30",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1119",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "18",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "18",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "18",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1123",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "105",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "75",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "45",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "105",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1124",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "64",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "28",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "25",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "46",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1137",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "68",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "12",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "40",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1141",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "20",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "20",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "20",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1143",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "300",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "300",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "300",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1148",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "9",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "9",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "3",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "9",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1157",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "3",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "3",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "6",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "3",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1174",
+      "topic": "word_problem",
+      "difficulty": "hard",
+      "expected": "240",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "12",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "297",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "240",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1180",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "5600",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "5600",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "8400",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "5600",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1184",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "306",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "306",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "15300",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "306",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1201",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "42",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "42",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "42",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1203",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "240",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "240",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "360",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "240",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1225",
+      "topic": "word_problem",
+      "difficulty": "hard",
+      "expected": "3",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "30",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "4",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1231",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "70",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "63",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "1611/25",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "70",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1232",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "15",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "15",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "5",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "15",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1259",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "7200",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "8640",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "6240",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "240",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1274",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "38",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "38",
+          "votes": 2,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        },
+        {
+          "answer": "26",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": "38",
+      "support": 0.6666666666666666,
+      "agreement": "majority",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1276",
+      "topic": "word_problem",
+      "difficulty": "medium",
+      "expected": "70",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "1200",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "300",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        },
+        {
+          "answer": "35",
+          "votes": 1,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "incorrect"
+        }
+      ],
+      "answer": null,
+      "support": 0.3333333333333333,
+      "agreement": null,
+      "outcome": "tie",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1285",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "1218",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "1218",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "1218",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    },
+    {
+      "question_id": "GSM-1308",
+      "topic": "word_problem",
+      "difficulty": "easy",
+      "expected": "30",
+      "total_votes": 3,
+      "clusters": [
+        {
+          "answer": "30",
+          "votes": 3,
+          "models": [
+            "llama3.1:8b"
+          ],
+          "status": "correct"
+        }
+      ],
+      "answer": "30",
+      "support": 1.0,
+      "agreement": "unanimous",
+      "outcome": "correct",
+      "key_disputed": false,
+      "grouping_error": null
+    }
+  ]
+}

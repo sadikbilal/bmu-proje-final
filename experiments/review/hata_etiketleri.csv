@@ -1,0 +1,117 @@
+attempt_id,question_id,model_id,outcome,etiket,not
+d191efb0-4c78-5eee-abf2-1f1002784a9e,EVAL-ARI-007,llama3.1:8b,incorrect,eksik_adım,9'a bölme yapılmamış.
+31c071f3-3c18-59df-83a3-89fe809b303e,EVAL-ARI-013,llama3.1:8b,incorrect,hesap,6/7 için pay 42 alınmış (36 olmalı).
+b3b36ad5-6fd1-541b-833c-7b8e96625201,EVAL-ARI-013,llama3.1:8b,incorrect,kavram,Paydalar eşitlenmeden paylar toplanmış.
+5edddeca-7a84-5d37-9f17-ec5928e322af,EVAL-ARI-014,llama3.1:8b,incorrect,hesap,(7/9)(3/7) = 1; sonrası anlamsız.
+a338ecc1-f2c5-5802-aa5d-f7dab180b794,EVAL-ARI-014,llama3.1:8b,incorrect,hesap,(7/9)(3/7) = 1.
+5b06d045-b011-5348-89dc-560b353565db,EVAL-ARI-015,llama3.1:8b,incorrect,kavram,"Çıkarma ters yapılmış (9/8 - 2/9), işaret kaybolmuş."
+909c6136-e31e-5b09-a4dc-d1c0d006b252,EVAL-ARI-015,llama3.1:8b,incorrect,hesap,2/9 = 0/72; sonrası anlamsız.
+d379e4af-0afa-5e89-a9fa-4d49c408bcd4,EVAL-ARI-015,llama3.1:8b,incorrect,hesap,2/9 = 64/72.
+85aa41f8-8296-5567-81f4-c9fadb6ea83e,EVAL-ARI-017,llama3.1:8b,incorrect,kavram,Ortak payda anlamsız bir yöntemle bulunmuş.
+530b549f-5ddf-55aa-ac91-c9956aa0aec1,EVAL-ARI-018,llama3.1:8b,unverifiable,biçim,"Virgüllü ondalık: 5,25."
+742f9100-070f-5bb1-ab24-1424ebf0e727,EVAL-ARI-019,llama3.1:8b,incorrect,hesap,490/24 = 25.
+8b4ad45f-ac0b-597a-8380-6e09d55fda09,EVAL-ARI-019,llama3.1:8b,incorrect,hesap,490/24 = 245/24.
+4f1eb37d-2c00-575e-a8f2-e7e092aafe93,EVAL-ARI-023,llama3.1:8b,unverifiable,biçim,"Ondalık yaklaşım (4,071429) ve virgül."
+cf2d4578-0e04-5ee7-a877-c03f861d69dd,EVAL-ARI-023,llama3.1:8b,unverifiable,hesap,"8/7 ≈ 1,14 yuvarlamasıyla 4,08; virgüllü ondalık."
+4745b237-3ed5-5e38-96b9-2b1609c20f3b,EVAL-ARI-026,llama3.1:8b,incorrect,hesap,4/3 = -8/27.
+4894a874-ec46-572c-a162-0902548eeb33,EVAL-ARI-026,llama3.1:8b,incorrect,hesap,4/3 = 108/27.
+492f136f-23b9-5c64-8236-d8d5424e16fb,EVAL-ARI-026,llama3.1:8b,incorrect,hesap,4/3 = 108/27.
+30e17407-b080-5be8-9452-3869d6a2ca9a,EVAL-ARI-027,llama3.1:8b,incorrect,hesap,22 - 5 = 7.
+5ce92bcc-e138-5ce3-853a-70b020fd1a63,EVAL-ARI-027,llama3.1:8b,incorrect,hesap,22 - 5 = 7.
+3c1133e7-df65-539f-a12c-976a63b11aac,EVAL-ARI-028,llama3.1:8b,incorrect,hesap,-36/14 = -108/49; +8/5 de düşmüş.
+9d1ff91e-37af-5d91-b553-03a23384dcac,EVAL-ARI-028,llama3.1:8b,invalid_response,kesilme,1024 token sınırında kesildi: aynı adım tekrar ediyor.
+27bad465-0fc7-5302-91ab-b5180b184032,EVAL-ARI-029,llama3.1:8b,incorrect,hesap,"3/8 = 6/8; ardından çıkarma yerine toplama, bölme yerine çıkarma."
+6a5f7e71-a431-502a-8148-a4ed4a84491e,EVAL-ARI-029,llama3.1:8b,incorrect,hesap,9/4 - 3/8 = (72 - 12)/8.
+84b409f5-5967-55c7-a558-1a777ba42231,EVAL-ARI-030,llama3.1:8b,incorrect,hesap,-63/32 = -1.953125 (doğrusu -1.96875); ondalık sonuç.
+ca3592b9-5540-552b-bccd-e6e13328e949,EVAL-ARI-030,llama3.1:8b,incorrect,hesap,-63/32 işaretsiz kopyalanmış; ondalık sonuç.
+d48ab8f7-a378-5520-a6d6-4dc5c6d8aace,EVAL-ARI-030,llama3.1:8b,incorrect,hesap,7/5 = 35/40.
+b6bfb3ca-c1b6-5133-a1f7-22d0f495783d,EVAL-LIN-002,llama3.1:8b,unverifiable,kavram,Anlamsız yöntem (karekök).
+d763ffa5-f9b3-519c-a209-c0931227aaed,EVAL-LIN-003,llama3.1:8b,incorrect,hesap,-12005/2401 = -5.02 (doğrusu -5).
+544876bb-9df8-52d3-a008-bf360a85e8f5,EVAL-LIN-004,llama3.1:8b,incorrect,kavram,-2'ye bölme yerine 2/2 = 1.
+920b43fa-cd12-506b-8deb-f14399722a5c,EVAL-LIN-004,llama3.1:8b,incorrect,kavram,Anlamsız işlemler; 72 ile çarpıp x = 72.
+f850dfdf-481d-5f64-99b9-bf6355efa45e,EVAL-LIN-008,llama3.1:8b,incorrect,hesap,-45 / -5 = -9.
+6f44ecb1-33b3-5492-bdbe-2ec3b4f217f2,EVAL-LIN-009,llama3.1:8b,incorrect,kavram,x = 13 bulunduktan sonra 27 ikinci kez çıkarılmış.
+f0a971c4-4b14-586e-9be4-d4ac7ffe1d79,EVAL-LIN-011,llama3.1:8b,unverifiable,kavram,14 yalnız sol tarafa eklenmiş.
+39d5f14b-a087-5351-8346-b4e676bab62a,EVAL-LIN-012,llama3.1:8b,unverifiable,kavram,37 yalnız sol tarafa eklenmiş; son cevap cümle.
+739ae6d9-5df5-5910-9cf5-542547f50658,EVAL-LIN-014,llama3.1:8b,incorrect,kavram,x - 29 = 5x - 5 adımından x = 34.
+75d171ff-ea05-5242-83e3-ff32b441897f,EVAL-LIN-016,llama3.1:8b,incorrect,kavram,Taraf değiştirmede işaret: 1 - 8.
+c274a643-83b8-5f96-9346-b467f0da4635,EVAL-LIN-016,llama3.1:8b,incorrect,yanlış_yorum,(2x - 8) - (x + 1) = 3 çözülmüş.
+9d8c56e5-da25-542b-a19b-937cf7f9284d,EVAL-LIN-017,llama3.1:8b,incorrect,eksik_adım,-11 terimi düşmüş.
+e0e1fff7-56b0-522f-bd3a-94e174c21f0d,EVAL-LIN-017,llama3.1:8b,incorrect,kavram,Her iki taraftan 11 çıkarılmış (eklenmesi gerekirken).
+a9ba0ace-69f2-5176-8593-3dda5a0ce38b,EVAL-LIN-018,llama3.1:8b,incorrect,kavram,Taraf değiştirmede işaret: 27 + 3.
+e6478c86-aafb-5a2b-a46a-8b9e351079a6,EVAL-LIN-018,llama3.1:8b,incorrect,kavram,3x - x = x - 3 + 27: x sağda bırakılmış; son cevap adımlarla da çelişiyor.
+360ee80a-98b7-5bbc-a49d-d2741dd1f886,EVAL-LIN-020,llama3.1:8b,invalid_response,kesilme,1024 token sınırında kesildi: hesap kontrolden çıkmış.
+6dddd608-cfc9-574a-bbc6-1977880aa11a,EVAL-LIN-020,llama3.1:8b,incorrect,hesap,6 ile çarpımda katsayılar yanlış (2 ve 3).
+46aba22a-fb9a-51da-936d-698d27e5483f,EVAL-LIN-021,llama3.1:8b,incorrect,kavram,Terimler anlamsız biçimde taşınmış.
+adbfbd15-6b28-5152-bd71-be73e3676e66,EVAL-LIN-022,llama3.1:8b,incorrect,hesap,-37 + 45 = -2.
+0e080a42-dce0-5c78-b7bf-6e069e0108af,EVAL-LIN-024,llama3.1:8b,incorrect,yanlış_yorum,5'e bölme 5 ile çarpma olarak okunmuş.
+12bdf323-1dd8-5033-b629-2d774b9454e7,EVAL-LIN-024,llama3.1:8b,invalid_response,kesilme,1024 token sınırında kesildi: aynı adım tekrar ediyor.
+87b8fda1-3212-55ca-8023-68cedcb98371,EVAL-LIN-024,llama3.1:8b,incorrect,kavram,İçler-dışlar çarpımı ters kurulmuş.
+0e4261b3-70df-5907-a2f5-f1bf63a5d4d1,EVAL-LIN-025,llama3.1:8b,invalid_response,kesilme,1024 token sınırında kesildi: hesap kontrolden çıkmış.
+71ad86ac-7de6-533b-8b41-8390c278717c,EVAL-LIN-025,llama3.1:8b,incorrect,eksik_adım,-5/11 terimi denklemden düşmüş.
+89d22087-c0b9-507e-80b1-3bbf01c33614,EVAL-LIN-025,llama3.1:8b,invalid_response,kesilme,1024 token sınırında kesildi: hesap kontrolden çıkmış.
+62f31071-bd1b-5340-b45e-d6f33905dcc6,EVAL-LIN-026,llama3.1:8b,incorrect,hesap,-21 = x - 11 adımından x = 10.
+f99c58b8-fdda-56c5-9903-5350069b7439,EVAL-LIN-026,llama3.1:8b,incorrect,kavram,3x - 21 = 4x - 11 adımında taraf değiştirme hatası.
+2374e131-5b31-5e76-b870-c1b6a87dc9c8,EVAL-LIN-027,llama3.1:8b,invalid_response,kesilme,1024 token sınırında kesildi: hesap kontrolden çıkmış.
+9cacb3e5-71ae-55da-baf9-b2f49d6798ac,EVAL-LIN-027,llama3.1:8b,incorrect,kavram,Denklem anlamsız bir formülle çözülmüş.
+d391cf73-890c-57f8-808d-83846aca3f4b,EVAL-LIN-027,llama3.1:8b,incorrect,kavram,x'li terim taşınırken sağda bırakılmış.
+0b39b5e8-12ea-54d6-a2f2-1248c288273e,EVAL-LIN-029,llama3.1:8b,invalid_response,kesilme,1024 token sınırında kesildi: hesap kontrolden çıkmış.
+7c02b644-ad21-5d85-a458-2f0ed9eeeae6,EVAL-LIN-029,llama3.1:8b,incorrect,kavram,Taraf değiştirmede işaret: 8/7 + 11/7.
+fa9eba35-73ca-524a-8eac-6e62c1e57065,EVAL-LIN-029,llama3.1:8b,invalid_response,kesilme,1024 token sınırında kesildi: hesap kontrolden çıkmış.
+6a24a04a-5f5f-5ea0-b78e-23c06e66403b,EVAL-LIN-030,llama3.1:8b,incorrect,hesap,6x - 2x = 2x.
+ad600d4f-9a07-5c29-b159-d94a2ac13ef8,EVAL-LIN-030,llama3.1:8b,incorrect,kavram,Taşıma sırasında denklem bozulmuş (4x - 8 = 2x + 16).
+cb6e7f7c-50ed-5ec4-9317-510bc9dd8fc1,EVAL-POL-006,llama3.1:8b,incorrect,hesap,-6 + 4 = 2.
+08b418de-21e0-518a-88a1-634f76f44d55,EVAL-POL-010,llama3.1:8b,incorrect,hesap,-x terimi +3 olarak alınmış.
+47415dd1-30f2-57ca-99ba-190fb2b3bf75,EVAL-POL-010,llama3.1:8b,incorrect,hesap,-45 - 3 - 1 = -48.
+e20c7218-6003-5db5-ac17-938dba2f9ee2,EVAL-POL-012,llama3.1:8b,invalid_response,kesilme,1024 token sınırında kesildi: aynı adım tekrar ediyor.
+1b351f9b-0685-546d-87bf-8348f01a47f4,EVAL-POL-019,llama3.1:8b,incorrect,hesap,-5/9 - 1/3 = -5/9.
+51edc1b6-d547-52f3-8764-33edc5a1d264,EVAL-POL-019,llama3.1:8b,incorrect,hesap,-5/9 payı -15 olarak alınmış.
+c3678855-b9fc-5693-879f-2d620f32f224,EVAL-POL-019,llama3.1:8b,invalid_response,kesilme,1024 token sınırında kesildi: aynı adım tekrar ediyor.
+23470f38-4db9-5e9c-8043-bd283652e56b,EVAL-POL-020,llama3.1:8b,incorrect,hesap,-1 + 4 - 4 = 3.
+5b2aed51-66a0-5254-ab60-36823d9fe9fd,EVAL-POL-020,llama3.1:8b,incorrect,hesap,-1 + 4 - 4 = 1.
+36b06683-8316-5a49-a899-8d0a7d0442a5,EVAL-POL-022,llama3.1:8b,incorrect,hesap,-27 + 21 - 2 = -6.
+c8b83153-6b1c-5b6f-93b0-c8e49ae6ab58,EVAL-POL-022,llama3.1:8b,incorrect,eksik_adım,-2 sabit terimi düşmüş.
+41a3f7ed-c02a-513a-a2ce-d356560a30bc,EVAL-POL-024,llama3.1:8b,incorrect,hesap,-(5/2)·4 = -(10/2).
+cfdf66b0-ba15-5d0e-bc02-3e4efd716dc4,EVAL-POL-024,llama3.1:8b,incorrect,hesap,-(5/2)·4 = -5.
+3f68d1a3-e6ae-5d79-ac7b-3dbb4a3a401d,EVAL-POL-026,llama3.1:8b,incorrect,kavram,Eksi işareti tüm terimlere dağıtılmış.
+79201f53-4f71-51d3-bf3c-5784aa19c978,EVAL-POL-026,llama3.1:8b,invalid_response,kesilme,1024 token sınırında kesildi: aynı adım tekrar ediyor.
+e2059902-b15e-5e2f-b033-6aa735d3e0a3,EVAL-POL-026,llama3.1:8b,unverifiable,hesap,"-0,25 + 2,5 - 1 - 0,75 = -2,05; virgüllü ondalık."
+4077e2e2-9837-5a0c-9638-f4039a1cadba,EVAL-POL-028,llama3.1:8b,incorrect,hesap,5/4 = 45/54.
+8bac346b-8b0e-501f-9c7e-3fb9ea4958ff,EVAL-POL-028,llama3.1:8b,invalid_response,biçim,JSON biçimi bozuk (son cevap alanı yok).
+d0b64d5d-baf2-5616-8ee5-786f983b2e21,EVAL-POL-028,llama3.1:8b,invalid_response,kesilme,1024 token sınırında kesildi: aynı adım tekrar ediyor.
+ba8feed3-6e23-5565-a0fd-14928e2404df,EVAL-POL-030,llama3.1:8b,incorrect,hesap,(-1/2)^3 = -1/64.
+fd978ace-26bf-53ef-a243-20d8fd7bdf22,EVAL-ARI-001,qwen2.5:7b,unverifiable,biçim,"Son cevap: strconv(29, 10)."
+24fabed5-be63-5840-a117-58a9a42232a3,EVAL-ARI-004,qwen2.5:7b,unverifiable,biçim,Son cevap başında artık: }28.
+b1dbe767-2bb8-5ffd-9b46-076f7b9be30f,EVAL-ARI-004,qwen2.5:7b,unverifiable,biçim,Son cevap başında artık: sync28.
+66e98c05-52d6-5a5c-a7e6-6d206ef4b585,EVAL-ARI-008,qwen2.5:7b,unverifiable,biçim,Son cevap başında artık: github: 18.
+06cc5098-dba5-56f6-8e13-3876e815af2b,EVAL-ARI-015,qwen2.5:7b,incorrect,hesap,2/9 payı -16/72 yazılmış.
+cd16827a-c858-5322-bcb3-6f0e1ac2b755,EVAL-ARI-019,qwen2.5:7b,incorrect,tutarsızlık,"Adımlar 490/24 (doğru değer), son cevap 101.25."
+564abe18-2846-5d13-a3f0-d7b454c47802,EVAL-ARI-022,qwen2.5:7b,incorrect,kavram,Bölmede yalnız ikinci kesir ters çevrilip birinci kesrin paydası atılmış.
+6caec8ad-3ec0-55b0-88e0-22fa953fb7c4,EVAL-LIN-010,qwen2.5:7b,incorrect,hesap,4x/4 = -4/4 adımında -x = -1.
+efcf77d3-29c2-5b0d-87bc-b72ac2f3fb79,EVAL-LIN-021,qwen2.5:7b,incorrect,hesap,x = -8 iken -x = -8 yazılmış.
+1c5ae180-02cb-56e6-b4a1-490185887fa8,EVAL-LIN-025,qwen2.5:7b,incorrect,hesap,Doğru ifadeden (-605/363 · 6/5) sonra -605/305.
+43773f24-cf25-5e21-b359-ff5d8a3a4cf6,EVAL-LIN-025,qwen2.5:7b,incorrect,hesap,3/2 - 2/3 = 1/2.
+cb367a44-b30b-5059-8c21-979845fe2f64,EVAL-LIN-025,qwen2.5:7b,incorrect,hesap,(55/33)(-6/5) = -11/11.
+0040b8f2-5b10-5967-8f58-ac0021698ecb,EVAL-LIN-027,qwen2.5:7b,incorrect,hesap,-96/25 = -480/100.
+c3402d64-15ec-54d9-87d1-6ff65250d474,EVAL-LIN-027,qwen2.5:7b,incorrect,kavram,Denklem bozulup x düşmüş.
+e338760e-eca3-5203-992d-b68c74d34e58,EVAL-LIN-029,qwen2.5:7b,incorrect,kavram,Taraf değiştirmede işaret: -8/7 + 11/7.
+1391d13f-cca9-5fa8-b367-f84748d0285e,EVAL-LIN-030,qwen2.5:7b,incorrect,kavram,-3(x + 2) = -3x + 6.
+27c256c9-4130-5f36-845e-85be8b53d2e3,EVAL-POL-009,qwen2.5:7b,incorrect,hesap,2·(-1) = 2.
+0bed1215-ad09-5b96-991b-fcef1c35a60e,EVAL-POL-012,qwen2.5:7b,incorrect,hesap,"-(-1) = 1 bulunmuş, toplamda -1 kullanılmış."
+f8b573b0-091c-5cd4-8af5-a414c3c7e280,EVAL-POL-012,qwen2.5:7b,incorrect,eksik_adım,Tek adım; hesap gösterilmeden -5 verilmiş.
+2eac2c94-4aa8-54ea-af32-88b2393c78a7,EVAL-POL-013,qwen2.5:7b,incorrect,hesap,108 + 18 - 3 - 4 = 121.
+7da65bb2-3a3c-5d4a-acfe-553f3baccc7b,EVAL-POL-013,qwen2.5:7b,incorrect,hesap,108 + 18 - 3 - 4 = 111.
+da81c0a3-abe6-5afc-96e3-a205f329d006,EVAL-POL-013,qwen2.5:7b,incorrect,hesap,108 + 18 - 3 - 4 = 111.
+03ad055d-a914-5970-98a9-2215e9056829,EVAL-POL-014,qwen2.5:7b,unverifiable,biçim,Son cevap başında artık: }14.
+1cad4a67-6cba-55a6-908c-041c65220758,EVAL-POL-014,qwen2.5:7b,unverifiable,biçim,Son cevap başında artık: }14.
+c0895128-5446-54c6-a8de-064c63ef22f0,EVAL-POL-019,qwen2.5:7b,incorrect,eksik_adım,Tek adım; hesap gösterilmeden -4/3 verilmiş.
+f36f43ab-9994-528e-b8aa-110d12ad84ef,EVAL-POL-019,qwen2.5:7b,incorrect,hesap,+x terimi -x olarak yazılmış.
+d3bed805-ca93-51a3-be53-eb2e3fb8004e,EVAL-POL-021,qwen2.5:7b,incorrect,hesap,x terimi 2x olarak hesaplanmış.
+d9ebd5f9-d9d8-5db6-a94e-ae6ea6674ff7,EVAL-POL-021,qwen2.5:7b,unverifiable,tutarsızlık,"Adımlar 12 buluyor, son cevap alanı yalnız ""+""."
+a58b9f32-2558-51f7-915d-2f7674099e38,EVAL-POL-025,qwen2.5:7b,incorrect,hesap,16 + 24 = 25 alınmış; sonuç 10.
+34f512c4-cb28-5627-8b62-bde5881d6e16,EVAL-POL-026,qwen2.5:7b,incorrect,hesap,-1/4 yerine ikinci kez -3/4 kullanılmış.
+b9818826-6d33-5ca7-9a09-37ddf7b8f5b2,EVAL-POL-027,qwen2.5:7b,unverifiable,biçim,Son cevap: id=176.
+60810be6-8bbe-5b0e-9b62-9fe5166742ea,EVAL-POL-028,qwen2.5:7b,incorrect,hesap,5/6 = 15/36.
+c580e84e-aea9-5ad0-b71d-abc77ce1383e,EVAL-POL-028,qwen2.5:7b,incorrect,hesap,5/4 = 60/54.
+dc24ae5a-4945-5ff0-8ec3-63802bdd8874,EVAL-POL-028,qwen2.5:7b,incorrect,hesap,5/6 = 15/12.
+1e966442-71d5-5d5e-b71a-b1936e6044bc,EVAL-POL-030,qwen2.5:7b,incorrect,hesap,2(-1/2) yerine -2(-1/2) yazılmış.

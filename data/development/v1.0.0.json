@@ -1,0 +1,1154 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "bmu-development",
+  "version": "1.0.0",
+  "split": "development",
+  "questions": [
+    {
+      "id": "DEV-ARI-001",
+      "text": "18 + 27 - 9 işleminin sonucunu bulunuz.",
+      "topic": "arithmetic",
+      "difficulty": "easy",
+      "answer": {
+        "type": "integer",
+        "value": "36"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "arithmetic",
+        "expression": "18 + 27 - 9"
+      },
+      "worked_solution": [
+        "18 + 27 = 45.",
+        "45 - 9 = 36."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-ARI-002",
+      "text": "7 * 8 - 12 işleminin sonucunu bulunuz.",
+      "topic": "arithmetic",
+      "difficulty": "easy",
+      "answer": {
+        "type": "integer",
+        "value": "44"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "arithmetic",
+        "expression": "7 * 8 - 12"
+      },
+      "worked_solution": [
+        "Önce çarpma: 7 × 8 = 56.",
+        "56 - 12 = 44."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-ARI-003",
+      "text": "(36 + 24) / 5 işleminin sonucunu bulunuz.",
+      "topic": "arithmetic",
+      "difficulty": "easy",
+      "answer": {
+        "type": "integer",
+        "value": "12"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "arithmetic",
+        "expression": "(36 + 24) / 5"
+      },
+      "worked_solution": [
+        "Parantez içi 36 + 24 = 60.",
+        "60 / 5 = 12."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-ARI-004",
+      "text": "-8 + 3 * 5 işleminin sonucunu bulunuz.",
+      "topic": "arithmetic",
+      "difficulty": "easy",
+      "answer": {
+        "type": "integer",
+        "value": "7"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "arithmetic",
+        "expression": "-8 + 3 * 5"
+      },
+      "worked_solution": [
+        "Önce çarpma: 3 × 5 = 15.",
+        "-8 + 15 = 7."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-ARI-005",
+      "text": "3/4 + 5/6 işleminin sonucunu bulunuz.",
+      "topic": "arithmetic",
+      "difficulty": "medium",
+      "answer": {
+        "type": "rational",
+        "value": "19/12"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "arithmetic",
+        "expression": "3/4 + 5/6"
+      },
+      "worked_solution": [
+        "Ortak payda 12: 3/4 = 9/12 ve 5/6 = 10/12.",
+        "9/12 + 10/12 = 19/12."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-ARI-006",
+      "text": "(7/9) / (14/15) işleminin sonucunu bulunuz.",
+      "topic": "arithmetic",
+      "difficulty": "medium",
+      "answer": {
+        "type": "rational",
+        "value": "5/6"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "arithmetic",
+        "expression": "(7/9) / (14/15)"
+      },
+      "worked_solution": [
+        "İkinci kesri ters çevirerek çarp: (7 × 15) / (9 × 14).",
+        "105/126 = 5/6."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-ARI-007",
+      "text": "(5/2 - 3/4) * 8 işleminin sonucunu bulunuz.",
+      "topic": "arithmetic",
+      "difficulty": "medium",
+      "answer": {
+        "type": "integer",
+        "value": "14"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "arithmetic",
+        "expression": "(5/2 - 3/4) * 8"
+      },
+      "worked_solution": [
+        "5/2 - 3/4 = 10/4 - 3/4 = 7/4.",
+        "(7/4) × 8 = 14."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-ARI-008",
+      "text": "120 * (15/100) + 7 işleminin sonucunu bulunuz.",
+      "topic": "arithmetic",
+      "difficulty": "medium",
+      "answer": {
+        "type": "integer",
+        "value": "25"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "arithmetic",
+        "expression": "120 * (15/100) + 7"
+      },
+      "worked_solution": [
+        "120 × 15/100 = 18.",
+        "18 + 7 = 25."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-ARI-009",
+      "text": "(2/3 - 5/12) / (7/8) işleminin sonucunu bulunuz.",
+      "topic": "arithmetic",
+      "difficulty": "hard",
+      "answer": {
+        "type": "rational",
+        "value": "2/7"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "arithmetic",
+        "expression": "(2/3 - 5/12) / (7/8)"
+      },
+      "worked_solution": [
+        "2/3 - 5/12 = 8/12 - 5/12 = 1/4.",
+        "(1/4) / (7/8) = (1/4) × (8/7) = 2/7."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-ARI-010",
+      "text": "(-3/5) * (10/9) + 7/6 işleminin sonucunu bulunuz.",
+      "topic": "arithmetic",
+      "difficulty": "hard",
+      "answer": {
+        "type": "rational",
+        "value": "1/2"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "arithmetic",
+        "expression": "(-3/5) * (10/9) + 7/6"
+      },
+      "worked_solution": [
+        "(-3/5) × (10/9) = -30/45 = -2/3.",
+        "-2/3 + 7/6 = -4/6 + 7/6 = 3/6 = 1/2."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-LIN-001",
+      "text": "x + 7 = 19 denklemini gerçek sayılarda çözünüz; x değerini bulunuz.",
+      "topic": "linear_equation",
+      "difficulty": "easy",
+      "answer": {
+        "type": "integer",
+        "value": "12"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir.",
+        "x gerçek sayıdır; denklem tek çözümlüdür."
+      ],
+      "problem": {
+        "kind": "linear_equation",
+        "a": "1",
+        "b": "7",
+        "c": "0",
+        "d": "19"
+      },
+      "worked_solution": [
+        "Her iki taraftan 7 çıkar: x = 19 - 7 = 12.",
+        "Kontrol: 12 + 7 = 19."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-LIN-002",
+      "text": "4x = 28 denklemini gerçek sayılarda çözünüz; x değerini bulunuz.",
+      "topic": "linear_equation",
+      "difficulty": "easy",
+      "answer": {
+        "type": "integer",
+        "value": "7"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir.",
+        "x gerçek sayıdır; denklem tek çözümlüdür."
+      ],
+      "problem": {
+        "kind": "linear_equation",
+        "a": "4",
+        "b": "0",
+        "c": "0",
+        "d": "28"
+      },
+      "worked_solution": [
+        "Her iki tarafı 4 ile böl: x = 28/4 = 7.",
+        "Kontrol: 4 × 7 = 28."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-LIN-003",
+      "text": "3x - 5 = 16 denklemini gerçek sayılarda çözünüz; x değerini bulunuz.",
+      "topic": "linear_equation",
+      "difficulty": "easy",
+      "answer": {
+        "type": "integer",
+        "value": "7"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir.",
+        "x gerçek sayıdır; denklem tek çözümlüdür."
+      ],
+      "problem": {
+        "kind": "linear_equation",
+        "a": "3",
+        "b": "-5",
+        "c": "0",
+        "d": "16"
+      },
+      "worked_solution": [
+        "5 ekle: 3x = 21; 3 ile böl: x = 7.",
+        "Kontrol: 3 × 7 - 5 = 16."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-LIN-004",
+      "text": "-2x + 9 = 1 denklemini gerçek sayılarda çözünüz; x değerini bulunuz.",
+      "topic": "linear_equation",
+      "difficulty": "easy",
+      "answer": {
+        "type": "integer",
+        "value": "4"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir.",
+        "x gerçek sayıdır; denklem tek çözümlüdür."
+      ],
+      "problem": {
+        "kind": "linear_equation",
+        "a": "-2",
+        "b": "9",
+        "c": "0",
+        "d": "1"
+      },
+      "worked_solution": [
+        "9 çıkar: -2x = -8; -2 ile böl: x = 4.",
+        "Kontrol: -2 × 4 + 9 = 1."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-LIN-005",
+      "text": "5x + 4 = 2x + 19 denklemini gerçek sayılarda çözünüz; x değerini bulunuz.",
+      "topic": "linear_equation",
+      "difficulty": "medium",
+      "answer": {
+        "type": "integer",
+        "value": "5"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir.",
+        "x gerçek sayıdır; denklem tek çözümlüdür."
+      ],
+      "problem": {
+        "kind": "linear_equation",
+        "a": "5",
+        "b": "4",
+        "c": "2",
+        "d": "19"
+      },
+      "worked_solution": [
+        "2x ve 4 çıkar: 3x = 15; x = 5.",
+        "Kontrol: sol taraf 29, sağ taraf 29."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-LIN-006",
+      "text": "2(x - 3) = x + 8 denklemini gerçek sayılarda çözünüz; x değerini bulunuz.",
+      "topic": "linear_equation",
+      "difficulty": "medium",
+      "answer": {
+        "type": "integer",
+        "value": "14"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir.",
+        "x gerçek sayıdır; denklem tek çözümlüdür."
+      ],
+      "problem": {
+        "kind": "linear_equation",
+        "a": "2",
+        "b": "-6",
+        "c": "1",
+        "d": "8"
+      },
+      "worked_solution": [
+        "Parantezi aç: 2x - 6 = x + 8.",
+        "x çıkarıp 6 ekle: x = 14. Kontrol: 2 × 11 = 14 + 8 = 22."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-LIN-007",
+      "text": "(x + 2)/3 = 5 denklemini gerçek sayılarda çözünüz; x değerini bulunuz.",
+      "topic": "linear_equation",
+      "difficulty": "medium",
+      "answer": {
+        "type": "integer",
+        "value": "13"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir.",
+        "x gerçek sayıdır; denklem tek çözümlüdür."
+      ],
+      "problem": {
+        "kind": "linear_equation",
+        "a": "1/3",
+        "b": "2/3",
+        "c": "0",
+        "d": "5"
+      },
+      "worked_solution": [
+        "Her iki tarafı 3 ile çarp: x + 2 = 15.",
+        "x = 13. Kontrol: (13 + 2)/3 = 5."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-LIN-008",
+      "text": "(3x - 1)/4 = (x + 5)/2 denklemini gerçek sayılarda çözünüz; x değerini bulunuz.",
+      "topic": "linear_equation",
+      "difficulty": "medium",
+      "answer": {
+        "type": "integer",
+        "value": "11"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir.",
+        "x gerçek sayıdır; denklem tek çözümlüdür."
+      ],
+      "problem": {
+        "kind": "linear_equation",
+        "a": "3/4",
+        "b": "-1/4",
+        "c": "1/2",
+        "d": "5/2"
+      },
+      "worked_solution": [
+        "4 ile çarp: 3x - 1 = 2x + 10.",
+        "x = 11. Kontrol: 32/4 = 16/2 = 8."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-LIN-009",
+      "text": "(2/3)x - 5/6 = (1/4)x + 7/12 denklemini gerçek sayılarda çözünüz; x değerini bulunuz.",
+      "topic": "linear_equation",
+      "difficulty": "hard",
+      "answer": {
+        "type": "rational",
+        "value": "17/5"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir.",
+        "x gerçek sayıdır; denklem tek çözümlüdür."
+      ],
+      "problem": {
+        "kind": "linear_equation",
+        "a": "2/3",
+        "b": "-5/6",
+        "c": "1/4",
+        "d": "7/12"
+      },
+      "worked_solution": [
+        "12 ile çarp: 8x - 10 = 3x + 7.",
+        "5x = 17; x = 17/5.",
+        "Kontrol: sol taraf 34/15 - 5/6 = 43/30; sağ taraf 17/20 + 7/12 = 43/30."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-LIN-010",
+      "text": "3(2x - 1) - 2(x + 4) = 5x + 7 denklemini gerçek sayılarda çözünüz; x değerini bulunuz.",
+      "topic": "linear_equation",
+      "difficulty": "hard",
+      "answer": {
+        "type": "integer",
+        "value": "-18"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir.",
+        "x gerçek sayıdır; denklem tek çözümlüdür."
+      ],
+      "problem": {
+        "kind": "linear_equation",
+        "a": "4",
+        "b": "-11",
+        "c": "5",
+        "d": "7"
+      },
+      "worked_solution": [
+        "Sol tarafı aç: 6x - 3 - 2x - 8 = 4x - 11.",
+        "4x - 11 = 5x + 7 olduğundan x = -18.",
+        "Kontrol: sol taraf 3 × (-37) - 2 × (-14) = -83; sağ taraf -90 + 7 = -83."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-POL-001",
+      "text": "P(x) = 2x + 3 polinomu için P(4) değerini bulunuz.",
+      "topic": "polynomial",
+      "difficulty": "easy",
+      "answer": {
+        "type": "integer",
+        "value": "11"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "polynomial",
+        "coefficients": [
+          "2",
+          "3"
+        ],
+        "x": "4"
+      },
+      "worked_solution": [
+        "x yerine 4 yaz: P(4) = 2 × 4 + 3.",
+        "8 + 3 = 11."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-POL-002",
+      "text": "P(x) = x^2 - 4 polinomu için P(3) değerini bulunuz.",
+      "topic": "polynomial",
+      "difficulty": "easy",
+      "answer": {
+        "type": "integer",
+        "value": "5"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "polynomial",
+        "coefficients": [
+          "1",
+          "0",
+          "-4"
+        ],
+        "x": "3"
+      },
+      "worked_solution": [
+        "P(3) = 3^2 - 4 = 9 - 4.",
+        "P(3) = 5."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-POL-003",
+      "text": "P(x) = x^2 + 2x + 1 polinomu için P(-2) değerini bulunuz.",
+      "topic": "polynomial",
+      "difficulty": "easy",
+      "answer": {
+        "type": "integer",
+        "value": "1"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "polynomial",
+        "coefficients": [
+          "1",
+          "2",
+          "1"
+        ],
+        "x": "-2"
+      },
+      "worked_solution": [
+        "P(-2) = (-2)^2 + 2 × (-2) + 1.",
+        "4 - 4 + 1 = 1."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-POL-004",
+      "text": "P(x) = 3x^2 - 2x + 5 polinomu için P(0) değerini bulunuz.",
+      "topic": "polynomial",
+      "difficulty": "easy",
+      "answer": {
+        "type": "integer",
+        "value": "5"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "polynomial",
+        "coefficients": [
+          "3",
+          "-2",
+          "5"
+        ],
+        "x": "0"
+      },
+      "worked_solution": [
+        "x = 0 olduğunda x içeren terimler sıfırdır.",
+        "P(0) = 0 - 0 + 5 = 5."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-POL-005",
+      "text": "P(x) = 2x^3 - x + 4 polinomu için P(-1) değerini bulunuz.",
+      "topic": "polynomial",
+      "difficulty": "medium",
+      "answer": {
+        "type": "integer",
+        "value": "3"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "polynomial",
+        "coefficients": [
+          "2",
+          "0",
+          "-1",
+          "4"
+        ],
+        "x": "-1"
+      },
+      "worked_solution": [
+        "P(-1) = 2 × (-1)^3 - (-1) + 4.",
+        "-2 + 1 + 4 = 3."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-POL-006",
+      "text": "P(x) = x^3 - 2x^2 + 3x - 1 polinomu için P(2) değerini bulunuz.",
+      "topic": "polynomial",
+      "difficulty": "medium",
+      "answer": {
+        "type": "integer",
+        "value": "5"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "polynomial",
+        "coefficients": [
+          "1",
+          "-2",
+          "3",
+          "-1"
+        ],
+        "x": "2"
+      },
+      "worked_solution": [
+        "P(2) = 8 - 2 × 4 + 6 - 1.",
+        "8 - 8 + 6 - 1 = 5."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-POL-007",
+      "text": "P(x) = 4x^2 - 3x + 2 polinomu için P(1/2) değerini bulunuz.",
+      "topic": "polynomial",
+      "difficulty": "medium",
+      "answer": {
+        "type": "rational",
+        "value": "3/2"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "polynomial",
+        "coefficients": [
+          "4",
+          "-3",
+          "2"
+        ],
+        "x": "1/2"
+      },
+      "worked_solution": [
+        "P(1/2) = 4 × (1/4) - 3/2 + 2.",
+        "1 - 3/2 + 2 = 3/2."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-POL-008",
+      "text": "P(x) = (1/2)x^2 + (3/2)x - 2 polinomu için P(3) değerini bulunuz.",
+      "topic": "polynomial",
+      "difficulty": "medium",
+      "answer": {
+        "type": "integer",
+        "value": "7"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "polynomial",
+        "coefficients": [
+          "1/2",
+          "3/2",
+          "-2"
+        ],
+        "x": "3"
+      },
+      "worked_solution": [
+        "P(3) = 9/2 + 9/2 - 2.",
+        "9 - 2 = 7."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-POL-009",
+      "text": "P(x) = x^4 - 2x^3 + x - 6 polinomu için P(-2) değerini bulunuz.",
+      "topic": "polynomial",
+      "difficulty": "hard",
+      "answer": {
+        "type": "integer",
+        "value": "24"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "polynomial",
+        "coefficients": [
+          "1",
+          "-2",
+          "0",
+          "1",
+          "-6"
+        ],
+        "x": "-2"
+      },
+      "worked_solution": [
+        "P(-2) = 16 - 2 × (-8) - 2 - 6.",
+        "16 + 16 - 2 - 6 = 24."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    },
+    {
+      "id": "DEV-POL-010",
+      "text": "P(x) = (3/2)x^3 - (5/4)x^2 + (1/2)x - 1 polinomu için P(2/3) değerini bulunuz.",
+      "topic": "polynomial",
+      "difficulty": "hard",
+      "answer": {
+        "type": "rational",
+        "value": "-7/9"
+      },
+      "domain": "real",
+      "assumptions": [
+        "Standart işlem önceliği kullanılır; sonuç kesin değer olarak verilir."
+      ],
+      "problem": {
+        "kind": "polynomial",
+        "coefficients": [
+          "3/2",
+          "-5/4",
+          "1/2",
+          "-1"
+        ],
+        "x": "2/3"
+      },
+      "worked_solution": [
+        "P(2/3) = (3/2) × (8/27) - (5/4) × (4/9) + (1/2) × (2/3) - 1.",
+        "4/9 - 5/9 + 1/3 - 1 = (4 - 5 + 3 - 9)/9 = -7/9."
+      ],
+      "source": {
+        "type": "original",
+        "author": "otomatik üretim",
+        "note": "Bu proje için hazırlanmıştır; üçüncü taraf soru bankasından alınmamıştır.",
+        "rights": "original_project_content"
+      },
+      "review": {
+        "checked_by": "otomatik denetim",
+        "checked_on": "2026-10-05",
+        "method": "worked_solution_and_exact_calculation",
+        "human_reviewed_by": null,
+        "human_reviewed_on": null
+      }
+    }
+  ]
+}
