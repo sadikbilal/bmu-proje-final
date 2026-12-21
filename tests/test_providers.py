@@ -136,6 +136,7 @@ def test_missing_fixture_is_a_controlled_error(question, tmp_path, monkeypatch):
         '```json\n{"steps": ["ok"], "final_answer": "1"}\n```',
         "x" * 65537,
     ],
+    ids=lambda raw: raw if len(raw) < 80 else f"{len(raw)}-karakter",
 )
 def test_parser_rejects_invalid_responses(raw):
     with pytest.raises(ValueError):

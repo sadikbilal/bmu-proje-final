@@ -6,17 +6,22 @@ en çok oy alan küme tek başına öndeyse oylamanın cevabıdır; eşitlikte c
 yalnız kazanan cevabı doğrulamak için kullanılır.
 """
 
+import hashlib
+import json
+import threading
 from collections import Counter, defaultdict
+from pathlib import Path
 from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel, Field
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from backend.db_models import AttemptRow, ExperimentRow, QuestionRow
 from backend.experiments import GroupAccuracy
 from backend.verification.grouping import GroupRequest, GroupResult, group_answers
+from backend.verification.models import VERIFIER_VERSION
 from backend.verification.steps import verify_solution_steps
 
 Agreement = Literal["unanimous", "majority", "plurality"]
@@ -337,3 +342,68 @@ def run_consensus(
             status = g.clusters[label].verification if label is not None else None
             model_correct[vote.model_id].append(bool(status and status.status == "correct"))
     return summarize(experiments, dataset_id, results, model_correct)
+
+
+CACHE_DIR = Path(__file__).resolve().parents[1] / "artifacts" / "consensus-cache"
+_memory_cache: dict[str, ConsensusSummary] = {}
+# Adım doğrulaması SymPy'yi süreç içinde çalıştırır; SymPy önbelleği iş parçacıkları arasında
+# güvenli olmadığından eşzamanlı istekler aynı anda hesaplamaz (panel altı isteği birlikte atar).
+_compute_lock = threading.Lock()
+
+
+def _cache_key(session: Session, experiment_ids: list[UUID], models: list[str] | None) -> str:
+    """Deneylerin deneme sayısı ve son deneme zamanı değişirse anahtar da değişir."""
+    count, last = session.execute(
+        select(func.count(AttemptRow.id), func.max(AttemptRow.created_at)).where(
+            AttemptRow.experiment_id.in_(experiment_ids)
+        )
+    ).one()
+    raw = json.dumps(
+        [
+            VERIFIER_VERSION,
+            sorted(str(e) for e in experiment_ids),
+            sorted(models or []),
+            count,
+            last.isoformat() if last else None,
+        ]
+    )
+    return hashlib.sha256(raw.encode()).hexdigest()[:32]
+
+
+def cached_consensus(
+    session: Session, experiment_ids: list[UUID], models: list[str] | None = None
+) -> ConsensusSummary:
+    """`run_consensus` sonucunu bellekte ve `artifacts/consensus-cache/` altında saklar.
+
+    Sonuç kayıtlı denemelerden deterministik olarak hesaplanır; büyük deneylerde (14 940
+    deneme) hesap dakikalar sürdüğü için panel her açılışta yeniden hesaplamaz.
+    """
+    key = _cache_key(session, experiment_ids, models)
+    if key in _memory_cache:
+        return _memory_cache[key]
+    with _compute_lock:
+        return _load_or_compute(session, key, experiment_ids, models)
+
+
+def _load_or_compute(
+    session: Session, key: str, experiment_ids: list[UUID], models: list[str] | None
+) -> ConsensusSummary:
+    if key in _memory_cache:
+        return _memory_cache[key]
+    path = CACHE_DIR / f"{key}.json"
+    if path.exists():
+        try:
+            summary = ConsensusSummary.model_validate_json(path.read_text(encoding="utf-8"))
+        except ValueError:
+            summary = None
+        if summary is not None:
+            _memory_cache[key] = summary
+            return summary
+    summary = run_consensus(session, experiment_ids, models)
+    _memory_cache[key] = summary
+    try:
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        path.write_text(summary.model_dump_json(), encoding="utf-8")
+    except OSError:
+        pass
+    return summary

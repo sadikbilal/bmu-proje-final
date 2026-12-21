@@ -22,3 +22,6 @@ artifacts/
 # Literatür PDF'leri (telifli; yerel kopya)
 docs/literature/pdf/
 reports/perturbation/
+
+# Kılavuz PDF ara çıktısı (teslim/kaynak/kilavuz.py üretir)
+teslim/kaynak/kilavuz.html

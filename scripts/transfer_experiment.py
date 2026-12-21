@@ -25,6 +25,23 @@ from backend.db_models import AttemptRow, ExperimentRow, QuestionRow, Verificati
 
 FORMAT_VERSION = 1
 
+# 18 Aralık 2026 üst veri düzeltmesi yalnız `review.checked_by` ve `source.author` alanlarını
+# değiştirdi (data/README.md). Koşu anındaki özet, güncel dosyanın özetiyle eşleştirilir.
+METADATA_ONLY_SHA = {
+    "292a13b3a02849570cdbdfb21bbe8cfc5a004aff0e83bb823c7aa66006251736": (
+        "d0bf4e3752d23a1e881e4189581a187bb6017c2fd61f78d0fa5044c8495c0c5e"
+    ),
+    "6587574a59e4f364534909d57b7393d25fa24f6decbfcb63c64551e2f2a15e3e": (
+        "1a888fe03a4cb2051c110cd72297ee52b92a1bb554184e93c154aa806f5e74ab"
+    ),
+    "269ccec936253276a7a39ceb394da1f8b1905aa9636f62aea25e63541686998c": (
+        "33c3acae656553924ac5ea875227046a6b41756d3c67ddccb56b0eccb8df5868"
+    ),
+    "00130cb1e2bda8d9d0770df3147aecbd616f67963b87dac4cae3a5231f0303b9": (
+        "bf6fbc13be64976ae4ebed8893a044eadbb0b470ba8787ec85bfeae7c0b1dd52"
+    ),
+}
+
 
 class TransferResult(BaseModel):
     experiment_id: UUID
@@ -97,7 +114,8 @@ def import_experiment(engine: Engine, path: Path) -> TransferResult:
                 )
             )
         )
-        if stored != {config["dataset_sha256"]}:
+        run_sha = config["dataset_sha256"]
+        if stored != {run_sha} and stored != {METADATA_ONLY_SHA.get(run_sha)}:
             raise SystemExit(
                 f"{config['dataset_id']} {config['dataset_version']} bu veritabanında yok ya da "
                 "farklı; önce `python -m scripts.seed_questions` çalıştırın."

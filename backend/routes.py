@@ -21,7 +21,7 @@ from backend.api_models import (
     SolveRequest,
 )
 from backend.attempts import add_attempt, solve_question
-from backend.consensus import ConsensusSummary, run_consensus
+from backend.consensus import ConsensusSummary, cached_consensus
 from backend.database import get_session
 from backend.db_models import AttemptRow, ExperimentRow, QuestionRow, VerificationRow
 from backend.experiments import (
@@ -406,7 +406,7 @@ def consensus(
     `model` verilirse yalnız o modellerin oyları sayılır.
     """
     try:
-        return run_consensus(session, experiment, model)
+        return cached_consensus(session, experiment, model)
     except LookupError as exc:
         raise not_found("experiment_not_found", "Deney bulunamadı.") from exc
     except ValueError as exc:
