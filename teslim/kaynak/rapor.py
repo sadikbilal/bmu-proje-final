@@ -47,8 +47,8 @@ OZET = (
     "sorusunda kademeli sistem %97.6 (287/294; %95 güven aralığı 95.9–99.3) doğruluğa ulaşmış, "
     "aynı sorularda en iyi v2 modelini 66.0 puan geçmiştir. Ara adım doğrulayıcısı hesap "
     "hatalarının %65.5'ini yakalamış, doğru çözümlerde yanlış alarm oranı %1.4'te kalmıştır. "
-    "Tüm sonuçlar tek bir RTX 5070 Ti (16 GB) ekran kartıyla, ücretli servis kullanılmadan elde "
-    "edilmiştir."
+    "Akıllı Çözücü (v3) sonuçları tek bir RTX 5070 Ti (16 GB) ekran kartıyla elde edilmiş, "
+    "projenin hiçbir aşamasında ücretli servis kullanılmamıştır."
 )
 ANAHTAR = (
     "Büyük dil modelleri, Cevap doğrulama, Kademeli çözüm, Matematik eğitimi, SymPy, "
@@ -68,8 +68,9 @@ ABSTRACT = (
     "Under a protocol frozen in advance, on 294 held-out test questions the cascade reached "
     "97.6% accuracy (287/294; 95% confidence interval 95.9–99.3), 66.0 points above the best "
     "v2 model on the same questions. The step verifier caught 65.5% of calculation errors with "
-    "a 1.4% false alarm rate on correct solutions. All results were obtained on a single "
-    "RTX 5070 Ti (16 GB) graphics card without paid services."
+    "a 1.4% false alarm rate on correct solutions. The Smart Solver (v3) results were "
+    "obtained on a single RTX 5070 Ti (16 GB) graphics card, and no paid service was used at "
+    "any stage of the project."
 )
 KEYWORDS = (
     "Answer verification, Cascaded solving, Large language models, Mathematics education, "
@@ -702,8 +703,9 @@ bullets(
         "orta güvende %96'nın üzerinde doğrulukla örtüşmektedir.",
         "Ara adım doğrulayıcısı hesap hatalarının %65.5'ini yakalamış, doğru çözümlerde yanlış "
         "alarm oranı %1.4'te kalmıştır.",
-        "Sonuçların tamamı tek bir 16 GB ekran kartıyla, ücretli servis kullanılmadan ve önceden "
-        "dondurulan protokollerle elde edilmiş; kayıtlı dosyalardan yeniden üretilebilir.",
+        "Akıllı Çözücü (v3) sonuçları tek bir 16 GB ekran kartıyla elde edilmiştir. Bütün "
+        "aşamalarda ücretli servis kullanılmamış, deneyler önceden dondurulan protokollerle "
+        "yürütülmüştür; sonuçlar kayıtlı dosyalardan yeniden üretilebilir.",
     ]
 )
 h2("5.2. Öneriler")
@@ -887,11 +889,6 @@ class Writer:
         self._insert(par._p)
         return par
 
-    def page_break(self):
-        par = self.doc.add_paragraph(style="Tez Metni_1.5 Satır")
-        par.add_run().add_break(__import__("docx").enum.text.WD_BREAK.PAGE)
-        self._insert(par._p)
-
     def table(self, caption, head, rows, widths):
         self.par("Tez Metni_1.5 Satır")
         self.par("Çizelge Açıklaması", caption)
@@ -993,8 +990,8 @@ def build():
     if DANISMAN:
         replace_everywhere(doc, "Danışman: Unvanı Adı SOYADI", f"Danışman: {DANISMAN}")
         replace_everywhere(doc, "Advisor: Title Unvanı Adı SOYADI", f"Advisor: {DANISMAN_EN}")
-        replace_everywhere(doc, "Danışmanın Unvanı Adı SOYADI", DANISMAN)
         replace_everywhere(doc, "Advisor Danışmanın Unvanı Adı SOYADI", f"Advisor {DANISMAN_EN}")
+        replace_everywhere(doc, "Danışmanın Unvanı Adı SOYADI", DANISMAN)
         replace_everywhere(doc, "Unvanı Adı SOYADI", DANISMAN, limit=1)
         # Diğer jüri üyeleri henüz belli değil: elle yazılmak üzere boş bırakılır.
         replace_everywhere(doc, "Diğer Üyenin Unvanı Adı SOYADI", "")
@@ -1046,15 +1043,16 @@ def build():
     for block in BODY:
         kind = block[0]
         if kind == "h1":
-            if not first:
-                w.page_break()
+            # Ayrı sayfa sonu paragrafı dolu sayfadan taşıp boş sayfa bırakabildiği için
+            # sayfa sonu başlığın kendi özelliğidir.
+            w.par("Başlık 1. derece", block[1]).paragraph_format.page_break_before = not first
             first = False
-            w.par("Başlık 1. derece", block[1])
             w.par("Tez Metni_1.5 Satır")
         elif kind == "h2":
             w.par("Tez Metni_1.5 Satır")
-            w.par("Başlık 2. derece", block[1])
-            w.par("Tez Metni_1.5 Satır")
+            # Başlık ve altındaki boş satır, bölümün ilk paragrafıyla aynı sayfada kalır
+            w.par("Başlık 2. derece", block[1]).paragraph_format.keep_with_next = True
+            w.par("Tez Metni_1.5 Satır").paragraph_format.keep_with_next = True
         elif kind == "h3":
             w.par("Başlık 3. derece", block[1])
         elif kind == "p":
@@ -1070,8 +1068,7 @@ def build():
             par = w.par("Tez Metni_1.5 Satır", f"{block[1]}\t{block[2]}")
             par.paragraph_format.tab_stops.add_tab_stop(Cm(15.5), alignment=2)
             w.par("Tez Metni_1.5 Satır")
-    w.page_break()
-    w.par("Başlık 1. derece", "KAYNAKLAR")
+    w.par("Başlık 1. derece", "KAYNAKLAR").paragraph_format.page_break_before = True
     for ref in sorted(REFERENCES, key=lambda r: r.replace("Ö", "Oz").replace("Ç", "Cz")):
         w.par("Kaynaklar Listesi")
         w.par("Kaynaklar Listesi", ref)
