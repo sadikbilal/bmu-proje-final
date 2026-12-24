@@ -647,14 +647,18 @@ let deneyler = null, deney = null, denemeSiniri = 50;
 const suzgec = { model: '', konu: '', durum: '', ara: '' };
 async function deneyleriYukle() {
   $('deneyIcerik').innerHTML = '<p class="durum">Deneyler yükleniyor…</p>';
-  try { deneyler = await api('/experiments'); } catch (e) { $('deneyIcerik').innerHTML = hataKutu('Deneyler alınamadı.', e.message, 'Veritabanının açık olduğunu kontrol edip Yenile\'ye bas.'); return; }
+  /* v2 veritabanından, diğer deneyler depodaki kayıtlardan (scripts/build_web_archive.py) gelir. */
+  const [veritabani, dosya] = await Promise.allSettled([api('/experiments'), api('arsiv/liste.json')]);
+  const [ilk = [], ...kalan] = dosya.value || [];
+  deneyler = [ilk, ...[...kalan, ...(veritabani.value || [])].sort((x, y) => new Date(y.created_at) - new Date(x.created_at))].flat();
+  if (!deneyler.length && veritabani.reason) { deneyler = null; $('deneyIcerik').innerHTML = hataKutu('Deneyler alınamadı.', veritabani.reason.message, 'Veritabanının açık olduğunu kontrol edip Yenile\'ye bas.'); return; }
   $('sahteKutu').hidden = !deneyler.some((d) => d.is_mock);
   deneyListesi();
 }
 function deneyListesi() {
   const l = deneyler.filter((d) => !d.is_mock || $('sahte').checked);
   if (!l.length) { $('deneySec').innerHTML = '<option>Deney yok</option>'; $('deneyIcerik').innerHTML = '<p class="durum">Kayıtlı deney yok. prompt.md dosyasındaki 2.7 adımı v2 deneyini içe aktarır.</p>'; return; }
-  $('deneySec').innerHTML = l.map((d) => `<option value="${esc(d.id)}">${new Date(d.created_at).toLocaleDateString('tr', { day: 'numeric', month: 'long', year: 'numeric' })}: ${esc(KUMELER[d.dataset_id] || d.dataset_id)}, ${(d.models || []).length} model, ${binlik(d.question_count)} soru × ${d.repeats}${d.is_mock ? ' (sahte model)' : ''}</option>`).join('');
+  $('deneySec').innerHTML = l.map((d) => `<option value="${esc(d.id)}">${new Date(d.created_at).toLocaleDateString('tr', { day: 'numeric', month: 'long', year: 'numeric' })}: ${esc(d.ad || KUMELER[d.dataset_id] || d.dataset_id)}, ${(d.models || []).length > 1 ? `${d.models.length} model, ` : ''}${binlik(d.question_count)} soru${d.repeats > 1 ? ` × ${d.repeats}` : ''}${d.is_mock ? ' (sahte model)' : ''}</option>`).join('');
   if (deney && l.some((d) => d.id === deney.id)) $('deneySec').value = deney.id;
   deneyAc($('deneySec').value);
 }
@@ -662,9 +666,10 @@ async function deneyAc(id) {
   deney = { id };
   $('deneyIcerik').innerHTML = '<p class="durum">Özet ve güven aralıkları hesaplanıyor…</p>';
   try {
-    const [ozet, denemeler, analiz] = await Promise.all([api(`/experiments/${id}/summary`), api(`/experiments/${id}/attempts`), api(`/experiments/${id}/analysis`).catch(() => null)]);
+    const bilgi = deneyler.find((d) => d.id === id);
+    const [ozet, denemeler, analiz] = bilgi?.arsiv ? await api(`arsiv/${id}.json`).then((v) => [v.ozet, v.denemeler, v.analiz]) : await Promise.all([api(`/experiments/${id}/summary`), api(`/experiments/${id}/attempts`), api(`/experiments/${id}/analysis`).catch(() => null)]);
     if (deney.id !== id) return;
-    deney = { id, ozet, denemeler, analiz, bilgi: deneyler.find((d) => d.id === id) };
+    deney = { id, ozet, denemeler, analiz, bilgi };
     Object.assign(suzgec, { model: '', konu: '', durum: '', ara: '' }); denemeSiniri = 50;
     deneyCiz();
   } catch (e) { if (deney.id === id) $('deneyIcerik').innerHTML = hataKutu('Deney açılamadı.', e.message); }
@@ -673,6 +678,7 @@ function deneyCiz() {
   const { ozet, analiz, bilgi } = deney, a = ozet.configuration?.settings || {};
   const modeller = [...(ozet.models || [])].sort((x, y) => (y.accuracy || 0) - (x.accuracy || 0));
   if (!modeller.length) { $('deneyIcerik').innerHTML = '<p class="durum">Bu deneyde tamamlanmış deneme yok.</p>'; return; }
+  const tekSefer = (ozet.configuration?.repeats || 1) === 1;
   const ga = Object.fromEntries((analiz?.models || []).map((m) => [m.model_id, m]));
   const varOlan = Object.keys(DURUMLAR).filter((d) => modeller.some((m) => m.outcomes[d]));
   const gruplar = (alan, adlar) => [...new Set(modeller.flatMap((m) => Object.keys(m[alan] || {})))].sort((x, y) => (modeller[0][alan][y]?.accuracy || 0) - (modeller[0][alan][x]?.accuracy || 0)).map((k) => `<tr><td>${esc(adlar[k] || k)}</td>${modeller.map((m) => {
@@ -684,17 +690,17 @@ function deneyCiz() {
     ${ozet.planned_attempts && ozet.completed_attempts < ozet.planned_attempts ? `<p class="durum uyari">Deney tamamlanmamış: ${binlik(ozet.completed_attempts)} / ${binlik(ozet.planned_attempts)} deneme.</p>` : ''}
     ${bilgi?.is_mock ? '<p class="durum uyari">Bu deney sahte modelle çalıştı; başarı ölçümü sayılmaz.</p>' : ''}
     ${bilgi?.reverified_from ? `<p class="durum">Bu kayıt, ${esc(bilgi.reverified_from)} deneyinin yeniden doğrulanmış hâlidir.</p>` : ''}
-    <section class="kart"><div class="kart-ust"><div><h2>Modellerin doğruluğu</h2><p>${binlik(ozet.completed_attempts)} deneme. Çizgi %95 güven aralığını gösterir. Sıcaklık ${esc(a.temperature ?? '–')}, en çok ${esc(a.max_output_tokens ?? '–')} token.</p></div></div>
+    <section class="kart"><div class="kart-ust"><div><h2>Modellerin doğruluğu</h2><p>${binlik(ozet.completed_attempts)} deneme. Çizgi %95 güven aralığını gösterir.${a.temperature == null ? '' : ` Sıcaklık ${esc(a.temperature)}, en çok ${esc(a.max_output_tokens ?? '–')} token.`}</p></div></div>
       <div class="kaydir"><table><thead><tr><th>Model</th><th class="sol">Doğruluk</th><th></th><th>Güven aralığı</th><th>Geçerli cevaplarda</th><th>Ortanca süre</th><th>En yavaş %5</th></tr></thead><tbody>${modeller.map((m) => {
         const g = ga[m.model_id]?.accuracy;
         return `<tr class="tik" data-model="${esc(m.model_id)}"><td><button type="button" class="dugme-metin">${esc(m.model_id)}</button></td><td class="sol"><div class="aralik"><i style="width:${m.accuracy * 100}%"></i>${g ? `<b style="left:${g.low * 100}%;width:${(g.high - g.low) * 100}%"></b>` : ''}</div></td><td><strong>${oran(m.accuracy)}</strong></td><td>${g ? `${sayi(g.low * 100)}–${sayi(g.high * 100)}` : '–'}</td><td>${oran(m.accuracy_valid_only)}</td><td>${sn(m.median_ms / 1000)}</td><td>${sn(m.p95_ms / 1000)}</td></tr>`;
       }).join('')}</tbody></table></div></section>
     <div class="iki" style="margin-top:14px">
       <section class="kart"><h2>Denemeler nasıl sonuçlandı?</h2><p>Bozuk yanıt ve zaman aşımı yanlış cevaptan ayrı sayılır.</p>${modeller.map((m) => `<div class="cubuk" style="grid-template-columns:120px 1fr;color:inherit"><span>${esc(m.model_id)}</span><div class="dagilim">${varOlan.map((d) => `<i title="${DURUMLAR[d][0]}: ${binlik(m.outcomes[d] || 0)}" style="border-radius:0;min-width:0;width:${100 * (m.outcomes[d] || 0) / m.attempts}%;background:${DURUMLAR[d][1]}"></i>`).join('')}</div></div>`).join('')}<div class="gosterge">${varOlan.map((d) => `<span><i style="background:${DURUMLAR[d][1]}"></i>${DURUMLAR[d][0]}</span>`).join('')}</div></section>
-      <section class="kart"><h2>Tekrarlarda tutarlılık</h2><p>Her soru ${ozet.configuration?.repeats || 1} kez çözüldü.</p>${analiz ? `<table><thead><tr><th>Model</th><th>Hep doğru</th><th>Hiç doğru değil</th><th>Hep aynı sonuç</th></tr></thead><tbody>${modeller.map((m) => { const g = ga[m.model_id]; return g ? `<tr><td>${esc(m.model_id)}</td><td>${g.all_correct_questions}</td><td>${g.none_correct_questions}</td><td>${g.consistent_questions}</td></tr>` : ''; }).join('')}</tbody></table>` : '<p>Bu deney için hesaplanamadı.</p>'}</section>
+      ${tekSefer ? '' : `<section class="kart"><h2>Tekrarlarda tutarlılık</h2><p>Her soru ${ozet.configuration?.repeats || 1} kez çözüldü.</p>${analiz ? `<table><thead><tr><th>Model</th><th>Hep doğru</th><th>Hiç doğru değil</th><th>Hep aynı sonuç</th></tr></thead><tbody>${modeller.map((m) => { const g = ga[m.model_id]; return g ? `<tr><td>${esc(m.model_id)}</td><td>${g.all_correct_questions}</td><td>${g.none_correct_questions}</td><td>${g.consistent_questions}</td></tr>` : ''; }).join('')}</tbody></table>` : '<p>Bu deney için hesaplanamadı.</p>'}</section>`}
     </div>
-    <section class="kart" id="isiHarita" style="margin-top:14px"><h2>Hangi konuda kim daha iyi?</h2><p>Doğru cevap yüzdesi. Bir kareye tıklayınca o denemeler aşağıda listelenir.</p><div class="kaydir"><table class="isi"><thead><tr><th></th>${modeller.map((m) => `<th>${esc(m.model_id)}</th>`).join('')}</tr></thead><tbody>${gruplar('by_topic', KONULAR)}<tr class="ara"><td>Zorluğa göre</td></tr>${gruplar('by_difficulty', ZORLUKLAR)}</tbody></table></div></section>
-    <section class="kart"><h2>Oylama işe yarıyor mu?</h2><p>Aynı soruya verilen cevaplar anahtar kullanılmadan gruplanır ve en çok oyu alan seçilir. Büyük deneyde ilk hesap birkaç dakika sürebilir.</p><div id="oylama"><button type="button" class="hafif" id="oylamaBtn">Oylamayı hesapla</button></div></section>
+    <section class="kart" id="isiHarita" style="margin-top:14px"><h2>${tekSefer ? 'Hangi sorularda daha iyi?' : 'Hangi konuda kim daha iyi?'}</h2><p>Doğru cevap yüzdesi. Bir kareye tıklayınca o denemeler aşağıda listelenir.</p><div class="kaydir"><table class="isi"><thead><tr><th></th>${modeller.map((m) => `<th>${esc(m.model_id)}</th>`).join('')}</tr></thead><tbody>${gruplar('by_topic', KONULAR)}<tr class="ara"><td>${ozet.models[0].by_difficulty.TYT ? 'Sınava göre' : 'Zorluğa göre'}</td></tr>${gruplar('by_difficulty', ZORLUKLAR)}</tbody></table></div></section>
+    ${bilgi?.arsiv ? '' : `<section class="kart"><h2>Oylama işe yarıyor mu?</h2><p>Aynı soruya verilen cevaplar anahtar kullanılmadan gruplanır ve en çok oyu alan seçilir. Büyük deneyde ilk hesap birkaç dakika sürebilir.</p><div id="oylama"><button type="button" class="hafif" id="oylamaBtn">Oylamayı hesapla</button></div></section>`}
     ${analiz?.differences?.length ? `<section class="kart"><details><summary><strong>Modeller arasındaki farklar</strong> (${analiz.differences.length} ikili)</summary><div class="kaydir"><table><thead><tr><th>Karşılaştırma</th><th>Fark (puan)</th><th>%95 güven aralığı</th><th>İlki daha iyi</th><th>İkincisi daha iyi</th></tr></thead><tbody>${analiz.differences.map((d) => `<tr><td>${esc(d.model_a)} ile ${esc(d.model_b)}</td><td>${d.difference.estimate > 0 ? '+' : ''}${sayi(d.difference.estimate * 100)}</td><td>${sayi(d.difference.low * 100)} ile ${sayi(d.difference.high * 100)}</td><td>${d.a_better_questions} soru</td><td>${d.b_better_questions} soru</td></tr>`).join('')}</tbody></table></div></details></section>` : ''}
     <section class="kart" id="gezgin"><h2>Tek tek denemeler</h2><div class="satir suz"><select id="sModel" aria-label="Model">${secenek('Tüm modeller', Object.fromEntries(modeller.map((m) => [m.model_id, m.model_id])))}</select><select id="sKonu" aria-label="Konu veya zorluk">${secenek('Tüm konular', { ...Object.fromEntries([...new Set(deney.denemeler.map((x) => x.topic))].map((k) => [k, KONULAR[k] || k])), ...ZORLUKLAR })}</select><select id="sDurum" aria-label="Sonuç">${secenek('Tüm sonuçlar', Object.fromEntries(varOlan.map((d) => [d, DURUMLAR[d][0]])))}</select><input id="sAra" type="search" placeholder="Soru numarası veya cevap" aria-label="Deneme ara"></div><div class="kaydir"><table><thead><tr><th>Soru</th><th class="sol">Model</th><th class="sol">Konu</th><th class="sol">Zorluk</th><th class="sol">Cevap</th><th class="sol">Sonuç</th><th>Süre</th></tr></thead><tbody id="denemeSatir"></tbody></table></div><div class="arac"><span class="durum" id="denemeSayi"></span><button type="button" class="hafif" id="dahaFazla">Daha fazla göster</button></div></section>`;
   const suz = (yeni, kay) => { Object.assign(suzgec, yeni); denemeSiniri = 50; $('sModel').value = suzgec.model; $('sKonu').value = suzgec.konu; $('sDurum').value = suzgec.durum; denemeleriCiz(); if (kay) $('gezgin').scrollIntoView({ behavior: azHareket ? 'auto' : 'smooth' }); };
@@ -704,7 +710,7 @@ function deneyCiz() {
   $('sAra').oninput = (e) => suz({ ara: e.target.value.trim().toLocaleLowerCase('tr') });
   $('dahaFazla').onclick = () => { denemeSiniri += 100; denemeleriCiz(); };
   $('denemeSatir').onclick = (e) => { const t = e.target.closest('tr[data-id]'); if (t) denemeAc(t.dataset.id); };
-  $('oylamaBtn').onclick = oylamaYukle;
+  if ($('oylamaBtn')) $('oylamaBtn').onclick = oylamaYukle;
   denemeleriCiz();
 }
 function denemeleriCiz() {
@@ -715,6 +721,7 @@ function denemeleriCiz() {
 }
 async function denemeAc(id) {
   $('ayrintiBaslik').textContent = 'Deneme'; $('ayrintiIc').innerHTML = '<p class="durum">Yükleniyor…</p>'; $('ayrintiAc').hidden = true; $('ayrinti').showModal();
+  if (deney.bilgi?.arsiv) return void arsivAc(deney.denemeler.find((x) => x.attempt_id === id));
   try {
     const a = await api(`/attempts/${id}`), [d, s, neden] = karar(a);
     $('ayrintiBaslik').textContent = `${a.question.id}, ${a.provider.model_id}`;
@@ -722,6 +729,14 @@ async function denemeAc(id) {
     $('ayrintiAc').hidden = false; $('ayrintiAc').onclick = () => { $('ayrinti').close(); soruyuAc(a.question.dataset_id, a.question.id); };
     matematik($('ayrintiIc'));
   } catch (e) { $('ayrintiIc').innerHTML = hataKutu('Deneme açılamadı.', e.message); }
+}
+/* Dosyadan gelen deneme: ham yanıtın tamamı değil, kayıtta duran bilgiler gösterilir. */
+function arsivAc(x) {
+  const q = sorular.find((s) => s.id === x.question_id), [ad, , s] = DURUMLAR[x.outcome];
+  $('ayrintiBaslik').textContent = `${x.question_id}, ${x.model_id}`;
+  $('ayrintiIc').innerHTML = `${q?.foto ? `<img src="${fotoAdres(q)}" alt="Soru görseli" style="max-width:100%;max-height:50vh;border-radius:8px">` : q ? `<p style="font-size:19px">${bicim(q.text)}</p>` : '<p class="durum">Soru metni bu bilgisayarda yok.</p>'}<dl class="uclu"><div><dt>Modelin cevabı</dt><dd>${bicim(x.final_answer ?? '–')}</dd></div><div><dt>Doğru cevap</dt><dd>${bicim(x.beklenen ?? '–')}</dd></div><div><dt>Sonuç</dt><dd class="${s}">${ad}</dd></div><div><dt>Süre</dt><dd>${sn(x.elapsed_ms / 1000)}</dd></div></dl>${x.not ? `<p class="durum">${esc(x.not)}</p>` : ''}${x.adimlar?.length ? `<div class="adimlar">${adimlarHtml(x.adimlar)}</div>` : ''}`;
+  $('ayrintiAc').hidden = !q; $('ayrintiAc').onclick = () => { $('ayrinti').close(); soruyuAc(q.dataset_id, q.id); };
+  matematik($('ayrintiIc'));
 }
 async function oylamaYukle() {
   const id = deney.id, modeller = deney.ozet.models.map((m) => m.model_id), tekrar = deney.ozet.configuration?.repeats || 1;

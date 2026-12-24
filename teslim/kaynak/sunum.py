@@ -130,7 +130,7 @@ SLIDES = [
             "**Ara adım doğrulayıcısı:** hesap hatalarının %65.5'ini yakaladı; doğru "
             "çözümlerde yanlış alarm %1.4.",
             "**İnsan × model değerlendirici uyumu:** κ = 0.91 (rubrik), κ = 0.85 (hata etiketi).",
-            "**Yazılım:** 430 otomatik test; temiz kurulum prompt.md ile doğrulandı.",
+            "**Yazılım:** 432 otomatik test; temiz kurulum prompt.md ile doğrulandı.",
         ],
         "40 sn. Sistem ne zaman emin olduğunu biliyor. Sınırlılık: aynı yanlışta birleşen "
         "üç çözüm.",

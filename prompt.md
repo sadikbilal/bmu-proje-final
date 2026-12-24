@@ -103,7 +103,7 @@ uv run --locked --env-file .env python -m scripts.transfer_experiment import exp
 
 **Kontrol:**
 
-- Testlerin sonuç satırında `failed` yok; denenen makinede `397 passed, 33 skipped` çıktı
+- Testlerin sonuç satırında `failed` yok; denenen makinede `399 passed, 33 skipped` çıktı
   (`skipped` olağandır: veritabanı testleri ayrıca etkinleştirilir).
 - `seed_questions` çıktısında `meb-yks: 996 soru PostgreSQL'de hazır.` satırı var.
 - Son komut `14940 deneme okundu, 14940 eklendi` yazıyor (ikinci çalıştırmada
@@ -190,8 +190,8 @@ uv run --locked --env-file .env python -m streamlit run frontend/app.py --server
   süre ve **Çözüm adımları**. Model çıktısı rastgele örneklendiği için ifadeler ve süreler değişebilir; son cevap
   `78` olmalıdır.
 - **İşlem ve beklenen çıktı (tüm düzeyler, düzey A dahil)**
-  1. Üstteki **Deneyler** sekmesine geçin; "MEB denemeleri, 5 model, 996 soru × 3" deneyi
-     seçili gelir (14.940 deneme).
+  1. Üstteki **Deneyler** sekmesine geçin ve listeden "MEB denemeleri, 5 model, 996 soru × 3"
+     deneyini seçin (14.940 deneme).
   2. Model tablosunda `qwen3:8b` doğruluğu **%31.8**, `qwen2.5:7b` **%13.6**, `gemma3:4b`
      **%12.3**, `llama3.1:8b` **%3.9**, `mistral:7b` **%0.7** görünür
      (`reports/v2_final.md` ile aynı).

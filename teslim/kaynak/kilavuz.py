@@ -118,7 +118,7 @@ sorusunda doğruluk %89.3'tür (şekilsiz sorularda 93/95, şekilli sorularda 49
 <tr><td>Soru çöz</td><td>Soru yazma, fotoğraf yükleme, havuzdan seçme ve çözme; küçük modellerle
 karşılaştırma</td></tr>
 <tr><td>Sonuçlar</td><td>Akıllı Çözücü'nün ve fotoğraflı soruların test sonuçları</td></tr>
-<tr><td>Deneyler</td><td>Kayıtlı toplu deneylerin (14,940 deneme) ayrıntıları</td></tr>
+<tr><td>Deneyler</td><td>Kayıtlı deneylerin (v3, fotoğraf, v2 ve ilk aşama) ayrıntıları</td></tr>
 <tr><td>Doğrulama</td><td>Doğrulayıcıyı deneme ve güvenilirlik ölçümleri</td></tr>
 <tr><td>API</td><td>Uç noktaları tarayıcıdan denemek</td></tr>
 </table>""",
@@ -227,15 +227,17 @@ gerçek YKS sorularının fotoğraftan çözüm sonuçları ve konu tablosu bulu
 <span class="mono">reports/v3_test.md</span> ve <span class="mono">docs/PROTOCOL_PHOTO.md</span>
 dosyalarındadır.</p>""",
         """<h1>9. Senaryo 5: Kayıtlı deneyleri inceleme</h1>
-<p>Bu senaryo da ekran kartı gerektirmez. <b>Deneyler</b> sekmesinde v2 final deneyi (5 model ×
-996 soru × 3 tekrar = 14,940 deneme) seçili gelir.</p>""",
+<p>Bu senaryo da ekran kartı gerektirmez. <b>Deneyler</b> sekmesi Akıllı Çözücü'nün
+final testiyle açılır; listede fotoğraflı YKS ölçümleri, v2 ve ilk aşama deneyleri de vardır.
+<b>Örnek girdi:</b> listeden "MEB denemeleri, 5 model, 996 soru × 3" (14,940 deneme) seçin.</p>""",
         img("08_deneyler", "Şekil 9. Deneyler sekmesi (üst bölüm)", 185),
         """<p><b>Beklenen çıktı:</b> Model tablosunda <span class="mono">qwen3:8b</span> %31.8,
 <span class="mono">qwen2.5:7b</span> %13.6, <span class="mono">gemma3:4b</span> %12.3,
 <span class="mono">llama3.1:8b</span> %3.9, <span class="mono">mistral:7b</span> %0.7 doğruluk
 görünür. Bir modele ya da konu karesine tıklayınca ilgili denemeler sayfanın altındaki <b>Tek tek
 denemeler</b> listesinde açılır; bir denemeye tıklayınca modelin çözümü ve doğrulama ayrıntısı
-görünür. <b>Oylamayı hesapla</b> düğmesi ilk kullanımda birkaç dakika sürebilir. <b>CSV indir</b>
+görünür. <b>Oylamayı hesapla</b> düğmesi yalnız v2 deneyinde vardır ve ilk kullanımda birkaç
+dakika sürebilir. <b>CSV indir</b>
 ve <b>Özeti indir (JSON)</b> düğmeleri sonuçları dosya olarak verir.</p>""",
         """<h1>10. Senaryo 6: Doğrulayıcıyı deneme</h1>
 <p><b>Doğrulama</b> sekmesinde iki ifade yazılır ve doğrulayıcının kararı anında görülür.
@@ -303,7 +305,7 @@ olmalıdır (prompt.md, 3. bölüm). Soru yazılarak da çözülebilir.</td></tr
 <tr><td>Çözüm çok yavaş</td><td>Ekran kartını kullanan başka bir uygulama (oyun, video düzenleme)
 varsa kapatın. <span class="mono">ollama ps</span> çıktısında modelin %100 GPU'da olduğunu
 kontrol edin.</td></tr>
-<tr><td>Deneyler sekmesi boş</td><td>Kayıtlı deneyi içe aktarın:
+<tr><td>Deneyler listesinde v2 deneyi yok</td><td>Kayıtlı deneyi içe aktarın:
 <span class="mono">@@IMPORT@@</span>
 (prompt.md, 2.7).</td></tr>
 <tr><td>Kapatma</td><td>API terminalinde <b>Ctrl+C</b>, ardından

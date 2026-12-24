@@ -513,7 +513,7 @@ p(
 )
 h2("3.9. Yazılım Testleri")
 p(
-    "Proje 32 test dosyasında 430 otomatik testle denetlenmektedir. Testler veri kümesi "
+    "Proje 33 test dosyasında 432 otomatik testle denetlenmektedir. Testler veri kümesi "
     "şemasını, doğrulayıcının sınır durumlarını (eşdeğer kesir, işaret, tolerans sınırı, tanım "
     "kümesi, desteklenmeyen ve kaynak tüketen ifadeler, süre aşımı), sağlayıcı sözleşmesini, "
     "yanıt ayrıştırıcısını, oylamayı, Akıllı Çözücü'nün karar kurallarını, API hata "
@@ -706,7 +706,7 @@ table(
 )
 h2("4.7. Yazılım Testleri ve Kurulum")
 p(
-    "Teslim sürümünde PostgreSQL entegrasyon testleri dahil 430 otomatik testin tamamı "
+    "Teslim sürümünde PostgreSQL entegrasyon testleri dahil 432 otomatik testin tamamı "
     "başarıyla geçmiştir. Sistem, depodaki prompt.md yönergesi izlenerek boş bir "
     "klasöre kurulup çalıştırılmış ve kullanım kılavuzundaki örnek senaryo doğrulanmıştır. "
     "Ekran kartı olmayan bir bilgisayarda soru gezgini, kayıtlı 14,940 denemenin sonuç paneli "
@@ -867,7 +867,7 @@ EK2 = (
         ("reports/", "Deney raporları ve grafikler"),
         ("docs/", "Protokoller (PROTOCOL, _V2, _V3, _PHOTO), literatür, API"),
         ("migrations/", "Alembic veritabanı şema göçleri"),
-        ("tests/", "430 otomatik test"),
+        ("tests/", "432 otomatik test"),
         ("prompt.md", "Kurulum ve çalıştırma yönergesi"),
     ],
     [
