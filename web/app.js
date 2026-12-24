@@ -102,6 +102,9 @@ function matematik(el) {
     { left: '$$', right: '$$', display: true }, { left: '\\[', right: '\\]', display: true }, { left: '$', right: '$', display: false }, { left: '\\(', right: '\\)', display: false }] });
 }
 
+/* Düğmeler hemen çalışsın diye KaTeX sonra yüklenir; o ana kadar yazılan formüller burada dizilir. */
+addEventListener('load', () => matematik(document.querySelector('main')));
+
 /* ---------- Eğriler: her renk bir bağımsız çözüm ---------- */
 /* Kendi düğmesi var: Windows'un "animasyon efektleri" ayarı performans için de kapatılabiliyor. */
 let azHareket = localStorage.getItem('bmu-hareket') === 'az';

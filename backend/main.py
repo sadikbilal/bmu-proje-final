@@ -9,6 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from sqlalchemy import Engine
 from sqlalchemy.exc import SQLAlchemyError
+from starlette.middleware.gzip import GZipMiddleware
 from starlette.responses import JSONResponse, RedirectResponse
 
 from backend.database import make_engine
@@ -56,6 +57,8 @@ def create_app(engine: Engine | None = None) -> FastAPI:
     app.add_api_route("/health", health, response_model=HealthResponse, tags=["Sistem"])
     app.include_router(router)
     app.add_middleware(LiveMiddleware)
+    # Laptoptan uzaktan bağlanınca ilk açılış hızlansın: metin ve JSON sıkıştırılır.
+    app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=6)
     # Tek sayfalık web arayüzü; aynı kaynaktan API'yi çağırır.
     app.mount("/app", WebFiles(directory=WEB_DIR, html=True), name="web")
     app.add_api_route("/", lambda: RedirectResponse("/app/"), include_in_schema=False)

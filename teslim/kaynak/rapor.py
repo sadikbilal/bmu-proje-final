@@ -5,9 +5,15 @@
 Çıktı: teslim/BMU_Proje_Raporu.docx (içindekiler ve sayfa sayısı Word ile güncellenir:
 teslim/kaynak/word_pdf.ps1). Rapordaki sayıların tamamı reports/ ve experiments/results/
 altındaki kayıtlı sonuç dosyalarından alınmıştır.
+
+Özgeçmiş sayfası kişisel bilgi içerdiği için depodaki raporda boştur. Dolu sürüm depo
+dışına yazılır:
+  ... teslim/kaynak/rapor.py --ozgecmis data/local/ozgecmis.json --cikti <klasör>/rapor.docx
 """
 
+import argparse
 import copy
+import json
 import re
 from pathlib import Path
 
@@ -50,7 +56,7 @@ OZET = (
     "Sistem fotoğraflı soruları da yerel bir görsel modelle çözebilmekte, 2025 ve 2026 YKS'nin 159 "
     "matematik sorusunda %89.3 doğruluk vermektedir. "
     "Akıllı Çözücü (v3) sonuçları tek bir RTX 5070 Ti (16 GB) ekran kartıyla elde edilmiş, "
-    "projenin hiçbir aşamasında ücretli servis kullanılmamıştır."
+    "soru çözümünde ücretli servis kullanılmamıştır."
 )
 ANAHTAR = (
     "Büyük dil modelleri, Cevap doğrulama, Kademeli çözüm, Matematik eğitimi, SymPy, "
@@ -73,8 +79,8 @@ ABSTRACT = (
     "a 1.4% false alarm rate on correct solutions. The system also solves photographed questions "
     "with a local vision model, reaching 89.3% on 159 mathematics questions from the 2025 and 2026 "
     "university entrance exams. The Smart Solver (v3) results were "
-    "obtained on a single RTX 5070 Ti (16 GB) graphics card, and no paid service was used at "
-    "any stage of the project."
+    "obtained on a single RTX 5070 Ti (16 GB) graphics card, and no paid service was used to "
+    "solve the questions."
 )
 KEYWORDS = (
     "Answer verification, Cascaded solving, Large language models, Mathematics education, "
@@ -372,7 +378,8 @@ p(
 )
 h2("3.3. Dil Modelleri")
 p(
-    "Ücretli bir API kullanılmamış, bütün modeller Ollama ile yerelde çalıştırılmıştır. Faz 1 "
+    "Karşılaştırılan ve soru çözen bütün modeller Ollama ile yerelde çalıştırılmış, soru "
+    "çözümünde ücretli bir API kullanılmamıştır. Faz 1 "
     "ve v2 denemeleri RTX 4060 ve RTX 5090 ekran kartlarında, v3 ve bütün canlı denemeler RTX "
     "5070 Ti (16 GB VRAM, 64 GB RAM) üzerinde yapılmıştır. Kullanılan modeller Çizelge 3.4'te "
     "verilmiştir. Model dosyalarının özet değerleri (digest) her deneyde kaydedilmiş, koşu "
@@ -617,8 +624,10 @@ fig(
 p(
     "Aşamaların katkısı ayrı ayrı izlenebilir: tek bir gpt-oss:20b çözümü %86.4, aynı modelin "
     "üç çözümünün oylanması %91.5 doğruluk vermiştir. Oybirliği olmayan 76 sorunun (%26) "
-    "aktarıldığı ikinci aşama bunların 72'sini doğru cevaplamış (%94.7) ve toplam doğruluğu "
-    "%97.6'ya çıkarmıştır. Zorluğa göre doğruluk TYT sorularında %97.9, AYT sorularında %97.3 "
+    "aktarıldığı ikinci aşama bunların 72'sini doğru cevaplamıştır (%94.7). İkinci aşamanın "
+    "geçerli cevap veremediği iki soruda aşama 1'in çoğunluk cevabı kullanılmış ve ikisi de "
+    "doğru çıkmıştır; toplam doğruluk böylece %97.6'ya ulaşmıştır. Zorluğa göre "
+    "doğruluk TYT sorularında %97.9, AYT sorularında %97.3 "
     "olmuştur. v2'de en zayıf konu olan geometride doğruluk %21.9'dan %98.4'e çıkmıştır. "
     "Toplu koşuda soru başına ortalama süre yaklaşık 26 saniyedir; oybirliği olan sorular arayüzde "
     "15–30 saniyede, aktarılan sorular ise ek olarak 2–5 dakikada cevaplanmaktadır."
@@ -756,8 +765,8 @@ bullets(
         "alarm oranı %1.4'te kalmıştır.",
         "Fotoğraflı sorular yerel bir görsel modelle çözülebilmektedir. 2025 ve 2026 YKS'nin 159 "
         "matematik sorusunda doğruluk %89.3, yalnız şekilli sorularda %76.6'dır.",
-        "Akıllı Çözücü (v3) sonuçları tek bir 16 GB ekran kartıyla elde edilmiştir. Bütün "
-        "aşamalarda ücretli servis kullanılmamış, deneyler önceden dondurulan protokollerle "
+        "Akıllı Çözücü (v3) sonuçları tek bir 16 GB ekran kartıyla elde edilmiştir. Soru "
+        "çözümünde ücretli servis kullanılmamış, deneyler önceden dondurulan protokollerle "
         "yürütülmüştür; sonuçlar kayıtlı dosyalardan yeniden üretilebilir.",
     ]
 )
@@ -1012,7 +1021,29 @@ class Writer:
         self.par("Tez Metni_1.5 Satır")
 
 
-def build():
+def fill_cv(doc, cv, table_proto):
+    kisisel, egitim, isler = doc.tables[-3:]
+    for row in kisisel.rows:
+        for label, value in cv["kisisel"].items():
+            if value and row.cells[0].text.startswith(label):
+                row.cells[0].paragraphs[0].add_run(f"   {value}").bold = False
+    for row in egitim.rows[1:]:
+        for label, values in cv["egitim"].items():
+            if row.cells[0].text.startswith(label):
+                for cell, value in zip(row.cells[1:], values, strict=True):
+                    cell.paragraphs[0].add_run(value)
+    for row, values in zip(isler.rows[1:], cv["is"], strict=True):
+        for cell, value in zip(row.cells, values, strict=True):
+            cell.paragraphs[0].add_run(value)
+    for heading, lines in cv["bolumler"].items():
+        el = [p for p in doc.element.body.iter(qn("w:p")) if para_text(p).strip() == heading][-1]
+        nxt = el.getnext()
+        w = Writer(doc, nxt, table_proto)
+        for line in lines:
+            w.par("Tez Metni_1.0 Satır", line if len(lines) == 1 else f"– {line}", indent=Cm(0))
+
+
+def build(output: Path = OUTPUT, cv: dict | None = None):
     doc = Document(str(TEMPLATE))
     body = doc.element.body
     children = list(body.iterchildren())
@@ -1150,6 +1181,8 @@ def build():
     t = doc.tables[-3]
     t.cell(0, 1).paragraphs[0].add_run(OGRENCI)
     t.cell(1, 1).paragraphs[0].add_run("T.C.")
+    if cv:
+        fill_cv(doc, cv, table_proto)
 
     # Şablonun sarı vurgusu yalnız doldurulmamış yer tutucularda kalır
     for par in body.iter(qn("w:p")):
@@ -1166,8 +1199,8 @@ def build():
     doc.core_properties.last_modified_by = OGRENCI
     doc.core_properties.title = BASLIK.title()
     doc.core_properties.comments = ""
-    doc.save(str(OUTPUT))
-    print("Yazıldı:", OUTPUT.relative_to(ROOT))
+    doc.save(str(output))
+    print("Yazıldı:", output)
 
 
 def _page_break_run():
@@ -1179,4 +1212,13 @@ def _page_break_run():
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--ozgecmis", type=Path)
+    parser.add_argument("--cikti", type=Path, default=OUTPUT)
+    args = parser.parse_args()
+    if args.ozgecmis and args.cikti.resolve().is_relative_to(ROOT):
+        parser.error("Özgeçmişli rapor depo içine yazılmaz; --cikti ile başka klasör verin.")
+    build(
+        args.cikti,
+        json.loads(args.ozgecmis.read_text(encoding="utf-8")) if args.ozgecmis else None,
+    )

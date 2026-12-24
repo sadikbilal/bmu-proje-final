@@ -293,7 +293,8 @@ def photo_pool_image(question_id: str):
     path = image_path(question_id)
     if path is None:
         raise HTTPException(404, {"code": "photo_not_found", "message": "Soru görseli yok."})
-    return FileResponse(path, media_type="image/png")
+    headers = {"Cache-Control": "private, max-age=86400"}
+    return FileResponse(path, media_type="image/png", headers=headers)
 
 
 @router.post("/photo/read", response_model=PhotoReadResponse, tags=["Fotoğraf"])

@@ -250,3 +250,5 @@ dialog[open] { animation: gir .28s both; } .ana { box-shadow: 0 0 0 0 var(--c1);
 .sonuc-deger { font-size: 24px; font-weight: 550; margin-top: 14px; overflow-wrap: anywhere; }
 @media (max-width: 860px) { .kutu.fotolu { grid-template-columns: minmax(0, 1fr); } .foto { width: auto; } .fotolu #soru { max-height: 150px; margin-top: 12px; } .bekliyor .fotolu #soru { display: none; } }
 @media (min-width: 900px) { #coz #yontem { width: 176px; } #coz .anahtar input { width: 158px; } }
+/* Sayfa geçişi sürerken tıklamalar engellenmesin. */
+::view-transition { pointer-events: none; }
