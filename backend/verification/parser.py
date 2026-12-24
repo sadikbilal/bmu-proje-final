@@ -51,6 +51,9 @@ def normalize_source(text: str) -> str:
     source = re.sub(r"√\s*\(([^)]+)\)", r"sqrt(\1)", source)
     source = re.sub(r"√\s*([0-9a-zA-Z]+)", r"sqrt(\1)", source)
 
+    # Örtük çarpma (köklerle): 2√2 -> 2*sqrt(2), 2sqrt(3) -> 2*sqrt(3)
+    source = re.sub(r"(\d|\))\s*(sqrt|cbrt)\(", r"\1*\2(", source)
+
     # Virgüllü ondalıklar: 15,6 -> 15.6, 15{,}6 -> 15.6
     source = re.sub(r"(\d+)\{,\}(\d+)", r"\1.\2", source)
     source = re.sub(r"(\d+),(\d+)", r"\1.\2", source)

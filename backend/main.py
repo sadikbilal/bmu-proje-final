@@ -12,6 +12,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from starlette.responses import JSONResponse, RedirectResponse
 
 from backend.database import make_engine
+from backend.live import LiveMiddleware
 from backend.routes import router
 
 
@@ -22,6 +23,15 @@ class HealthResponse(BaseModel):
 def health() -> HealthResponse:
     """API'nin çalıştığını bildirir; veritabanı veya model bağlantısını kontrol etmez."""
     return HealthResponse()
+
+
+class WebFiles(StaticFiles):
+    """Tarayıcı her açılışta sürümü sorar; güncellenen arayüzün eski kopyası gösterilmez."""
+
+    def file_response(self, *args, **kwargs):
+        response = super().file_response(*args, **kwargs)
+        response.headers["Cache-Control"] = "no-cache"
+        return response
 
 
 WEB_DIR = Path(__file__).resolve().parents[1] / "web"
@@ -45,8 +55,9 @@ def create_app(engine: Engine | None = None) -> FastAPI:
     )
     app.add_api_route("/health", health, response_model=HealthResponse, tags=["Sistem"])
     app.include_router(router)
+    app.add_middleware(LiveMiddleware)
     # Tek sayfalık web arayüzü; aynı kaynaktan API'yi çağırır.
-    app.mount("/app", StaticFiles(directory=WEB_DIR, html=True), name="web")
+    app.mount("/app", WebFiles(directory=WEB_DIR, html=True), name="web")
     app.add_api_route("/", lambda: RedirectResponse("/app/"), include_in_schema=False)
 
     @app.exception_handler(SQLAlchemyError)

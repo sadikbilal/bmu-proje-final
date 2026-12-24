@@ -51,6 +51,7 @@ Ek kurallar:
   | **B** | ≥ 8 GB VRAM | A + `qwen3:8b` ile tek model çözüm | ~5 GB |
   | **C** | ≥ 16 GB VRAM | A + B + Akıllı Çözücü 1. aşama (`gpt-oss:20b`) | ~13 GB |
   | **D** | ≥ 16 GB VRAM ve ≥ 48 GB RAM | Akıllı Çözücü'nün tamamı (C + `qwen3.6:35b-a3b`) | C + ~22 GB |
+  | **D+** | D ile aynı | D + fotoğraflı sorular (`qwen3.6-gorsel:35b`, isteğe bağlı) | D + ~23 GB |
 
   Proje RTX 5070 Ti 16 GB, 64 GB RAM ile düzey D'de geliştirildi ve denendi.
 
@@ -102,7 +103,7 @@ uv run --locked --env-file .env python -m scripts.transfer_experiment import exp
 
 **Kontrol:**
 
-- Testlerin sonuç satırında `failed` yok; denenen makinede `345 passed, 33 skipped` çıktı
+- Testlerin sonuç satırında `failed` yok; denenen makinede `397 passed, 33 skipped` çıktı
   (`skipped` olağandır: veritabanı testleri ayrıca etkinleştirilir).
 - `seed_questions` çıktısında `meb-yks: 996 soru PostgreSQL'de hazır.` satırı var.
 - Son komut `14940 deneme okundu, 14940 eklendi` yazıyor (ikinci çalıştırmada
@@ -132,8 +133,19 @@ Akıllı Çözücü modelleri `gpt-oss:latest` ve `qwen3.6:35b-a3b` adlarıyla �
 satırları bu yüzden gereklidir. Düzey C'de ikinci aşama modeli yoksa sistem birinci aşamanın
 çoğunluk cevabını "güven: düşük" olarak döndürür.
 
-`.env` içindeki model listesi, arayüzde gösterilen model düğmelerini belirler. Kurulu
-modellerle aynı olmalıdır, örneğin düzey C için:
+**Fotoğraflı sorular (düzey D+, isteğe bağlı).** Görsel model, güçlü modelin dosyası ile aynı
+modelin görme parçasından (`mmproj-F16.gguf`, ~0,9 GB) oluşturulur. İki dosyayı
+<https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF> adresinden `scripts/ollama/` klasörüne
+indirin (`Qwen3.6-35B-A3B-UD-Q4_K_M.gguf` ve `mmproj-F16.gguf`), sonra:
+
+```powershell
+cd scripts/ollama
+ollama create qwen3.6-gorsel:35b -f qwen3.6-gorsel.Modelfile
+cd ../..
+```
+
+`.env` içindeki model listesi, **Küçük modellerle kıyasla** seçildiğinde gösterilen modelleri
+belirler. Kurulu modellerle aynı olmalıdır, örneğin düzey C için:
 
 ```
 BMU_OLLAMA_MODELS=gpt-oss:latest,qwen3:8b
@@ -151,7 +163,7 @@ Açılacak adresler:
 
 | Adres | İlk ekranda görülen |
 |---|---|
-| <http://127.0.0.1:8001/app/> | "Matematik Çözüm Laboratuvarı": solda veri kümesi ve soru listesi, sağda soru metni, model düğmeleri, **⚡ Akıllı Çözücü (v3)** ve **Çöz ve Doğrula** düğmeleri |
+| <http://127.0.0.1:8001/app/> | "Bir soru, üç bağımsız çözüm, tek cevap." başlığı, soru kutusu, **Fotoğraf yükle**, **Soru havuzu**, **Rastgele** ve **Çöz** düğmeleri; üstte Soru çöz, Sonuçlar, Deneyler ve Doğrulama sekmeleri |
 | <http://127.0.0.1:8001/docs> | API belgeleri (Swagger); uç noktalar tarayıcıdan denenebilir |
 
 İsteğe bağlı analiz paneli (Streamlit), üçüncü bir terminalde:
@@ -162,25 +174,24 @@ uv run --locked --env-file .env python -m streamlit run frontend/app.py --server
 
 ## 4. Yazılı kullanım kılavuzundaki örneği doğrulama
 
-- **Kılavuz** — `teslim/BMU_Kullanim_Kilavuzu.pdf`; "Senaryo 1: Hazır bir soruyu Akıllı
-  Çözücü ile çözme" ve "Senaryo 4: Kayıtlı deney sonuçlarını inceleme".
+- **Kılavuz** — `teslim/BMU_Kullanim_Kilavuzu.pdf`; "Senaryo 1: Havuzdan bir soruyu Akıllı
+  Çözücü ile çözme" ve "Senaryo 5: Kayıtlı deneyleri inceleme".
 - **Örnek girdi** — `meb-yks` kümesindeki `MEB-26T13-14` sorusu (`data/meb-yks/v1.0.0.json`):
   *Hüsnü Bey 2025'ten A yıl önceki doğum gününde "19AB yılında doğdum, BA yaşındayım."
   demiştir. Buna göre 2025 yılında Hüsnü Bey kaç yaşındadır?* Cevap anahtarı: `78`.
 - **İşlem (düzey C/D)**
   1. <http://127.0.0.1:8001/app/> adresini açın.
-  2. Sol üstteki **Veri kümesi** listesinden **MEB YKS Denemeleri (996 soru)**'nu seçin.
+  2. **Soru havuzu** düğmesine basın.
   3. Arama kutusuna `MEB-26T13-14` yazın ve listede çıkan soruya tıklayın.
-  4. **⚡ Akıllı Çözücü (v3)** düğmesine basın ve 15–60 saniye bekleyin (modelin ilk
+  4. **Çöz** düğmesine basın ve 15–60 saniye bekleyin (modelin ilk
      yüklenmesi ek 10–30 sn sürebilir).
-- **Beklenen çıktı (düzey C/D)** — Yeşil kutuda **Cevap: 78**, **Güven: yüksek · 3 çözüm
-  oybirliğiyle** ve **anahtarla doğrulandı ✓**; altında adım adım çözüm ve "Denemeler"
-  tablosunda `gpt-oss:latest` için 3 satır (her biri `success`, cevap `78`, süre ve token
-  sayısı). Model çıktısı rastgele örneklendiği için ifadeler ve süreler değişebilir; son cevap
+- **Beklenen çıktı (düzey C/D)** — Üç çözümün her birinde ve sağdaki büyük cevapta
+  **78**; altında **✓ Doğru cevap**, "Üç bağımsız çözüm aynı cevabı verdi" açıklaması, toplam
+  süre ve **Çözüm adımları**. Model çıktısı rastgele örneklendiği için ifadeler ve süreler değişebilir; son cevap
   `78` olmalıdır.
 - **İşlem ve beklenen çıktı (tüm düzeyler, düzey A dahil)**
-  1. Üstteki **Deney Sonuçları** sekmesine geçin; `#3ff0253d…` deney kartı seçili gelir
-     (`14940/14940`).
+  1. Üstteki **Deneyler** sekmesine geçin; "MEB denemeleri, 5 model, 996 soru × 3" deneyi
+     seçili gelir (14.940 deneme).
   2. Model tablosunda `qwen3:8b` doğruluğu **%31.8**, `qwen2.5:7b` **%13.6**, `gemma3:4b`
      **%12.3**, `llama3.1:8b` **%3.9**, `mistral:7b` **%0.7** görünür
      (`reports/v2_final.md` ile aynı).
@@ -232,7 +243,7 @@ proje klasörünü silin. İndirilen modeller `ollama rm <model>` ile kaldırıl
 | 8001 portu dolu | Komutta `--port 8002` kullanın ve adresleri buna göre açın. |
 | `uv trampoline failed to canonicalize script path` veya `alembic.exe` / `uvicorn.exe` engellendi | Komutu yönergedeki gibi `python -m alembic`, `python -m uvicorn` biçiminde çalıştırın. |
 | `transfer_experiment`: "bu veritabanında yok ya da farklı" | Önce `scripts.seed_questions` çalıştırın. |
-| Arayüzde model düğmeleri yok ya da çözüm "model not found" | `ollama list` kurulu adları gösteriyor mu, `.env` içindeki `BMU_OLLAMA_MODELS` bu adlarla aynı mı? `ollama cp` adımlarını kontrol edin ve API'yi yeniden başlatın. |
+| Kıyaslamada model listesi boş ya da çözüm "model not found" | `ollama list` kurulu adları gösteriyor mu, `.env` içindeki `BMU_OLLAMA_MODELS` bu adlarla aynı mı? `ollama cp` adımlarını kontrol edin ve API'yi yeniden başlatın. |
 | Akıllı Çözücü çok yavaş | Model GPU'ya sığmıyor olabilir: `ollama ps` çıktısındaki CPU/GPU oranına bakın, bir alt düzeye geçin. Düzey D'de ikinci aşama 16 GB kartta kısmen CPU'da çalışır ve 2–5 dk sürebilir. |
 
 ## Kurulum raporu (biçim)
@@ -242,8 +253,8 @@ Proje klasörü: ...
 Araçlar: uv <sürüm>, Docker <sürüm>, Ollama <sürüm veya yok>
 Testler: <geçen> geçti, <atlanan> atlandı, <hata> hata
 Veritabanı: hazır (996 meb-yks sorusu, 14940 deneme içe aktarıldı) / sorun: ...
-Donanım düzeyi: A/B/C/D (kurulan modeller: ...)
+Donanım düzeyi: A/B/C/D/D+ (kurulan modeller: ...)
 Adresler: http://127.0.0.1:8001/app/ (açıldı / açılmadı)
-Kılavuz örneği: MEB-26T13-14 → cevap ..., güven ... / Deney Sonuçları qwen3:8b %...
+Kılavuz örneği: MEB-26T13-14 → cevap ..., açıklama ... / Deneyler qwen3:8b %...
 Sorunlar ve yapılanlar: ...
 ```

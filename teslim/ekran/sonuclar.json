@@ -1,7 +1,5 @@
 {
-  "s1_answer": "78",
-  "s1_conf": "yüksek",
-  "s1_time": "56.4",
-  "s2_text": "Cevap 7/50, güven yüksek, 3 çözüm oybirliğiyle aynı, 10.9 sn, anahtarla doğrulandı ✓. Bu soruda üç çözüm uyuştuğu için güçlü modele aktarım gerekmedi; test kümesindeki soruların yaklaşık dörtte birinde üç çözüm ayrışır ve soru ikinci aşamaya aktarılır.",
-  "s3_text": "Cevap 30, güven yüksek, 3 çözüm oybirliğiyle aynı, 5.9 sn, anahtarla doğrulandı ✓."
+  "s1_text": "Üç çözüm de 78 buldu. Sonuç kartında <b>✓ Doğru cevap</b> ve \"Üç bağımsız çözüm aynı cevabı verdi\" yazar; toplam süre 32,5 saniyedir. Sağda çözüm adımları bulunur. Denetlenebilen adımların yanında \"işlem doğru\" işareti görünür.",
+  "s2_text": "Üç çözüm de 30 buldu; cevap anahtarıyla aynıdır. Toplam süre 6,8 saniyedir.",
+  "s3_text": "İki bağımsız çözüm de D şıkkını (4,8) buldu; cevap anahtarıyla aynıdır. Çözüm 30,7 saniye sürdü."
 }

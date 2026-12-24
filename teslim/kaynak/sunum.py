@@ -3,7 +3,7 @@
   uv run --locked --with python-pptx python teslim/kaynak/sunum.py
 
 Çıktı: teslim/BMU_Proje_Sunumu.pptx. Her slaytın konuşmacı notunda önerilen anlatım ve süre
-vardır (toplam ~7 dk anlatım + ~3 dk soru-cevap).
+vardır (toplam ~8 dk anlatım + ~2 dk soru-cevap).
 """
 
 import copy
@@ -55,7 +55,7 @@ SLIDES = [
             "TurkishMMLU: Türkçe değerlendirme çoğunlukla çoktan seçmeli.",
             "**Boşluk:** Açık uçlu Türkçe sorularda otomatik doğrulanan çözümler.",
         ],
-        "40 sn. Her çalışmadan tasarıma ne aldığımızı söyle: SymPy, çoklu örnekleme, "
+        "30 sn. Her çalışmadan tasarıma ne aldığımızı söyle: SymPy, çoklu örnekleme, "
         "adım doğrulayıcısı, ayrı test kümesi.",
     ),
     (
@@ -130,20 +130,38 @@ SLIDES = [
             "**Ara adım doğrulayıcısı:** hesap hatalarının %65.5'ini yakaladı; doğru "
             "çözümlerde yanlış alarm %1.4.",
             "**İnsan × model değerlendirici uyumu:** κ = 0.91 (rubrik), κ = 0.85 (hata etiketi).",
-            "**Yazılım:** 378 otomatik test; temiz kurulum prompt.md ile doğrulandı.",
+            "**Yazılım:** 430 otomatik test; temiz kurulum prompt.md ile doğrulandı.",
         ],
         "40 sn. Sistem ne zaman emin olduğunu biliyor. Sınırlılık: aynı yanlışta birleşen "
         "üç çözüm.",
     ),
     (
+        "Araştırma Sonuçları: Fotoğraflı YKS",
+        "table",
+        (
+            ["Gerçek YKS soruları", "Doğru"],
+            [
+                ["Toplam, iki yıl", "142/159 (%89.3)"],
+                ["2026 YKS", "70/79 (%88.6)"],
+                ["2025 YKS", "72/80 (%90.0)"],
+                ["Şekilsiz sorular", "93/95 (%97.9)"],
+                ["Şekilli sorular", "49/64 (%76.6)"],
+            ],
+            "Görsel model de yerelde çalışır; ortanca süre 48 sn. Sorular ÖSYM'ye aittir.",
+        ),
+        "40 sn. Soru fotoğrafı yükleniyor; şekil yoksa Akıllı Çözücü, varsa görsel model "
+        "çözüyor. Şekilli sorular en zayıf yan. Modellerin bu soruları eğitimde görmüş olma "
+        "ihtimali denetlenemedi.",
+    ),
+    (
         "Uygulama: Web Arayüzü",
         "figure",
         (
-            "teslim/ekran/03_akilli_cozucu_sonuc.png",
-            "Canlı demo: MEB-26T13-14 → Cevap 78 · güven: yüksek · anahtarla doğrulandı",
+            "teslim/ekran/04_cozucu_sonuc.png",
+            "Canlı demo: MEB-26T13-14, üç çözüm de 78 buldu, cevap anahtarıyla aynı",
         ),
-        "60 sn veya canlı demo. Soru seç, Akıllı Çözücü'ye bas, güven ve adımları göster; "
-        "Deney Sonuçları sekmesini aç.",
+        "40 sn veya canlı demo. Havuzdan soru seç, Çöz'e bas, üç çözümü ve adımları "
+        "göster; Sonuçlar sekmesini aç.",
     ),
     (
         "Sonuçlar ve Öneriler",
@@ -152,9 +170,10 @@ SLIDES = [
             "Yerel modellerle çalışan, cevabı ve adımları bağımsız denetleyen, kayıtlı ve "
             "tekrar üretilebilir bir sistem geliştirildi.",
             "996 soruluk açık uçlu Türkçe meb-yks kümesi hazırlandı.",
-            "Akıllı Çözücü anahtarsız olarak **%97.6** doğruluğa ulaştı (tek 16 GB GPU).",
+            "Akıllı Çözücü anahtarsız olarak **%97.6**, fotoğraflı YKS sorularında **%89.3** "
+            "doğruluğa ulaştı (tek 16 GB GPU).",
             "**Öneriler:** aynı yanlışta birleşen çözümler için kodla ikinci denetim; "
-            "geometri için görsel modeller; Türkçe çözüm adımları; canlı eğitim platformuna "
+            "şekilli sorularda daha güçlü görsel modeller; canlı eğitim platformuna "
             "entegrasyon.",
         ],
         "40 sn. Üç ana çıktıyı tekrar et, önerilerle bitir.",
@@ -325,7 +344,7 @@ def build():
                 para.runs[0].text = DANISMAN
                 for r in para.runs[1:]:
                     r.text = ""
-    notes(cover, "10 sn. Kendini ve projeyi tanıt. Toplam: ~7 dk anlatım + 3 dk soru.")
+    notes(cover, "10 sn. Kendini ve projeyi tanıt. Toplam: ~8 dk anlatım + 2 dk soru.")
 
     toc = clone_slide(prs, toc_src)
     set_text(find(toc, f"2/{9}"), f"2/{total}")
@@ -361,7 +380,7 @@ def build():
 
     thanks = clone_slide(prs, thanks_src)
     set_text(find(thanks, "9/9"), f"{total}/{total}")
-    notes(thanks, "Soru-cevap (~3 dk).")
+    notes(thanks, "Soru-cevap (~2 dk).")
 
     for slide in prs.slides:
         for shp in slide.shapes:

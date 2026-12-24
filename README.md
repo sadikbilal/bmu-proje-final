@@ -82,8 +82,16 @@ uv run --locked --env-file .env streamlit run frontend/app.py --server.address 1
 👉 **Tarayıcıda Açın:** [http://127.0.0.1:8501](http://127.0.0.1:8501)
 
 #### B) Web SPA Laboratuvarı (Hızlı Konsensüs & Test)
-FastAPI üzerinden doğrudan sunulan hafif HTML/Tailwind arayüzü (ek komut gerektirmez, backend açıkken çalışır):  
+FastAPI üzerinden doğrudan sunulan web arayüzü (ek komut gerektirmez, backend açıkken çalışır):  
 👉 **Tarayıcıda Açın:** [http://127.0.0.1:8001/app/](http://127.0.0.1:8001/app/) (veya doğrudan [http://127.0.0.1:8001/](http://127.0.0.1:8001/))
+
+### İsteğe Bağlı: Fotoğraflı Sorular
+Web arayüzüne soru fotoğrafı yüklemek için görsel model gerekir. İki dosyanın indirme adresi ve kurulum komutu [scripts/ollama/qwen3.6-gorsel.Modelfile](scripts/ollama/qwen3.6-gorsel.Modelfile) içindedir. Fotoğraf yalnız yerel Ollama'ya gider ve kaydedilmez. Ölçüm kuralları: [docs/PROTOCOL_PHOTO.md](docs/PROTOCOL_PHOTO.md).
+
+Soru havuzundaki fotoğraflı sorular (çıkmış YKS ve MEBİ) telif nedeniyle depoda yoktur; `data/local/ogm/soru` klasörü varsa sitede görünür, yoksa bölüm gizlenir.
+
+### İsteğe Bağlı: Laptoptan Sunum
+Modeller ve site ana bilgisayarda çalışır, laptop yalnız tarayıcıdan bağlanır. İki cihazda da aynı hesapla Tailscale açık olmalıdır. Ana bilgisayarda (Windows) `pwsh -File scripts\windows\laptop_sunum.ps1 -Ac` komutu laptopta açılacak adresi yazar; iş bitince `-Kapat` ile kapatılır.
 
 ---
 

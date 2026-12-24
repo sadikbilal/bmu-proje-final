@@ -6,6 +6,7 @@ from typing import Any
 
 import httpx
 
+from backend import live
 from backend.providers.models import ProviderRequest, ProviderResponse, TokenUsage
 from backend.providers.parsing import parse_solution
 from backend.providers.prompts import build_messages
@@ -42,6 +43,15 @@ RESPONSE_FORMATS = {
         "required": ["restatement", "steps", "final_answer"],
     },
     "math-solution-v4": {
+        "type": "object",
+        "properties": {
+            "restatement": {"type": "string"},
+            "steps": {"type": "array", "items": {"type": "string"}, "maxItems": 10},
+            "final_answer": {"type": ["string", "number"]},
+        },
+        "required": ["restatement", "steps", "final_answer"],
+    },
+    "math-solution-v5": {
         "type": "object",
         "properties": {
             "restatement": {"type": "string"},
@@ -121,14 +131,21 @@ class OllamaProvider:
         # aynı token sınırında karşılaştırma için kapatılır.
         if request.model_id.startswith(THINKING_MODELS):
             body["think"] = False
+        url, session = f"{self.base_url}/api/chat", live.current.get()
+        track = session.track(request.model_id) if session else None
         try:
-            reply = httpx.post(
-                f"{self.base_url}/api/chat", json=body, timeout=settings.timeout_seconds
-            )
+            if track is None:
+                reply = httpx.post(url, json=body, timeout=settings.timeout_seconds)
+            else:
+                with httpx.Client() as client:
+                    reply = live.stream_chat(client, url, body, settings.timeout_seconds, track)
         except httpx.TimeoutException:
             return response("timeout", error_code="provider_timeout")
         except (httpx.HTTPError, httpx.InvalidURL):
             return response("provider_error", error_code="ollama_unreachable")
+        finally:
+            if track is not None:
+                track.finish(None)
         if reply.status_code == 404:
             return response("provider_error", error_code="model_not_found")
         if reply.is_error:
@@ -160,6 +177,8 @@ class OllamaProvider:
                 thinking=thinking,
                 error_code="invalid_response_format",
             )
+        if track is not None:
+            track.finish(solution.final_answer)
         return response(
             "success", raw_response=raw, solution=solution, usage=usage, thinking=thinking
         )

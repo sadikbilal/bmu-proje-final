@@ -1,0 +1,80 @@
+{"id": "C-T2025-040", "key": "D", "read_s": 17.6, "route": "fotoğraf", "answer": "D", "level": "anlaştı", "attempts": ["D", "D"], "out_of_time": [false, false], "status": ["success", "success"], "elapsed_s": 42.1, "correct": true}
+{"id": "C-T2025-041", "key": "C", "read_s": 2.8, "route": "metin", "answer": "C", "level": "oybirliği", "attempts": ["C", "C", "C"], "elapsed_s": 13.5, "correct": true}
+{"id": "C-T2025-042", "key": "D", "read_s": 11.7, "route": "metin", "answer": "D", "level": "oybirliği", "attempts": ["D", "D", "D"], "elapsed_s": 31.6, "correct": true}
+{"id": "C-T2025-043", "key": "A", "read_s": 14.7, "route": "fotoğraf", "answer": "A", "level": "çoğunluk", "attempts": ["A", "C", "A"], "out_of_time": [true, true, true], "status": ["success", "success", "success"], "elapsed_s": 208.6, "correct": true}
+{"id": "C-T2025-044", "key": "E", "read_s": 2.2, "route": "metin", "answer": "E", "level": "oybirliği", "attempts": ["E", "E", "E"], "elapsed_s": 20.8, "correct": true}
+{"id": "C-T2025-045", "key": "C", "read_s": 11.7, "route": "metin", "answer": "C", "level": "oybirliği", "attempts": ["C", "C", "C"], "elapsed_s": 41.8, "correct": true}
+{"id": "C-T2025-059", "key": "A", "read_s": 10.6, "route": "metin", "answer": "A", "level": "oybirliği", "attempts": ["A", "A", "A"], "elapsed_s": 36.8, "correct": true}
+{"id": "C-T2025-083", "key": "E", "read_s": 15.3, "route": "fotoğraf", "answer": "E", "level": "anlaştı", "attempts": ["E", "E"], "out_of_time": [false, false], "status": ["success", "success"], "elapsed_s": 40.1, "correct": true}
+{"id": "C-T2025-084", "key": "C", "read_s": 3.5, "route": "metin", "answer": "C", "level": "oybirliği", "attempts": ["C", "C", "C"], "elapsed_s": 19.6, "correct": true}
+{"id": "C-T2025-085", "key": "B", "read_s": 12.3, "route": "metin", "answer": "B", "level": "oybirliği", "attempts": ["B", "B", "B"], "elapsed_s": 39.4, "correct": true}
+{"id": "C-T2025-086", "key": "B", "read_s": 11.9, "route": "metin", "answer": "B", "level": "oybirliği", "attempts": ["B", "B", "B"], "elapsed_s": 27.5, "correct": true}
+{"id": "C-T2025-104", "key": "B", "read_s": 12.9, "route": "metin", "answer": "B", "level": "oybirliği", "attempts": ["B", "B", "B"], "elapsed_s": 25.0, "correct": true}
+{"id": "C-T2025-105", "key": "E", "read_s": 12.2, "route": "metin", "answer": "E", "level": "güçlü model", "attempts": ["E", null, "E"], "elapsed_s": 74.2, "correct": true}
+{"id": "C-T2025-187", "key": "B", "read_s": 11.8, "route": "metin", "answer": "B", "level": "oybirliği", "attempts": ["B", "B", "B"], "elapsed_s": 39.7, "correct": true}
+{"id": "C-T2025-188", "key": "C", "read_s": 13.5, "route": "fotoğraf", "answer": "C", "level": "anlaştı", "attempts": ["C", "C"], "out_of_time": [false, false], "status": ["success", "success"], "elapsed_s": 51.2, "correct": true}
+{"id": "C-T2025-189", "key": "B", "read_s": 2.8, "route": "metin", "answer": "B", "level": "oybirliği", "attempts": ["B", "B", "B"], "elapsed_s": 32.1, "correct": true}
+{"id": "C-T2025-190", "key": "E", "read_s": 12.8, "route": "fotoğraf", "answer": "E", "level": "anlaştı", "attempts": ["E", "E"], "out_of_time": [false, false], "status": ["success", "success"], "elapsed_s": 54.1, "correct": true}
+{"id": "C-T2025-191", "key": "A", "read_s": 3.9, "route": "fotoğraf", "answer": "A", "level": "anlaştı", "attempts": ["A", "A"], "out_of_time": [false, false], "status": ["success", "success"], "elapsed_s": 40.5, "correct": true}
+{"id": "C-T2025-192", "key": "D", "read_s": 4.6, "route": "fotoğraf", "answer": "D", "level": "anlaştı", "attempts": ["D", "D"], "out_of_time": [true, false], "status": ["success", "success"], "elapsed_s": 90.0, "correct": true}
+{"id": "C-T2025-193", "key": "D", "read_s": 3.3, "route": "metin", "answer": "D", "level": "güçlü model", "attempts": ["D", null], "elapsed_s": 236.3, "correct": true}
+{"id": "C-T2025-194", "key": "B", "read_s": 14.6, "route": "fotoğraf", "answer": "B", "level": "anlaştı", "attempts": ["B", "B"], "out_of_time": [false, false], "status": ["success", "success"], "elapsed_s": 118.6, "correct": true}
+{"id": "C-T2025-195", "key": "B", "read_s": 6.4, "route": "fotoğraf", "answer": "C", "level": "anlaştı", "attempts": ["C", "C"], "out_of_time": [true, true], "status": ["success", "success"], "elapsed_s": 114.8, "correct": false}
+{"id": "C-T2025-196", "key": "A", "read_s": 5.0, "route": "fotoğraf", "answer": "D", "level": "çoğunluk", "attempts": ["D", "A", "D"], "out_of_time": [true, true, true], "status": ["success", "success", "success"], "elapsed_s": 186.7, "correct": false}
+{"id": "C-T2025-212", "key": "A", "read_s": 3.2, "route": "metin", "answer": "A", "level": "oybirliği", "attempts": ["A", "A", "A"], "elapsed_s": 18.9, "correct": true}
+{"id": "C-T2025-221", "key": "E", "read_s": 12.0, "route": "metin", "answer": "E", "level": "oybirliği", "attempts": ["E", "E", "E"], "elapsed_s": 29.9, "correct": true}
+{"id": "C-T2025-230", "key": "C", "read_s": 11.7, "route": "metin", "answer": "C", "level": "oybirliği", "attempts": ["C", "C", "C"], "elapsed_s": 35.8, "correct": true}
+{"id": "C-T2025-239", "key": "B", "read_s": 11.5, "route": "metin", "answer": "B", "level": "oybirliği", "attempts": ["B", "B", "B"], "elapsed_s": 22.5, "correct": true}
+{"id": "C-T2025-250", "key": "C", "read_s": 14.6, "route": "fotoğraf", "answer": "C", "level": "çoğunluk", "attempts": ["C", "D", "C"], "out_of_time": [true, true, true], "status": ["success", "success", "success"], "elapsed_s": 190.6, "correct": true}
+{"id": "C-T2025-268", "key": "E", "read_s": 3.3, "route": "metin", "answer": "E", "level": "oybirliği", "attempts": ["E", "E", "E"], "elapsed_s": 48.3, "correct": true}
+{"id": "C-T2025-269", "key": "D", "read_s": 13.6, "route": "fotoğraf", "answer": "D", "level": "çoğunluk", "attempts": ["B", "D", "D"], "out_of_time": [true, false, false], "status": ["success", "success", "success"], "elapsed_s": 139.4, "correct": true}
+{"id": "C-T2025-284", "key": "D", "read_s": 5.1, "route": "fotoğraf", "answer": "D", "level": "anlaştı", "attempts": ["D", "D"], "out_of_time": [true, true], "status": ["success", "success"], "elapsed_s": 112.2, "correct": true}
+{"id": "C-T2025-285", "key": "D", "read_s": 1.8, "route": "metin", "answer": "D", "level": "güçlü model", "attempts": ["D", "D", null], "elapsed_s": 58.0, "correct": true}
+{"id": "C-T2025-286", "key": "E", "read_s": 15.0, "route": "fotoğraf", "answer": "A", "level": "ayrıştı", "attempts": ["A", "D", "C"], "out_of_time": [true, true, true], "status": ["success", "success", "success"], "elapsed_s": 179.9, "correct": false}
+{"id": "C-T2025-297", "key": "A", "read_s": 5.0, "route": "fotoğraf", "answer": "A", "level": "ayrıştı", "attempts": ["E", "A", "D"], "out_of_time": [true, false, true], "status": ["success", "success", "success"], "elapsed_s": 166.1, "correct": true}
+{"id": "C-T2025-307", "key": "D", "read_s": 4.9, "route": "fotoğraf", "answer": "D", "level": "anlaştı", "attempts": ["D", "D"], "out_of_time": [true, false], "status": ["success", "success"], "elapsed_s": 95.0, "correct": true}
+{"id": "C-T2025-320", "key": "C", "read_s": 5.8, "route": "fotoğraf", "answer": "C", "level": "anlaştı", "attempts": ["C", "C"], "out_of_time": [true, true], "status": ["success", "success"], "elapsed_s": 107.8, "correct": true}
+{"id": "C-T2025-338", "key": "E", "read_s": 13.5, "route": "fotoğraf", "answer": "E", "level": "çoğunluk", "attempts": ["E", "D", "E"], "out_of_time": [true, true, true], "status": ["success", "success", "success"], "elapsed_s": 186.0, "correct": true}
+{"id": "C-T2025-339", "key": "B", "read_s": 6.5, "route": "fotoğraf", "answer": "C", "level": "anlaştı", "attempts": ["C", "C"], "out_of_time": [true, true], "status": ["success", "success"], "elapsed_s": 108.9, "correct": false}
+{"id": "C-T2025-356", "key": "D", "read_s": 5.3, "route": "fotoğraf", "answer": "C", "level": "anlaştı", "attempts": ["C", "C"], "out_of_time": [true, true], "status": ["success", "success"], "elapsed_s": 108.7, "correct": false}
+{"id": "C-T2025-357", "key": "B", "read_s": 2.1, "route": "metin", "answer": "B", "level": "güçlü model", "attempts": ["B", "B", null], "elapsed_s": 122.4, "correct": true}
+{"id": "C-A2025-032", "key": "C", "read_s": 13.1, "route": "fotoğraf", "answer": "C", "level": "anlaştı", "attempts": ["C", "C"], "out_of_time": [false, false], "status": ["success", "success"], "elapsed_s": 92.8, "correct": true}
+{"id": "C-A2025-033", "key": "E", "read_s": 1.8, "route": "metin", "answer": "E", "level": "oybirliği", "attempts": ["E", "E", "E"], "elapsed_s": 19.7, "correct": true}
+{"id": "C-A2025-034", "key": "E", "read_s": 11.5, "route": "fotoğraf", "answer": "E", "level": "anlaştı", "attempts": ["E", "E"], "out_of_time": [false, false], "status": ["success", "success"], "elapsed_s": 51.5, "correct": true}
+{"id": "C-A2025-035", "key": "C", "read_s": 2.6, "route": "metin", "answer": "C", "level": "oybirliği", "attempts": ["C", "C", "C"], "elapsed_s": 23.8, "correct": true}
+{"id": "C-A2025-036", "key": "A", "read_s": 10.6, "route": "metin", "answer": "A", "level": "güçlü model", "attempts": ["A", "A", null], "elapsed_s": 115.7, "correct": true}
+{"id": "C-A2025-037", "key": "D", "read_s": 11.2, "route": "metin", "answer": "D", "level": "oybirliği", "attempts": ["D", "D", "D"], "elapsed_s": 40.0, "correct": true}
+{"id": "C-A2025-050", "key": "D", "read_s": 11.1, "route": "metin", "answer": "D", "level": "güçlü model", "attempts": ["D", "none"], "elapsed_s": 112.4, "correct": true}
+{"id": "C-A2025-060", "key": "D", "read_s": 11.5, "route": "metin", "answer": "D", "level": "oybirliği", "attempts": ["D", "D", "D"], "elapsed_s": 82.7, "correct": true}
+{"id": "C-A2025-069", "key": "B", "read_s": 11.4, "route": "metin", "answer": "B", "level": "oybirliği", "attempts": ["B", "B", "B"], "elapsed_s": 25.9, "correct": true}
+{"id": "C-A2025-077", "key": "D", "read_s": 13.8, "route": "fotoğraf", "answer": "D", "level": "anlaştı", "attempts": ["D", "D"], "out_of_time": [true, true], "status": ["success", "success"], "elapsed_s": 121.2, "correct": true}
+{"id": "C-A2025-096", "key": "B", "read_s": 2.5, "route": "metin", "answer": "E", "level": "güçlü model", "attempts": ["C", "E"], "elapsed_s": 169.3, "correct": false}
+{"id": "C-A2025-111", "key": "C", "read_s": 11.2, "route": "metin", "answer": "C", "level": "oybirliği", "attempts": ["C", "C", "C"], "elapsed_s": 28.8, "correct": true}
+{"id": "C-A2025-121", "key": "A", "read_s": 11.3, "route": "metin", "answer": "A", "level": "oybirliği", "attempts": ["A", "A", "A"], "elapsed_s": 27.8, "correct": true}
+{"id": "C-A2025-129", "key": "E", "read_s": 10.8, "route": "metin", "answer": "E", "level": "oybirliği", "attempts": ["E", "E", "E"], "elapsed_s": 38.3, "correct": true}
+{"id": "C-A2025-138", "key": "B", "read_s": 12.8, "route": "metin", "answer": "B", "level": "oybirliği", "attempts": ["B", "B", "B"], "elapsed_s": 28.2, "correct": true}
+{"id": "C-A2025-151", "key": "D", "read_s": 11.1, "route": "metin", "answer": "D", "level": "oybirliği", "attempts": ["D", "D", "D"], "elapsed_s": 33.2, "correct": true}
+{"id": "C-A2025-152", "key": "E", "read_s": 13.7, "route": "fotoğraf", "answer": "E", "level": "anlaştı", "attempts": ["E", "E"], "out_of_time": [false, false], "status": ["success", "success"], "elapsed_s": 77.1, "correct": true}
+{"id": "C-A2025-154", "key": "E", "read_s": 2.6, "route": "metin", "answer": "E", "level": "oybirliği", "attempts": ["E", "E", "E"], "elapsed_s": 18.6, "correct": true}
+{"id": "C-A2025-167", "key": "B", "read_s": 10.8, "route": "metin", "answer": "B", "level": "oybirliği", "attempts": ["B", "B", "B"], "elapsed_s": 23.7, "correct": true}
+{"id": "C-A2025-168", "key": "A", "read_s": 10.9, "route": "metin", "answer": "A", "level": "oybirliği", "attempts": ["A", "A", "A"], "elapsed_s": 25.9, "correct": true}
+{"id": "C-A2025-195", "key": "C", "read_s": 10.8, "route": "metin", "answer": "C", "level": "oybirliği", "attempts": ["C", "C", "C"], "elapsed_s": 28.3, "correct": true}
+{"id": "C-A2025-196", "key": "E", "read_s": 12.1, "route": "metin", "answer": "E", "level": "güçlü model", "attempts": ["E", null, "E"], "elapsed_s": 143.1, "correct": true}
+{"id": "C-A2025-208", "key": "C", "read_s": 11.2, "route": "metin", "answer": "C", "level": "oybirliği", "attempts": ["C", "C", "C"], "elapsed_s": 32.2, "correct": true}
+{"id": "C-A2025-220", "key": "C", "read_s": 11.4, "route": "metin", "answer": "C", "level": "oybirliği", "attempts": ["C", "C", "C"], "elapsed_s": 30.6, "correct": true}
+{"id": "C-A2025-221", "key": "B", "read_s": 11.2, "route": "metin", "answer": "B", "level": "oybirliği", "attempts": ["B", "B", "B"], "elapsed_s": 23.9, "correct": true}
+{"id": "C-A2025-242", "key": "B", "read_s": 11.0, "route": "metin", "answer": "B", "level": "oybirliği", "attempts": ["B", "B", "B"], "elapsed_s": 34.2, "correct": true}
+{"id": "C-A2025-243", "key": "C", "read_s": 11.8, "route": "metin", "answer": "C", "level": "oybirliği", "attempts": ["C", "C", "C"], "elapsed_s": 26.3, "correct": true}
+{"id": "C-A2025-244", "key": "A", "read_s": 13.6, "route": "fotoğraf", "answer": "A", "level": "anlaştı", "attempts": ["A", "A"], "out_of_time": [false, false], "status": ["success", "success"], "elapsed_s": 91.3, "correct": true}
+{"id": "C-A2025-266", "key": "A", "read_s": 1.9, "route": "metin", "answer": "A", "level": "oybirliği", "attempts": ["A", "A", "A"], "elapsed_s": 17.3, "correct": true}
+{"id": "C-A2025-267", "key": "D", "read_s": 11.5, "route": "metin", "answer": "D", "level": "oybirliği", "attempts": ["D", "D", "D"], "elapsed_s": 26.8, "correct": true}
+{"id": "C-A2025-268", "key": "B", "read_s": 14.6, "route": "fotoğraf", "answer": "B", "level": "anlaştı", "attempts": ["B", "B"], "out_of_time": [false, true], "status": ["success", "success"], "elapsed_s": 107.1, "correct": true}
+{"id": "C-A2025-285", "key": "D", "read_s": 5.4, "route": "fotoğraf", "answer": "D", "level": "anlaştı", "attempts": ["D", "D"], "out_of_time": [true, true], "status": ["success", "success"], "elapsed_s": 105.8, "correct": true}
+{"id": "C-A2025-299", "key": "B", "read_s": 5.8, "route": "fotoğraf", "answer": "A", "level": "ayrıştı", "attempts": ["A", "B", "D"], "out_of_time": [true, true, true], "status": ["success", "success", "success"], "elapsed_s": 172.3, "correct": false}
+{"id": "C-A2025-300", "key": "B", "read_s": 4.9, "route": "fotoğraf", "answer": "C", "level": "çoğunluk", "attempts": ["C", "A", "C"], "out_of_time": [true, true, true], "status": ["success", "success", "success"], "elapsed_s": 175.8, "correct": false}
+{"id": "C-A2025-318", "key": "C", "read_s": 3.9, "route": "fotoğraf", "answer": "C", "level": "anlaştı", "attempts": ["C", "C"], "out_of_time": [false, false], "status": ["success", "success"], "elapsed_s": 41.9, "correct": true}
+{"id": "C-A2025-319", "key": "A", "read_s": 2.1, "route": "metin", "answer": "A", "level": "oybirliği", "attempts": ["A", "A", "A"], "elapsed_s": 30.3, "correct": true}
+{"id": "C-A2025-328", "key": "B", "read_s": 17.5, "route": "metin", "answer": "B", "level": "oybirliği", "attempts": ["B", "B", "B"], "elapsed_s": 47.9, "correct": true}
+{"id": "C-A2025-329", "key": "E", "read_s": 11.8, "route": "fotoğraf", "answer": "E", "level": "anlaştı", "attempts": ["E", "E"], "out_of_time": [true, true], "status": ["success", "success"], "elapsed_s": 122.8, "correct": true}
+{"id": "C-A2025-338", "key": "D", "read_s": 2.5, "route": "metin", "answer": "D", "level": "oybirliği", "attempts": ["D", "D", "D"], "elapsed_s": 20.5, "correct": true}
+{"id": "C-A2025-348", "key": "D", "read_s": 12.6, "route": "fotoğraf", "answer": "D", "level": "anlaştı", "attempts": ["D", "D"], "out_of_time": [false, false], "status": ["success", "success"], "elapsed_s": 64.4, "correct": true}

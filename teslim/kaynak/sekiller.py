@@ -105,7 +105,7 @@ def architecture() -> None:
         1.6,
         2.6,
         2.4,
-        "FastAPI arka uç\n\n/solve, /solve_v3\n/group, /experiments\n/questions, /analysis",
+        "FastAPI arka uç\n\n/solve_v3, /photo/solve\n/solve, /group\n/experiments, /questions",
         fc="#e8f1fc",
         bold=False,
     )
@@ -115,7 +115,7 @@ def architecture() -> None:
         3.9,
         2.8,
         1.0,
-        "Ollama (yerel LLM)\ngpt-oss:20b, qwen3.6:35b-a3b,\nqwen3:8b …",
+        "Ollama (yerel LLM)\ngpt-oss:20b, qwen3.6:35b-a3b,\nqwen3.6-gorsel, qwen3:8b …",
         size=8,
     )
     box(

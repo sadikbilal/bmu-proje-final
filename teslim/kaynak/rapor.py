@@ -47,6 +47,8 @@ OZET = (
     "sorusunda kademeli sistem %97.6 (287/294; %95 güven aralığı 95.9–99.3) doğruluğa ulaşmış, "
     "aynı sorularda en iyi v2 modelini 66.0 puan geçmiştir. Ara adım doğrulayıcısı hesap "
     "hatalarının %65.5'ini yakalamış, doğru çözümlerde yanlış alarm oranı %1.4'te kalmıştır. "
+    "Sistem fotoğraflı soruları da yerel bir görsel modelle çözebilmekte, 2025 ve 2026 YKS'nin 159 "
+    "matematik sorusunda %89.3 doğruluk vermektedir. "
     "Akıllı Çözücü (v3) sonuçları tek bir RTX 5070 Ti (16 GB) ekran kartıyla elde edilmiş, "
     "projenin hiçbir aşamasında ücretli servis kullanılmamıştır."
 )
@@ -68,7 +70,9 @@ ABSTRACT = (
     "Under a protocol frozen in advance, on 294 held-out test questions the cascade reached "
     "97.6% accuracy (287/294; 95% confidence interval 95.9–99.3), 66.0 points above the best "
     "v2 model on the same questions. The step verifier caught 65.5% of calculation errors with "
-    "a 1.4% false alarm rate on correct solutions. The Smart Solver (v3) results were "
+    "a 1.4% false alarm rate on correct solutions. The system also solves photographed questions "
+    "with a local vision model, reaching 89.3% on 159 mathematics questions from the 2025 and 2026 "
+    "university entrance exams. The Smart Solver (v3) results were "
     "obtained on a single RTX 5070 Ti (16 GB) graphics card, and no paid service was used at "
     "any stage of the project."
 )
@@ -289,8 +293,9 @@ p(
 )
 h2("3.1. Sistem Mimarisi")
 p(
-    "Sistemin genel yapısı Şekil 3.1'de verilmiştir. Kullanıcı web arayüzünden bir soru seçer ya "
-    "da kendi sorusunu yazar. FastAPI arka ucu soruyu sürümlü bir istemle (prompt) birlikte "
+    "Sistemin genel yapısı Şekil 3.1'de verilmiştir. Kullanıcı web arayüzünden bir soru seçer, "
+    "kendi sorusunu yazar ya da sorunun fotoğrafını yükler. "
+    "FastAPI arka ucu soruyu sürümlü bir istemle (prompt) birlikte "
     "Ollama üzerinde çalışan modele gönderir. Modelden adımları ve son cevabı ayrı alanlarda "
     "içeren JSON biçiminde bir yanıt istenir. Yanıt ayrıştırıldıktan sonra son cevap ve ara "
     "adımlar doğrulayıcıya verilir; deneme, ham yanıt, süre, model ve istem bilgileriyle "
@@ -310,6 +315,7 @@ table(
         ["GET /questions", "Veri kümesindeki soruları listeler"],
         ["POST /solve", "Seçilen modelle tek çözüm üretir, doğrular ve kaydeder"],
         ["POST /solve_v3", "Akıllı Çözücü (kademeli, anahtarsız karar)"],
+        ["POST /photo/read, /photo/solve", "Fotoğraftaki soruyu okur ve çözer"],
         ["POST /group", "Birden fazla cevabı eşdeğerliğe göre kümeler ve oylar"],
         ["GET /experiments/{id}/summary", "Toplu deneyin özetini, konu ve zorluk kırılımını verir"],
         ["GET /experiments/{id}/analysis", "Bootstrap güven aralıkları ve model farkları"],
@@ -326,7 +332,7 @@ table(
         ["Doğrulama", "SymPy", "Kesin rasyonel ve sembolik eşdeğerlik denetimi"],
         ["Veritabanı", "PostgreSQL 17, SQLAlchemy, Alembic", "Kalıcı kayıt ve şema göçleri"],
         ["Model sunucusu", "Ollama", "Açık kaynak modelleri yerel GPU'da çalıştırma"],
-        ["Arayüz", "HTML, JavaScript, Tailwind CSS; Streamlit", "Web arayüzü ve analiz paneli"],
+        ["Arayüz", "HTML, CSS, JavaScript, KaTeX; Streamlit", "Web arayüzü ve analiz paneli"],
         ["Kalite", "pytest, Ruff, GitHub Actions", "Birim/entegrasyon testi, biçim, sürekli test"],
         ["Altyapı", "Docker Compose", "Veritabanının tek komutla kurulması"],
     ],
@@ -342,7 +348,8 @@ p(
     "açık uçlu hâle getirilmiştir. Cevabı şıklara bağlı olan sorular tek bir kesin değer "
     "isteyecek biçimde yeniden yazılmış, geometri sorularındaki şekiller metne çevrilmiştir. "
     "Soruların tamamı tek tek incelenip onaylanmıştır. ÖSYM sorularının telif durumu nedeniyle "
-    "kümeye alınmamıştır."
+    "kümeye alınmamış, yalnız Bölüm 3.7'deki ölçümde yerel olarak kullanılmış ve "
+    "dağıtılmamıştır."
 )
 table(
     "Çizelge 3.3. Soru kümeleri",
@@ -382,6 +389,7 @@ table(
         ["mistral:7b", "7.2 milyar", "v2"],
         ["gpt-oss:20b (düşünme: orta)", "20.9 milyar (MoE)", "v3 aşama 1"],
         ["qwen3.6:35b-a3b (düşünme açık)", "34.7 milyar (MoE, 3 milyar etkin)", "v3 aşama 2"],
+        ["qwen3.6-gorsel:35b", "Aynı model ve görme parçası", "Fotoğraflı sorular"],
     ],
     [5.6, 5.4, 4.5],
 )
@@ -448,7 +456,25 @@ p(
     "çalışır ve her cevapla birlikte bir güven düzeyi bildirir. Hızlı model soruların "
     "çoğunda oybirliğine vardığı için yavaş model yalnız zor sorularda devreye girer."
 )
-h2("3.7. Deney Protokolleri ve İstatistiksel Yöntem")
+h2("3.7. Fotoğraflı Sorular")
+p(
+    "Akıllı Çözücü yalnız yazılı soruları çözer. YKS'de sorulan şekilli soruları da çözebilmek "
+    "için sisteme bir fotoğraf yolu eklenmiştir. Görsel model (qwen3.6-gorsel:35b) önce soruyu "
+    "yazıya döker: metin, şıklar ve şeklin olup olmadığı. Şekil yoksa okunan metin değişmeyen "
+    "Akıllı Çözücü ile çözülür. Şekil varsa aynı görsel model doğrudan fotoğrafa bakarak iki "
+    "bağımsız çözüm üretir; cevaplar ayrışırsa üçüncü bir çözümle oylama yapılır. Bu yolda da "
+    "karar cevap anahtarını kullanmaz."
+)
+p(
+    "Model ve karar kuralı, MEB'in MEBİ denemelerinden seçilen 24'er soruluk iki ayar bölümünde "
+    "belirlenmiş, protokol sınav soruları çözülmeden önce dondurulmuştur "
+    "(docs/PROTOCOL_PHOTO.md). Ölçümde 2026 YKS'nin 79 ve 2025 YKS'nin 80 TYT-AYT matematik "
+    "sorusu, MEB OGM Materyal'in yayımladığı kitaplardaki görselleriyle kullanılmıştır. 2026 "
+    "koşusunda görülen iki eksik (harf yerine değer yazılan cevabın şıkka çevrilmesi ve metin "
+    "yolu cevap üretemezse fotoğraf yolunun denenmesi) 2025 koşusundan önce düzeltilmiş, 2026 "
+    "sonucu değiştirilmemiştir. Bu ölçümde %95 Wilson güven aralığı verilmiştir."
+)
+h2("3.8. Deney Protokolleri ve İstatistiksel Yöntem")
 p(
     "Her deney aşamasında veri kümesi sürümü, istem sürümü, modeller ve model özetleri, "
     "sıcaklık, tekrar sayısı, çıktı sınırı ve doğrulayıcı sürümü deneyden önce bir protokol "
@@ -478,9 +504,9 @@ p(
     "kappa katsayısıyla ölçülmüş (Cohen, 1960) ve Landis ve Koch (1977) ölçeğine göre "
     "yorumlanmıştır."
 )
-h2("3.8. Yazılım Testleri")
+h2("3.9. Yazılım Testleri")
 p(
-    "Proje 28 test dosyasında 378 otomatik testle denetlenmektedir. Testler veri kümesi "
+    "Proje 32 test dosyasında 430 otomatik testle denetlenmektedir. Testler veri kümesi "
     "şemasını, doğrulayıcının sınır durumlarını (eşdeğer kesir, işaret, tolerans sınırı, tanım "
     "kümesi, desteklenmeyen ve kaynak tüketen ifadeler, süre aşımı), sağlayıcı sözleşmesini, "
     "yanıt ayrıştırıcısını, oylamayı, Akıllı Çözücü'nün karar kurallarını, API hata "
@@ -648,20 +674,41 @@ p(
     "uyuma karşılık gelir. Modellerin oybirliğiyle anahtardan farklı cevap verdiği 4 soru "
     "ayrıca incelenmiş ve dördünde de cevap anahtarının doğru olduğu görülmüştür."
 )
-h2("4.6. Yazılım Testleri ve Kurulum")
+h2("4.6. Fotoğraflı YKS Soruları")
 p(
-    "Teslim sürümünde PostgreSQL entegrasyon testleri dahil 378 otomatik testin tamamı "
+    "2025 ve 2026 YKS'nin 159 matematik sorusunun 142'si fotoğraftan doğru çözülmüştür (%89.3; "
+    "Çizelge 4.6). Şekilsiz sorularda doğruluk %97.9 ile yazılı sorulardaki düzeye yakındır. "
+    "Şekilli sorularda ise %76.6'ya düşmektedir; bu sorularda ilk iki çözüm aynıysa 43 cevabın "
+    "37'si, çözümler ayrıştıysa 21 cevabın 12'si doğru çıkmıştır. Web arayüzü bu nedenle "
+    "çözümlerin ayrıştığı cevaplarda elle kontrol ister. Ortanca süre 48 saniye, en uzun süre "
+    "236 saniyedir."
+)
+table(
+    "Çizelge 4.6. Fotoğraftan çözülen gerçek YKS matematik soruları",
+    ["Bölüm", "Doğru", "Doğruluk [%95 GA]"],
+    [
+        ["2026 YKS", "70/79", "%88.6 [79.7, 93.9]"],
+        ["2025 YKS", "72/80", "%90.0 [81.5, 94.8]"],
+        ["Şekilsiz sorular (iki yıl)", "93/95", "%97.9"],
+        ["Şekilli sorular (iki yıl)", "49/64", "%76.6 [64.9, 85.3]"],
+        ["Toplam", "142/159", "%89.3 [83.5, 93.2]"],
+    ],
+    [6.5, 3.5, 5.5],
+)
+h2("4.7. Yazılım Testleri ve Kurulum")
+p(
+    "Teslim sürümünde PostgreSQL entegrasyon testleri dahil 430 otomatik testin tamamı "
     "başarıyla geçmiştir. Sistem, depodaki prompt.md yönergesi izlenerek boş bir "
     "klasöre kurulup çalıştırılmış ve kullanım kılavuzundaki örnek senaryo doğrulanmıştır. "
     "Ekran kartı olmayan bir bilgisayarda soru gezgini, kayıtlı 14,940 denemenin sonuç paneli "
     "ve kalite raporu çalışır; Akıllı Çözücü için en az 16 GB ekran kartı belleği gerekir."
 )
 fig(
-    "teslim/ekran/03_akilli_cozucu_sonuc.png",
+    "teslim/ekran/04_cozucu_sonuc.png",
     "Şekil 4.3. Web arayüzünde Akıllı Çözücü ile çözülen örnek soru",
     15.0,
 )
-h2("4.7. Tartışma ve Sınırlılıklar")
+h2("4.8. Tartışma ve Sınırlılıklar")
 p(
     "Sonuçlar, küçük modellerin Türkçe YKS sorularında yetersiz kaldığını, ancak orta "
     "büyüklükteki düşünen modellerin anahtarsız bir oybirliği kuralıyla birleştirildiğinde tek "
@@ -680,7 +727,11 @@ bullets(
         "v2 ve v3 farklı donanım ve ayarlarla koşulmuştur; karşılaştırma aynı sorular üzerinde, "
         "her protokolün kendi ayarlarıyla yapılmıştır.",
         "Aşama 2 modeli 16 GB belleğe sığmadığı için kısmen işlemcide çalışır ve süre donanıma "
-        "bağlıdır. gpt-oss:20b çözüm adımlarını çoğunlukla İngilizce yazmaktadır.",
+        "bağlıdır. gpt-oss:20b adımları çoğunlukla İngilizce yazar; arayüz bunları Türkçeye "
+        "çevirir, çevirinin kalitesi ölçülmemiştir.",
+        "Modellerin 2025 ve 2026 YKS sorularını eğitimde görüp görmediği denetlenememiştir. "
+        "Fotoğraf ölçümü PDF'ten kesilmiş temiz görsellerle yapılmış, telefonla çekilmiş "
+        "fotoğraflar ölçülmemiştir.",
         "Doğrulayıcı yalnız tek bir kesin cevabı olan soruları puanlayabilir; ispat ve açık "
         "uçlu yorum soruları kapsam dışıdır.",
     ]
@@ -703,6 +754,8 @@ bullets(
         "orta güvende %96'nın üzerinde doğrulukla örtüşmektedir.",
         "Ara adım doğrulayıcısı hesap hatalarının %65.5'ini yakalamış, doğru çözümlerde yanlış "
         "alarm oranı %1.4'te kalmıştır.",
+        "Fotoğraflı sorular yerel bir görsel modelle çözülebilmektedir. 2025 ve 2026 YKS'nin 159 "
+        "matematik sorusunda doğruluk %89.3, yalnız şekilli sorularda %76.6'dır.",
         "Akıllı Çözücü (v3) sonuçları tek bir 16 GB ekran kartıyla elde edilmiştir. Bütün "
         "aşamalarda ücretli servis kullanılmamış, deneyler önceden dondurulan protokollerle "
         "yürütülmüştür; sonuçlar kayıtlı dosyalardan yeniden üretilebilir.",
@@ -714,9 +767,9 @@ bullets(
         "Üç çözümün aynı yanlış cevapta birleştiği durumları yakalamak için Akıllı Çözücü'ye ara "
         "adım doğrulayıcısı ya da kodla hesaplama (Gao ve ark., 2023) tabanlı ikinci bir denetim "
         "eklenebilir.",
-        "Doğrulayıcının bir sonraki sürümüne örtük çarpım (2√2) desteği eklenebilir.",
-        "Geometri soruları için şekli doğrudan okuyabilen görsel-dil modelleri denenebilir.",
-        "Modelin çözüm adımlarını Türkçe yazması istem ya da ince ayarla sağlanabilir.",
+        "Şekilli sorulardaki doğruluk, daha güçlü görsel modeller ya da şekli önce geometrik "
+        "ilişkilere çeviren bir ara adımla artırılabilir.",
+        "Modelin çözüm adımlarını doğrudan Türkçe yazması ince ayarla sağlanabilir.",
         "Sistem, öğrenci bilgi sistemi gibi canlı bir eğitim platformuna bağlanarak çözümler "
         "yalnız yüksek güvenle sunulup düşük güvenli sorular öğretmene yönlendirilebilir.",
         "Kirlenme etkisini ölçmek için yeni ve yayımlanmamış sorulardan oluşan bir küme ile "
@@ -803,9 +856,9 @@ EK2 = (
         ("scripts/", "Deney çalıştırma, analiz, oylama, aktarma ve rapor betikleri"),
         ("experiments/", "Ham deney kayıtları ve sonuç dosyaları"),
         ("reports/", "Deney raporları ve grafikler"),
-        ("docs/", "Protokoller (PROTOCOL, PROTOCOL_V2, PROTOCOL_V3), literatür, API"),
+        ("docs/", "Protokoller (PROTOCOL, _V2, _V3, _PHOTO), literatür, API"),
         ("migrations/", "Alembic veritabanı şema göçleri"),
-        ("tests/", "378 otomatik test"),
+        ("tests/", "430 otomatik test"),
         ("prompt.md", "Kurulum ve çalıştırma yönergesi"),
     ],
     [

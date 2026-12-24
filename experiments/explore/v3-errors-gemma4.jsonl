@@ -1,0 +1,7 @@
+{"question_id": "MEB-26A11-04", "model": "gemma4:12b", "think": true, "expected": "12", "final_answer": "15", "outcome": "incorrect", "reason": "value_mismatch", "output_tokens": 3870, "elapsed_s": 28.7}
+{"question_id": "MEB-26A11-19", "model": "gemma4:12b", "think": true, "expected": "3", "final_answer": "3", "outcome": "correct", "reason": "exact_match", "output_tokens": 6696, "elapsed_s": 44.23}
+{"question_id": "MEB-26A12-38", "model": "gemma4:12b", "think": true, "expected": "3/4", "final_answer": null, "outcome": "invalid_response", "reason": "length", "output_tokens": 8192, "elapsed_s": 79.28}
+{"question_id": "MEB-26A13-01", "model": "gemma4:12b", "think": true, "expected": "3", "final_answer": null, "outcome": "invalid_response", "reason": "length", "output_tokens": 8192, "elapsed_s": 73.13}
+{"question_id": "MEB-26T12-11", "model": "gemma4:12b", "think": true, "expected": "16", "final_answer": null, "outcome": "invalid_response", "reason": "length", "output_tokens": 8192, "elapsed_s": 45.13}
+{"question_id": "MEB-26T11-07", "model": "gemma4:12b", "think": true, "expected": "37", "final_answer": null, "outcome": "invalid_response", "reason": "length", "output_tokens": 8192, "elapsed_s": 48.55}
+{"question_id": "MEB-26T11-12", "model": "gemma4:12b", "think": true, "expected": "13", "final_answer": "10", "outcome": "incorrect", "reason": "value_mismatch", "output_tokens": 5297, "elapsed_s": 30.3}

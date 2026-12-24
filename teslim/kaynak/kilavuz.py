@@ -3,7 +3,7 @@
   uv run --locked python teslim/kaynak/kilavuz.py
 
 Çıktı: teslim/BMU_Kullanim_Kilavuzu.pdf. Ekran görüntüleri teslim/ekran/ altındadır ve
-uygulamanın gerçek çıktılarıdır (RTX 5070 Ti, 21 Aralık 2026).
+uygulamanın gerçek çıktılarıdır (RTX 5070 Ti, 24 Aralık 2026).
 """
 
 import json
@@ -83,43 +83,50 @@ Sistemi</div>
 <li>Sistem hakkında</li>
 <li>Uygulamayı açma</li>
 <li>Ana ekranın tanıtımı</li>
-<li>Senaryo 1: Hazır bir soruyu Akıllı Çözücü ile çözme</li>
-<li>Senaryo 2: Zor bir soru ve güven düzeyleri</li>
-<li>Senaryo 3: Kendi sorunuzu çözdürme</li>
-<li>Senaryo 4: Kayıtlı deney sonuçlarını inceleme</li>
-<li>Senaryo 5: Doğrulayıcı ve kalite raporu</li>
-<li>Senaryo 6: API belgeleri ve komut satırı</li>
+<li>Senaryo 1: Havuzdan bir soruyu Akıllı Çözücü ile çözme</li>
+<li>Güven düzeyleri nasıl okunur?</li>
+<li>Senaryo 2: Kendi sorunuzu yazma</li>
+<li>Senaryo 3: Fotoğraftan soru çözme</li>
+<li>Senaryo 4: Test sonuçlarını inceleme</li>
+<li>Senaryo 5: Kayıtlı deneyleri inceleme</li>
+<li>Senaryo 6: Doğrulayıcıyı deneme</li>
+<li>Senaryo 7: API belgeleri ve komut satırı</li>
 <li>Diğer özellikler</li>
 <li>Sık karşılaşılan durumlar</li>
 </ol>
 <div class="note">Kurulum adımları ayrı teslim edilen <span class="mono">prompt.md</span>
 dosyasındadır. Bu kılavuz, kurulum tamamlandıktan sonra uygulamanın nasıl kullanılacağını
 anlatır. Kılavuzdaki bütün ekran görüntüleri ve çıktılar uygulamanın gerçek çıktılarıdır
-(RTX 5070 Ti 16 GB, Windows 11, 21 Aralık 2026).</div>""",
+(RTX 5070 Ti 16 GB, Windows 11, 24 Aralık 2026). Site koyu temayla açılır; görüntüler baskıda
+okunaklı olsun diye açık temada alındı (sağ üstteki <b>Açık tema</b> düğmesi).</div>""",
         """<h1>1. Sistem hakkında</h1>
 <p>Sistem, Türkçe matematik sorularını bilgisayarda yerel olarak çalışan açık kaynak dil
 modelleriyle <b>adım adım</b> çözer ve modelin verdiği son cevabı modelden bağımsız bir
-<b>SymPy doğrulayıcısıyla</b> denetler. Soru kümesinde 996 YKS (TYT/AYT) sorusu
-bulunur; kullanıcı kendi sorusunu da yazabilir.</p>
-<p>En iyi yöntem <b>Akıllı Çözücü (v3)</b>'tür. Hızlı model (<span class="mono">gpt-oss:20b</span>)
-soruyu üç kez bağımsız çözer. Üç cevap matematiksel olarak aynıysa cevap kabul edilir; değilse
-soru daha güçlü modele (<span class="mono">qwen3.6:35b-a3b</span>) aktarılır. Bu karar cevap
-anahtarını kullanmaz; bu yüzden cevabı bilinmeyen sorularda da çalışır ve her cevapla birlikte
-bir <b>güven düzeyi</b> bildirir. Ayrı test kümesinde (294 soru) doğruluğu %97.6'dır.</p>
+<b>SymPy doğrulayıcısıyla</b> denetler. Soru yazılabilir, fotoğrafı yüklenebilir ya da içinde
+996 MEB deneme sorusu bulunan havuzdan seçilebilir.</p>
+<p>Yazılı sorular <b>Akıllı Çözücü</b> ile çözülür. Hızlı model
+(<span class="mono">gpt-oss:20b</span>) soruyu üç kez bağımsız çözer. Üç cevap matematiksel
+olarak aynıysa cevap kabul edilir; değilse soru daha güçlü modele
+(<span class="mono">qwen3.6:35b-a3b</span>) aktarılır. Bu karar cevap anahtarını kullanmaz; bu
+yüzden cevabı bilinmeyen sorularda da çalışır ve her cevapla birlikte bir <b>güven düzeyi</b>
+bildirir. Ayrı test kümesinde (294 soru) doğruluğu %97.6'dır.</p>
+<p>Fotoğraflı sorularda görsel model soruyu okur. Şekil yoksa okunan metin Akıllı Çözücü'ye
+gider; şekil varsa model doğrudan fotoğrafa bakarak çözer. 2025 ve 2026 YKS'nin 159 matematik
+sorusunda doğruluk %89.3'tür (şekilsiz sorularda 93/95, şekilli sorularda 49/64).</p>
 <table>
-<tr><th>Ekran</th><th>Ne için kullanılır</th></tr>
-<tr><td>Soru Çözümü</td><td>Soru seçme veya yazma, Akıllı Çözücü, tek model çözüm, çoklu model
-oylaması, ezber testi</td></tr>
-<tr><td>Deney Sonuçları</td><td>Kayıtlı toplu deneylerin (14,940 deneme) doğruluk, güven
-aralığı, konu ve oylama sonuçları</td></tr>
-<tr><td>Doğrulayıcı &amp; Kalite Raporu</td><td>Doğrulayıcının güvenilirlik ölçümleri</td></tr>
-<tr><td>API Belgesi</td><td>Uç noktaları tarayıcıdan denemek</td></tr>
+<tr><th>Sekme</th><th>Ne için kullanılır</th></tr>
+<tr><td>Soru çöz</td><td>Soru yazma, fotoğraf yükleme, havuzdan seçme ve çözme; küçük modellerle
+karşılaştırma</td></tr>
+<tr><td>Sonuçlar</td><td>Akıllı Çözücü'nün ve fotoğraflı soruların test sonuçları</td></tr>
+<tr><td>Deneyler</td><td>Kayıtlı toplu deneylerin (14,940 deneme) ayrıntıları</td></tr>
+<tr><td>Doğrulama</td><td>Doğrulayıcıyı deneme ve güvenilirlik ölçümleri</td></tr>
+<tr><td>API</td><td>Uç noktaları tarayıcıdan denemek</td></tr>
 </table>""",
         """<h1>2. Uygulamayı açma</h1>
 <ol>
 <li>Docker Desktop'ın açık olduğundan emin olun ve veritabanını başlatın:
 <pre>docker compose up -d --wait db</pre></li>
-<li>Ollama'nın çalıştığından emin olun (Akıllı Çözücü için gerekir; görev çubuğundaki Ollama
+<li>Ollama'nın çalıştığından emin olun (soru çözmek için gerekir; görev çubuğundaki Ollama
 simgesi veya <span class="mono">ollama serve</span>).</li>
 <li>Proje klasöründe API'yi başlatın ve terminali açık bırakın:
 <pre>@@RUN@@</pre></li>
@@ -128,104 +135,124 @@ simgesi veya <span class="mono">ollama serve</span>).</li>
 <div class="ok">Adres <span class="mono">http://127.0.0.1:8001/health</span> açıldığında
 <span class="mono">{"status":"ok"}</span> görünüyorsa sunucu çalışıyordur.</div>""",
         "<h1>3. Ana ekranın tanıtımı</h1>",
-        img("01_ana_ekran", "Şekil 1. Soru Çözümü ekranı"),
+        img("01_ana_ekran", "Şekil 1. Soru çöz ekranı"),
         """<ol>
-<li><b>Üst sekmeler:</b> Soru Çözümü, Deney Sonuçları, Doğrulayıcı &amp; Kalite Raporu; sağda
-API Belgesi.</li>
-<li><b>Veri kümesi (sol üst):</b> MEB YKS Denemeleri (996 soru) ana kümedir. Arama kutusuna soru
-kimliği veya metinden bir parça yazılabilir; konu ve zorluk filtreleri ile <b>Rastgele</b>
-düğmesi vardır. <b>✨ Özel Soru Yaz</b> kendi sorunuzu girmenizi sağlar.</li>
-<li><b>Konu kartları:</b> Soruları konuya göre süzer.</li>
-<li><b>Soru alanı:</b> Seçilen sorunun kimliği, konusu, zorluğu ve metni. <b>‹ Önceki /
-Sonraki ›</b> ile sorular arasında gezilir.</li>
-<li><b>Dil modelleri:</b> Kurulu modeller düğme olarak listelenir. Bir model seçiliyse tek model
-çözüm, birden fazla seçiliyse çoklu model oylaması yapılır.</li>
-<li><b>⚡ Akıllı Çözücü (v3):</b> Önerilen çözüm yöntemi; model seçimine bakmaz.</li>
-<li><b>Çöz ve Doğrula:</b> Seçili model(ler)le çözer.</li>
+<li><b>Üst menü:</b> Soru çöz, Sonuçlar, Deneyler, Doğrulama ve API; sağda animasyonu kapatma ve
+tema düğmeleri.</li>
+<li><b>Soru kutusu:</b> Soru buraya yazılır.</li>
+<li><b>Fotoğraf yükle:</b> Sorunun fotoğrafı seçilir. Fotoğraf kutuya sürüklenebilir ya da
+<b>Ctrl+V</b> ile yapıştırılabilir.</li>
+<li><b>Soru havuzu</b> ve <b>Rastgele:</b> Hazır sorulardan seçme. Havuzda 996 MEB deneme sorusu
+ve geliştirme sırasında kullanılan 244 soru vardır.</li>
+<li><b>Cevabı (varsa):</b> Doğru cevap biliniyorsa yazılır. İsteğe bağlıdır, modele
+gönderilmez; yalnız sonucu puanlamak için kullanılır.</li>
+<li><b>Çözüm yöntemi:</b> <b>Akıllı Çözücü</b> önerilen yöntemdir. <b>Küçük modellerle
+kıyasla</b> aynı soruyu seçilen küçük modellere de çözdürür.</li>
+<li><b>Çöz:</b> Çözümü başlatır. Alttaki örnek kartlarına tıklayınca örnek soru
+kutuya gelir.</li>
 </ol>""",
-        f"""<h1>4. Senaryo 1: Hazır bir soruyu Akıllı Çözücü ile çözme</h1>
+        f"""<h1>4. Senaryo 1: Havuzdan bir soruyu Akıllı Çözücü ile çözme</h1>
 <p><b>Örnek girdi:</b> <span class="mono">MEB-26T13-14</span> (Sayı problemleri, TYT):
 <i>Hüsnü Bey 2025'ten A yıl önceki doğum gününde "19AB yılında doğdum, BA yaşındayım."
 demiştir. Buna göre 2025 yılında Hüsnü Bey kaç yaşındadır?</i> Cevap anahtarı: 78.</p>
 <ol>
-<li>Veri kümesi listesinden <b>MEB YKS Denemeleri (996 soru)</b>'nu seçin.</li>
-<li>Arama kutusuna <span class="mono">MEB-26T13-14</span> yazın ve listede çıkan soruya
-tıklayın.</li>
-<li><b>⚡ Akıllı Çözücü (v3)</b> düğmesine basın. Hızlı model soruyu üç kez çözerken bekleme
-göstergesi görünür.</li>
+<li><b>Soru havuzu</b> düğmesine basın.</li>
+<li>Arama kutusuna <span class="mono">MEB-26T13-14</span> yazın ve çıkan soruya tıklayın.</li>
+<li><b>Çöz</b> düğmesine basın. Beklerken üç çözümün ilerleyişi ve modelin o anda yazdığı metin
+canlı görünür.</li>
 </ol>
-{img("02_akilli_cozucu_calisiyor", "Şekil 2. Akıllı Çözücü çalışırken")}
-{img("03_akilli_cozucu_sonuc", "Şekil 3. Akıllı Çözücü sonucu")}
-<p><b>Beklenen çıktı:</b> Yeşil kutuda <b>Cevap: {s["s1_answer"]}</b> ve
-<b>Güven: {s["s1_conf"]} · 3 çözüm oybirliğiyle aynı · {s["s1_time"]} sn · anahtarla
-doğrulandı ✓</b>. Altında modelin çözüm adımları ve <b>Denemeler</b> tablosu bulunur. Tabloda
-<span class="mono">gpt-oss:latest</span> için üç satır vardır: örnek numarası (seed), durum
-(<span class="mono">success</span>), cevap, süre ve kullanılan token sayısı.</p>
+{img("02_soru_havuzu", "Şekil 2. Soru havuzunda arama", 95)}
+{img("03_cozucu_calisiyor", "Şekil 3. Akıllı Çözücü çalışırken", 105)}
+{img("04_cozucu_sonuc", "Şekil 4. Akıllı Çözücü'nün sonucu", 150)}
+<p><b>Beklenen çıktı:</b> {s["s1_text"]}</p>
 <div class="note">Model çıktıları rastgele örneklendiği için çözüm adımlarının ifadesi ve süreler
-her çalıştırmada değişebilir; son cevap 78 olmalıdır. <span class="mono">gpt-oss</span> çözüm
-adımlarını çoğunlukla İngilizce yazar. Modelin ilk yüklenmesi 10–30 sn ek süre alabilir.</div>""",
-        f"""<h1>5. Senaryo 2: Zor bir soru ve güven düzeyleri</h1>
-<p><b>Örnek girdi:</b> <span class="mono">MEB-26T15-01</span>: <i>x ve y sıfırdan farklı iki sayı
-olmak üzere x + y = 7/10 ve 1/x + 1/y = 5 eşitlikleri verilmiştir. Buna göre x · y çarpımı
-kaçtır?</i> Aynı adımlarla soruyu açıp <b>⚡ Akıllı Çözücü (v3)</b>'ye basın.</p>
-{img("04_akilli_cozucu_zor_soru", "Şekil 4. İkinci örnek sorunun sonucu", 115)}
-<p><b>Bu çalıştırmadaki çıktı:</b> {s["s2_text"]}</p>
-<p>Akıllı Çözücü'nün bildirdiği güven düzeyleri şöyle yorumlanır:</p>
+her çalıştırmada değişebilir; son cevap 78 olmalıdır. Model İngilizce çözerse adımlar Türkçeye
+çevrilir ve bu durum ekranda belirtilir. Modelin ilk yüklenmesi 10–30 sn ek süre
+alabilir.</div>""",
+        """<h1>5. Güven düzeyleri nasıl okunur?</h1>
+<p>Sonuç kartı cevabın hangi yolla bulunduğunu ve bu yolun testte ne kadar doğru çıktığını
+yazar. Cevap anahtarı verildiyse kartın başlığı <b>Doğru cevap</b> ya da <b>Yanlış cevap</b>
+olur; verilmediyse aşağıdaki başlıklar görünür:</p>
 <table>
-<tr><th>Güven</th><th>Anlamı</th><th>Test kümesinde doğruluk</th></tr>
-<tr><td>Yüksek (yeşil)</td><td>Hızlı modelin üç bağımsız çözümü aynı cevapta birleşti.</td>
-<td>213/218 (%97.7)</td></tr>
-<tr><td>Orta (sarı)</td><td>Üç çözüm ayrıştı; güçlü model çözdü ve cevabı ilk üç çözümden biriyle
-aynı.</td><td>61/63 (%96.8)</td></tr>
-<tr><td>Düşük (kırmızı)</td><td>Güçlü modelin cevabı ilk çözümlerle uyuşmuyor ya da güçlü model
-geçerli cevap veremedi. Cevabı dikkatle kontrol edin.</td><td>13/13</td></tr>
+<tr><th>Başlık</th><th>Anlamı</th><th>Testte doğruluk</th></tr>
+<tr><td>Üç çözüm anlaştı</td><td>Hızlı modelin üç bağımsız çözümü aynı cevapta birleşti (yüksek
+güven).</td><td>213/218 (%97.7)</td></tr>
+<tr><td>Güçlü model çözdü</td><td>Üç çözüm ayrıştı, soruyu güçlü model çözdü. Cevabı ilk
+çözümlerden biriyle aynıysa güven orta, değilse düşüktür.</td>
+<td>Orta 61/63 (%96.8), düşük 13/13 (soru sayısı az)</td></tr>
+<tr><td>Kesin cevap yok</td><td>Güçlü model de geçerli cevap veremedi; cevap elle kontrol
+edilmelidir.</td><td>–</td></tr>
 </table>
-<div class="note">Aktarılan sorularda güçlü model 16 GB kartta kısmen işlemcide çalıştığı için
-çözüm 2–5 dakika sürebilir. Güçlü model kurulu değilse sistem ilk aşamanın çoğunluk cevabını
-"düşük" güvenle döndürür.</div>""",
-        f"""<h1>6. Senaryo 3: Kendi sorunuzu çözdürme</h1>
+<div class="note">Güçlü modele aktarılan sorularda çözüm 2–5 dakika sürebilir, çünkü bu model
+16 GB kartta kısmen işlemcide çalışır. Güçlü model kurulu değilse sistem ilk aşamanın çoğunluk
+cevabını düşük güvenle döndürür.</div>
+<p>Aynı soru bir saat içinde yeniden sorulursa kayıtlı sonuç gösterilir. Soruyu gerçekten yeniden
+çözdürmek için sonuç ekranındaki <b>Baştan çöz</b> düğmesine basın.</p>""",
+        f"""<h1>6. Senaryo 2: Kendi sorunuzu yazma</h1>
 <ol>
-<li>Sol üstteki <b>✨ Özel Soru Yaz</b> düğmesine basın.</li>
-<li>Soru metnini yazın. Cevabı biliyorsanız <b>cevap anahtarı</b> alanına girin; bu alan
-isteğe bağlıdır ve yalnız sonucu puanlamak için kullanılır.</li>
-<li><b>Soruyu Laboratuvara Al →</b> düğmesine, ardından <b>⚡ Akıllı Çözücü (v3)</b>'ye basın.</li>
+<li>Ana ekrandaki kutuya soruyu yazın. Başka bir soru açıksa önce <b>Yeni soru</b> düğmesine
+basın.</li>
+<li>Doğru cevabı biliyorsanız <b>Cevabı (varsa)</b> alanına yazın.</li>
+<li><b>Çöz</b> düğmesine basın.</li>
 </ol>
-{img("05_ozel_soru", "Şekil 5. Özel soru penceresi")}
-{img("06_ozel_soru_sonuc", "Şekil 6. Özel sorunun sonucu")}
 <p><b>Örnek girdi:</b> <i>Bir sınıftaki öğrencilerin 3/5'i kızdır. Erkek öğrenci sayısı 12
-olduğuna göre sınıfta kaç öğrenci vardır?</i> (anahtar: 30). <b>Bu çalıştırmadaki çıktı:</b>
-{s["s3_text"]}</p>
-<p>Cevap anahtarı boş bırakılırsa sonuç yine cevap ve güven düzeyiyle gösterilir; yalnız
-"anahtarla doğrulandı" ifadesi yer almaz. Gerçek kullanımda cevabı bilinmeyen sorular bu
-şekilde çözülür.</p>""",
-        """<h1>7. Senaryo 4: Kayıtlı deney sonuçlarını inceleme</h1>
-<p>Bu senaryo ekran kartı gerektirmez. Üst menüden <b>Deney Sonuçları</b> sekmesine geçin.
-v2 final deneyi (5 model × 996 soru × 3 tekrar = 14,940 deneme) kartı seçili gelir.</p>""",
-        img("07_deney_sonuclari", "Şekil 7. Deney Sonuçları sekmesi (üst bölüm)"),
+olduğuna göre sınıfta kaç öğrenci vardır?</i> (cevap: 30)</p>
+{img("05_kendi_sorun", "Şekil 5. Yazılan sorunun sonucu", 150)}
+<p><b>Bu çalıştırmadaki çıktı:</b> {s["s2_text"]}</p>
+<p>Cevap alanı boş bırakılırsa sonuç yine cevap ve güven düzeyiyle gösterilir; yalnız cevap
+anahtarıyla karşılaştırma yapılmaz.</p>""",
+        f"""<h1>7. Senaryo 3: Fotoğraftan soru çözme</h1>
+<p>Bu senaryo görsel modeli gerektirir (<span class="mono">prompt.md</span>, 3. bölüm). Örnek
+fotoğraf depodadır: <span class="mono">teslim/ekran/ornek_geometri.png</span>.</p>
+{img("ornek_geometri", "Şekil 6. Örnek girdi", 65)}
+<ol>
+<li><b>Fotoğraf yükle</b> düğmesine basıp dosyayı seçin. Görsel model soruyu okur; okunan metin
+kutuda görünür. Yanlış okunan yer varsa metni düzeltebilirsiniz.</li>
+<li>Doğru cevap olarak <span class="mono">D</span> yazın (isteğe bağlı).</li>
+<li><b>Çöz</b> düğmesine basın.</li>
+</ol>
+{img("06_fotograf_sonuc", "Şekil 7. Fotoğraflı sorunun sonucu", 150)}
+<p><b>Bu çalıştırmadaki çıktı:</b> {s["s3_text"]}</p>
+<p>Şekilli soruda model fotoğrafa iki kez bağımsız bakar; cevaplar ayrılırsa üçüncü bir çözüm
+yapılır. Gerçek YKS sorularında ortanca süre 48 saniye, en uzun süre 236 saniyedir.</p>
+<div class="note">Şekilli sorularda doğruluk %76.6'dır (49/64). Çözümler birbirinden ayrıldıysa
+ekranda "Elle kontrol et" uyarısı çıkar. Fotoğraf yalnız bilgisayardaki modele gönderilir ve
+kaydedilmez. Telefonla çekilmiş eğik ya da bulanık fotoğraflarda başarı ölçülmemiştir.</div>""",
+        """<h1>8. Senaryo 4: Test sonuçlarını inceleme</h1>
+<p>Bu senaryo ekran kartı gerektirmez. Üst menüden <b>Sonuçlar</b> sekmesine geçin.</p>""",
+        img("07_sonuclar", "Şekil 8. Sonuçlar sekmesi", 190),
+        """<p><b>Beklenen çıktı:</b> Akıllı Çözücü 294 test sorusunun 287'sini doğru cevaplamıştır
+(%97.6). Sayfada aynı sorularda küçük modellerle karşılaştırma, güven düzeyine göre doğruluk,
+gerçek YKS sorularının fotoğraftan çözüm sonuçları ve konu tablosu bulunur. Ayrıntılar
+<span class="mono">reports/v3_test.md</span> ve <span class="mono">docs/PROTOCOL_PHOTO.md</span>
+dosyalarındadır.</p>""",
+        """<h1>9. Senaryo 5: Kayıtlı deneyleri inceleme</h1>
+<p>Bu senaryo da ekran kartı gerektirmez. <b>Deneyler</b> sekmesinde v2 final deneyi (5 model ×
+996 soru × 3 tekrar = 14,940 deneme) seçili gelir.</p>""",
+        img("08_deneyler", "Şekil 9. Deneyler sekmesi (üst bölüm)", 185),
         """<p><b>Beklenen çıktı:</b> Model tablosunda <span class="mono">qwen3:8b</span> %31.8,
 <span class="mono">qwen2.5:7b</span> %13.6, <span class="mono">gemma3:4b</span> %12.3,
 <span class="mono">llama3.1:8b</span> %3.9, <span class="mono">mistral:7b</span> %0.7 doğruluk
-görünür. Sayfada ayrıca %95 güven aralıkları, model farkları, konu ısı haritası, oylama sonuçları
-ve tek tek denemelerin listelendiği <b>Kayıtlı Denemeler Gezgini</b> bulunur. Oylama
-(konsensüs) tablosu ilk açılışta birkaç dakika hesaplanır; sonuç sunucuda saklandığı için sonraki
-açılışlar anında yüklenir. Bir denemeye
-tıklandığında modelin ham yanıtı ve doğrulama ayrıntısı açılır. <b>CSV İndir</b> ve <b>JSON
-Özeti</b> düğmeleri sonuçları dosya olarak verir.</p>
-<p>Akıllı Çözücü'nün (v3) test sonuçları ayrıca <span class="mono">reports/v3_test.md</span>
-dosyasında ve proje raporunda yer alır.</p>""",
-        "<h1>8. Senaryo 5: Doğrulayıcı ve kalite raporu</h1>"
-        "<p><b>Doğrulayıcı &amp; Kalite Raporu</b> sekmesi doğrulayıcının ne kadar güvenilir "
-        "olduğunu gösterir: ara adım doğrulayıcısının hesap hatalarını yakalama oranı (%65.5), "
-        "doğru çözümlerde yanlış alarm oranı (%1.4), insan ile model değerlendirici arasındaki "
-        "uyum (κ = 0.91 ve 0.85) ve modellerin anahtardan farklı cevapta birleştiği soruların "
-        "denetimi. Kartlardaki soru kimliklerine tıklanınca soru Soru Çözümü ekranında açılır.</p>",
-        img("08_kalite", "Şekil 8. Doğrulayıcı ve kalite raporu"),
-        """<h1>9. Senaryo 6: API belgeleri ve komut satırı</h1>
-<p>Sağ üstteki <b>API Belgesi</b> düğmesi veya <b>http://127.0.0.1:8001/docs</b> adresi bütün uç
-noktaları listeler. Bir uç noktayı açıp <b>Try it out → Execute</b> ile tarayıcıdan
-deneyebilirsiniz; örneğin <span class="mono">GET /questions</span> soruları,
+görünür. Bir modele ya da konu karesine tıklayınca ilgili denemeler sayfanın altındaki <b>Tek tek
+denemeler</b> listesinde açılır; bir denemeye tıklayınca modelin çözümü ve doğrulama ayrıntısı
+görünür. <b>Oylamayı hesapla</b> düğmesi ilk kullanımda birkaç dakika sürebilir. <b>CSV indir</b>
+ve <b>Özeti indir (JSON)</b> düğmeleri sonuçları dosya olarak verir.</p>""",
+        """<h1>10. Senaryo 6: Doğrulayıcıyı deneme</h1>
+<p><b>Doğrulama</b> sekmesinde iki ifade yazılır ve doğrulayıcının kararı anında görülür.
+<b>Örnek girdi:</b> <span class="mono">0.5</span> ile <span class="mono">1/2</span>.
+<b>Beklenen çıktı:</b> iki ifade eşit kabul edilir. Kutunun altındaki hazır örnekler de
+denenebilir.</p>
+<p>Sayfanın devamında doğrulayıcının ne kadar güvenilir olduğu gösterilir: hesap hatalarını
+yakalama oranı (%65.5), doğru çözümlerde yanlış alarm oranı (%1.4) ve insan ile model
+değerlendirici arasındaki uyum (κ = 0.91 ve 0.85). Soru numaralarına tıklayınca soru çözücüde
+açılır.</p>""",
+        img("09_dogrulama", "Şekil 10. Doğrulama sekmesi", 170),
+        """<h1>11. Senaryo 7: API belgeleri ve komut satırı</h1>
+<p>Üst menüdeki <b>API</b> bağlantısı veya <b>http://127.0.0.1:8001/docs</b> adresi bütün uç
+noktaları listeler. Bir uç noktayı açıp <b>Try it out</b>, ardından <b>Execute</b> ile
+tarayıcıdan deneyebilirsiniz; örneğin <span class="mono">GET /questions</span> soruları listeler,
 <span class="mono">POST /solve_v3</span> Akıllı Çözücü'yü çalıştırır.</p>""",
-        img("09_api_belgeleri", "Şekil 9. API belgeleri (Swagger)"),
+        img("10_api_belgeleri", "Şekil 11. API belgeleri (Swagger)", 105),
         """<p><b>Model gerektirmeyen doğrulama demosu</b> (proje klasöründe):</p>
 <pre>uv run --locked python -m scripts.demo_provider --scenario correct</pre>
 <p>Çıktının sonundaki doğrulama bölümü:</p>
@@ -241,40 +268,42 @@ v3 kademe                    %97.6 [95.9, 99.3]
 v3 aşama 1 oylama (3)        %91.5 [88.1, 94.6]
 v3 aşama 1 tek               %86.4 [82.3, 90.1]
 ...</pre>""",
-        """<h1>10. Diğer özellikler</h1>
+        """<h1>12. Diğer özellikler</h1>
 <table>
 <tr><th>Özellik</th><th>Nasıl kullanılır</th></tr>
-<tr><td>Tek model çözüm</td><td>Bir model düğmesini seçip <b>Çöz ve Doğrula</b>'ya basın. Cevap
-anahtarla doğrulanır; ara adımlardaki eşitlikler tek tek denetlenip rozetlerle gösterilir.</td></tr>
-<tr><td>Çoklu model oylaması</td><td><b>Tümünü Seç (Konsensüs)</b> ile birden fazla model seçip
-<b>Modelle Oylat ve Doğrula</b>'ya basın. Cevaplar SymPy ile kümelenir ve adım doğruluğuna göre
-ağırlıklı oylanır.</td></tr>
-<tr><td>Öz-düzeltme</td><td><b>Hatalı Adımda Öz-Düzeltme</b> işaretliyse, adım doğrulayıcısı bir
-hesap hatası bulduğunda modelden çözümünü düzeltmesi istenir.</td></tr>
-<tr><td>Ezber testi (pertürbasyon)</td><td>Soru alanındaki <b>Ezber Testi</b> düğmesi sorudaki
-sayıları değiştirip yeni cevabı SymPy ile hesaplar ve modelin değişen soruyu da çözüp
-çözemediğini ölçer.</td></tr>
-<tr><td>Son çözülen sorular</td><td>Çözdüğünüz sorular sayfanın altında listelenir; tıklayınca
-sonuç geri yüklenir (tarayıcıda saklanır).</td></tr>
+<tr><td>Küçük modellerle kıyaslama</td><td>Çözüm yöntemini <b>Küçük modellerle kıyasla</b> yapıp
+modelleri seçin ve <b>Çöz</b>'e basın. Akıllı Çözücü ile küçük modellerin cevapları yan yana
+gösterilir, küçük modellerin cevapları ayrıca oylanır.</td></tr>
+<tr><td>Hatalı adımı düzelttirme</td><td>Kıyaslama ayarlarında <b>Hatalı adımı düzelttir</b>
+işaretliyse, ara adımda hesap hatası bulunduğunda modelden çözümünü düzeltmesi
+istenir.</td></tr>
+<tr><td>Ezber testi</td><td>Kıyaslama ayarlarındaki <b>Ezber testi</b> düğmesi sorudaki sayıları
+değiştirir, yeni cevabı SymPy ile hesaplar ve modelin değişen soruyu da çözüp çözemediğini
+ölçer. Yalnız uygun sorularda görünür.</td></tr>
+<tr><td>Son çözülenler</td><td>Çözdüğünüz sorular ana ekranda listelenir (tarayıcıda
+saklanır).</td></tr>
 <tr><td>Streamlit paneli</td><td>İsteğe bağlı analiz paneli: <span class="mono">uv run --locked
---env-file .env python -m streamlit run frontend/app.py</span> → http://127.0.0.1:8501</td></tr>
+--env-file .env python -m streamlit run frontend/app.py</span>, adres
+http://127.0.0.1:8501</td></tr>
 </table>""",
-        """<h1>11. Sık karşılaşılan durumlar</h1>
+        """<h1>13. Sık karşılaşılan durumlar</h1>
 <table>
 <tr><th>Durum</th><th>Ne yapılmalı</th></tr>
 <tr><td>Sayfada "API'ye ulaşılamadı"</td><td>API terminalinin açık olduğunu ve
 http://127.0.0.1:8001/health adresinin yanıt verdiğini kontrol edin.</td></tr>
-<tr><td>Model düğmeleri boş</td><td>Ollama çalışmıyor ya da <span class="mono">.env</span>
+<tr><td>Kıyaslamada model listesi boş</td><td>Ollama çalışmıyor ya da <span class="mono">.env</span>
 dosyasındaki <span class="mono">BMU_OLLAMA_MODELS</span> listesi kurulu modellerle aynı değil
 (<span class="mono">ollama list</span>). API'yi yeniden başlatın.</td></tr>
-<tr><td>"Akıllı Çözücü Başarısız" veya "model not found"</td>
+<tr><td>Çözüm hata veriyor ("model not found")</td>
 <td><span class="mono">gpt-oss:latest</span>
 ve <span class="mono">qwen3.6:35b-a3b</span> adlarının <span class="mono">ollama list</span>
 çıktısında olduğunu kontrol edin (prompt.md, 3. bölüm).</td></tr>
+<tr><td>Fotoğraf okunamıyor</td><td><span class="mono">qwen3.6-gorsel:35b</span> modeli kurulu
+olmalıdır (prompt.md, 3. bölüm). Soru yazılarak da çözülebilir.</td></tr>
 <tr><td>Çözüm çok yavaş</td><td>Ekran kartını kullanan başka bir uygulama (oyun, video düzenleme)
 varsa kapatın. <span class="mono">ollama ps</span> çıktısında modelin %100 GPU'da olduğunu
 kontrol edin.</td></tr>
-<tr><td>Deney Sonuçları boş</td><td>Kayıtlı deneyi içe aktarın:
+<tr><td>Deneyler sekmesi boş</td><td>Kayıtlı deneyi içe aktarın:
 <span class="mono">@@IMPORT@@</span>
 (prompt.md, 2.7).</td></tr>
 <tr><td>Kapatma</td><td>API terminalinde <b>Ctrl+C</b>, ardından

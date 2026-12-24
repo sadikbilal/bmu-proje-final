@@ -1,0 +1,12 @@
+# Fotoğraflı sorular için: v3'ün güçlü modeli ile aynı modelin görme parçası.
+# İki dosya da huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF deposundan, bu dosyanın yanına:
+#   Qwen3.6-35B-A3B-UD-Q4_K_M.gguf (22 GB) ve mmproj-F16.gguf (0,9 GB)
+# Kurulum: ollama create qwen3.6-gorsel:35b -f qwen3.6-gorsel.Modelfile
+FROM ./Qwen3.6-35B-A3B-UD-Q4_K_M.gguf
+FROM ./mmproj-F16.gguf
+TEMPLATE {{ .Prompt }}
+RENDERER qwen3.5
+PARSER qwen3.5
+PARAMETER temperature 1
+PARAMETER top_k 20
+PARAMETER top_p 0.95

@@ -3,6 +3,7 @@ from typing import Annotated, Literal
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi.responses import FileResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -15,10 +16,19 @@ from backend.api_models import (
     DatasetId,
     PerturbSolveRequest,
     PerturbSolveResponse,
+    PhotoAttemptInfo,
+    PhotoPoolQuestion,
+    PhotoReadRequest,
+    PhotoReadResponse,
+    PhotoSolveRequest,
+    PhotoSolveResponse,
     ProviderInfo,
     PublicQuestion,
     SolveCustomRequest,
     SolveRequest,
+    SubjectSolveRequest,
+    SubjectSolveResponse,
+    VisionSolveRequest,
 )
 from backend.attempts import add_attempt, solve_question
 from backend.consensus import ConsensusSummary, cached_consensus
@@ -32,6 +42,7 @@ from backend.experiments import (
     load_outcomes,
     summarize_experiment,
 )
+from backend.live import LiveInfo, snapshot
 from backend.perturbation import can_perturb, perturb_question
 from backend.providers.models import ProviderResponse
 from backend.providers.ollama import ollama_models
@@ -88,6 +99,12 @@ def list_providers():
             id="ollama", label="Yerel model (Ollama)", models=list(ollama_models()), is_mock=False
         ),
     ]
+
+
+@router.get("/live/{session_id}", response_model=LiveInfo, tags=["Çözümler"])
+def live(session_id: str):
+    """`X-Canli-Id` başlığıyla başlatılan çözümün o anki durumu; bekleme ekranı içindir."""
+    return snapshot(session_id)
 
 
 @router.post("/solve", response_model=AttemptResponse, status_code=201, tags=["Çözümler"])
@@ -178,8 +195,13 @@ def solve_v3(body: CascadeSolveRequest, session: SessionDep):
     yalnız son cevabı puanlamak için kullanılır.
     """
     from backend import cascade
+    from backend.cascade import in_english
+    from backend.live import TRANSLATION
+    from backend.live import current as live_session
+    from backend.options import text_options
     from backend.providers import question_input
     from backend.providers.models import QuestionInput
+    from backend.translation import turkish_steps
     from backend.verification import verify_answer
     from backend.verification.models import VerificationRequest
 
@@ -196,8 +218,11 @@ def solve_v3(body: CascadeSolveRequest, session: SessionDep):
         q_input = QuestionInput(
             id="CUSTOM-001", text=body.text.strip(), domain="real", assumptions=("Reel sayılar",)
         )
-    result = cascade.solve(q_input)
+    result = cascade.solve(q_input, use_cache=body.use_cache)
     shown = result.solution
+    if (session_live := live_session.get()) and shown and in_english(shown.steps):
+        session_live.track(TRANSLATION)
+    steps, translated = turkish_steps(shown.steps, shown.model) if shown else ([], False)
 
     def attempt(a: cascade.Attempt) -> CascadeAttempt:
         return CascadeAttempt(
@@ -209,23 +234,363 @@ def solve_v3(body: CascadeSolveRequest, session: SessionDep):
             output_tokens=a.output_tokens,
         )
 
+    options = text_options(q_input.text)
+    chosen = options.get(result.final_answer or "")
+    letter = expected.rstrip(").").upper() if expected else ""
+    if letter in options:
+        expected = options[letter]
     verification = (
-        verify_answer(VerificationRequest(candidate=result.final_answer, expected=expected))
+        verify_answer(
+            VerificationRequest(candidate=chosen or result.final_answer, expected=expected)
+        )
         if expected and result.final_answer
         else None
     )
+    if verification and chosen and letter in options:
+        same = result.final_answer == letter
+        verification.status = "correct" if same else "incorrect"
+        verification.reason = "option_match" if same else "option_mismatch"
+        verification.normalized_expected = f"{letter}) {expected}"
     return CascadeResponse(
         final_answer=result.final_answer,
+        choice_value=chosen,
         confidence=result.confidence,
         escalated=result.escalated,
         elapsed_s=result.elapsed_s,
         restatement=shown.restatement if shown else None,
-        steps=shown.steps if shown else [],
+        steps=steps,
+        steps_translated=translated,
         solved_by=shown.model if shown else None,
         stage1=[attempt(a) for a in result.stage1],
         stage2=attempt(result.stage2) if result.stage2 else None,
         verification=verification,
-        step_verification=verify_solution_steps(shown.steps) if shown and shown.steps else None,
+        step_verification=verify_solution_steps(steps) if steps else None,
+        cache_hit=result.cache_hit,
+    )
+
+
+def _prepared_photo(image: str) -> str:
+    from backend.photo import PhotoError, normalize_image
+
+    try:
+        return normalize_image(image)
+    except PhotoError as exc:
+        raise HTTPException(422, {"code": "bad_photo", "message": str(exc)}) from exc
+
+
+@router.get("/photo/pool", response_model=list[PhotoPoolQuestion], tags=["Fotoğraf"])
+def photo_pool_questions():
+    """Bu bilgisayardaki fotoğraflı sorular; yerel klasör yoksa boş liste döner."""
+    from backend.photo_pool import load
+
+    return load()
+
+
+@router.get("/photo/pool/{question_id}.png", response_class=FileResponse, tags=["Fotoğraf"])
+def photo_pool_image(question_id: str):
+    from backend.photo_pool import image_path
+
+    path = image_path(question_id)
+    if path is None:
+        raise HTTPException(404, {"code": "photo_not_found", "message": "Soru görseli yok."})
+    return FileResponse(path, media_type="image/png")
+
+
+@router.post("/photo/read", response_model=PhotoReadResponse, tags=["Fotoğraf"])
+def photo_read(body: PhotoReadRequest):
+    """Fotoğraftaki soruyu yazıya döker; arayüz metni kullanıcıya düzeltmesi için gösterir."""
+    from time import perf_counter
+
+    from backend.photo import PhotoError, read_photo, reader_model
+
+    image, started = _prepared_photo(body.image), perf_counter()
+    try:
+        reading = read_photo(image)
+    except PhotoError as exc:
+        raise HTTPException(502, {"code": "photo_unreadable", "message": str(exc)}) from exc
+    return PhotoReadResponse(
+        text=reading.as_text(),
+        has_figure=bool(reading.sekil.strip()),
+        model=reader_model(),
+        elapsed_s=perf_counter() - started,
+    )
+
+
+@router.post("/photo/solve", response_model=PhotoSolveResponse, tags=["Fotoğraf"])
+def photo_solve(body: PhotoSolveRequest):
+    """Fotoğraftaki (şekilli) soruyu çözer; cevaplar anahtar kullanılmadan oylanır."""
+    from backend.options import text_options
+    from backend.photo import matches_key, solve_photo
+    from backend.translation import turkish_steps
+
+    text = body.text.strip() if body.text else None
+    options = text_options(text or body.read_text or "")
+    result = solve_photo(_prepared_photo(body.image), text or None, options=options)
+    shown = result.solution
+    steps, translated = turkish_steps(shown.steps, shown.model) if shown else ([], False)
+    expected = body.expected.strip() if body.expected else None
+    return PhotoSolveResponse(
+        answer=result.answer,
+        choice=shown.choice if shown else None,
+        result=shown.result if shown else None,
+        level=result.level,
+        votes=result.votes,
+        elapsed_s=result.elapsed_s,
+        steps=steps,
+        steps_translated=translated,
+        attempts=[
+            PhotoAttemptInfo(
+                model=a.model,
+                seed=a.seed,
+                elapsed_s=a.elapsed_s,
+                status=a.status,
+                choice=a.choice,
+                result=a.result,
+                out_of_time=a.out_of_time,
+            )
+            for a in result.attempts
+        ],
+        correct=matches_key(shown, expected) if shown and expected else None,
+    )
+
+
+@router.post("/v3/warm", tags=["Çözümler"])
+def v3_warm() -> dict[str, bool]:
+    """Hızlı modeli önceden yükler; arayüz, soru seçilince çağırır."""
+    from backend import cascade
+
+    return {"ready": cascade.warm_up()}
+
+
+@router.get("/v3/status", tags=["Çözümler"])
+def v3_status():
+    """Aktif kademeli çözücü ayarları, önbellek istatistikleri ve yerel model durumu."""
+    from backend import cascade
+    from backend.providers.ollama import model_digests
+
+    config = cascade.CascadeConfig.from_env()
+    models = sorted({config.stage1.model, config.stage2.model, *ollama_models()})
+    digests = model_digests(models)
+    return {
+        "prompt": config.prompt,
+        "early_stop": config.early_stop,
+        "stage1": {
+            "model": config.stage1.model,
+            "think": config.stage1.think,
+            "samples": config.stage1.samples,
+            "num_predict": config.stage1.num_predict,
+            "num_ctx": config.stage1.num_ctx,
+            "installed": digests.get(config.stage1.model) is not None,
+        },
+        "stage2": {
+            "model": config.stage2.model,
+            "think": config.stage2.think,
+            "num_predict": config.stage2.num_predict,
+            "num_ctx": config.stage2.num_ctx,
+            "installed": digests.get(config.stage2.model) is not None,
+        },
+        "cache": cascade.cache_stats(),
+        "models": [
+            {"id": m, "installed": digests.get(m) is not None, "digest": digests.get(m)}
+            for m in models
+        ],
+    }
+
+
+@router.post("/solve_subject", response_model=SubjectSolveResponse, tags=["Çözümler"])
+def solve_subject(body: SubjectSolveRequest):
+    """Çoklu ders (Fizik, Kimya, Biyoloji, Türkçe, Tarih, Coğrafya, Genel) çözümü.
+
+    Matematik soruları için SymPy doğrulamalı `/solve_v3` ucu tercih edilmelidir.
+    """
+    from time import perf_counter
+
+    import httpx
+
+    from backend import cascade
+    from backend.providers.ollama import ollama_url, token_usage
+    from backend.providers.parsing import parse_solution
+    from backend.providers.prompts import build_subject_messages
+
+    config = cascade.CascadeConfig.from_env()
+    model_id = body.model_id or config.stage1.model
+    schema = {
+        "type": "object",
+        "properties": {
+            "restatement": {"type": "string"},
+            "steps": {"type": "array", "items": {"type": "string"}, "maxItems": 12},
+            "final_answer": {"type": ["string", "number"]},
+        },
+        "required": ["restatement", "steps", "final_answer"],
+    }
+    payload = {
+        "model": model_id,
+        "messages": build_subject_messages(body.subject, body.text.strip()),
+        "stream": False,
+        "keep_alive": "30m",
+        "format": schema,
+        "options": {
+            "temperature": body.temperature,
+            "num_predict": body.max_output_tokens,
+            "num_ctx": 8192,
+        },
+    }
+    if body.think is not None:
+        payload["think"] = body.think
+    started = perf_counter()
+    try:
+        reply = httpx.post(f"{ollama_url()}/api/chat", json=payload, timeout=300)
+        reply.raise_for_status()
+        data = reply.json()
+    except httpx.TimeoutException:
+        return SubjectSolveResponse(
+            subject=body.subject,
+            model=model_id,
+            status="timeout",
+            elapsed_s=perf_counter() - started,
+        )
+    except (httpx.HTTPError, ValueError):
+        return SubjectSolveResponse(
+            subject=body.subject,
+            model=model_id,
+            status="provider_error",
+            elapsed_s=perf_counter() - started,
+        )
+    elapsed = perf_counter() - started
+    usage = token_usage(data)
+    tokens = usage.output_tokens if usage else None
+    if data.get("done_reason") == "length":
+        return SubjectSolveResponse(
+            subject=body.subject,
+            model=model_id,
+            status="truncated",
+            elapsed_s=elapsed,
+            output_tokens=tokens,
+        )
+    try:
+        sol = parse_solution(data.get("message", {}).get("content", ""))
+    except ValueError:
+        return SubjectSolveResponse(
+            subject=body.subject,
+            model=model_id,
+            status="malformed_json",
+            elapsed_s=elapsed,
+            output_tokens=tokens,
+        )
+    return SubjectSolveResponse(
+        subject=body.subject,
+        model=model_id,
+        status="success",
+        restatement=sol.restatement,
+        steps=list(sol.steps),
+        final_answer=sol.final_answer,
+        elapsed_s=elapsed,
+        output_tokens=tokens,
+    )
+
+
+@router.post("/solve_vision", response_model=SubjectSolveResponse, tags=["Çözümler"])
+def solve_vision(body: VisionSolveRequest):
+    """Görselden (fotoğraf/şekil) yerel Vision modeliyle (varsayılan gemma4:12b) soru çözer."""
+    import os
+    from time import perf_counter
+
+    import httpx
+
+    from backend.providers.ollama import ollama_url, token_usage
+    from backend.providers.parsing import parse_solution
+    from backend.providers.prompts import SUBJECT_LABELS
+
+    model_id = body.model_id or os.environ.get("BMU_VISION_MODEL", "gemma4:12b")
+    label = SUBJECT_LABELS.get(body.subject, "Genel")
+    schema = {
+        "type": "object",
+        "properties": {
+            "restatement": {"type": "string"},
+            "steps": {"type": "array", "items": {"type": "string"}, "maxItems": 12},
+            "final_answer": {"type": ["string", "number"]},
+        },
+        "required": ["restatement", "steps", "final_answer"],
+    }
+    image_b64 = body.image_base64.strip()
+    if "," in image_b64 and image_b64.startswith("data:"):
+        image_b64 = image_b64.split(",", 1)[1]
+    payload = {
+        "model": model_id,
+        "messages": [
+            {
+                "role": "system",
+                "content": (
+                    f"Deneyimli bir YKS {label} öğretmenisin. Görseldeki soruyu dikkatle "
+                    "oku ve Türkçe olarak adım adım çöz. Yanıtın yalnız şu JSON nesnesi olsun: "
+                    '{"restatement": "...", "steps": ["..."], "final_answer": ...}.'
+                ),
+            },
+            {
+                "role": "user",
+                "content": body.text.strip(),
+                "images": [image_b64],
+            },
+        ],
+        "stream": False,
+        "keep_alive": "15m",
+        "format": schema,
+        "think": body.think,
+        "options": {
+            "temperature": body.temperature,
+            "num_predict": body.max_output_tokens,
+            "num_ctx": 8192,
+        },
+    }
+    started = perf_counter()
+    try:
+        reply = httpx.post(f"{ollama_url()}/api/chat", json=payload, timeout=300)
+        reply.raise_for_status()
+        data = reply.json()
+    except httpx.TimeoutException:
+        return SubjectSolveResponse(
+            subject=body.subject,
+            model=model_id,
+            status="timeout",
+            elapsed_s=perf_counter() - started,
+        )
+    except (httpx.HTTPError, ValueError):
+        return SubjectSolveResponse(
+            subject=body.subject,
+            model=model_id,
+            status="provider_error",
+            elapsed_s=perf_counter() - started,
+        )
+    elapsed = perf_counter() - started
+    usage = token_usage(data)
+    tokens = usage.output_tokens if usage else None
+    if data.get("done_reason") == "length":
+        return SubjectSolveResponse(
+            subject=body.subject,
+            model=model_id,
+            status="truncated",
+            elapsed_s=elapsed,
+            output_tokens=tokens,
+        )
+    try:
+        sol = parse_solution(data.get("message", {}).get("content", ""))
+    except ValueError:
+        return SubjectSolveResponse(
+            subject=body.subject,
+            model=model_id,
+            status="malformed_json",
+            elapsed_s=elapsed,
+            output_tokens=tokens,
+        )
+    return SubjectSolveResponse(
+        subject=body.subject,
+        model=model_id,
+        status="success",
+        restatement=sol.restatement,
+        steps=list(sol.steps),
+        final_answer=sol.final_answer,
+        elapsed_s=elapsed,
+        output_tokens=tokens,
     )
 
 

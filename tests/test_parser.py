@@ -47,6 +47,15 @@ def test_parse_roots():
     assert parse("√49").value == 7
 
 
+def test_parse_implicit_multiplication_with_roots():
+    assert bool(sp.simplify(parse("2√2").value - 2 * sp.sqrt(2)) == 0)
+    assert bool(sp.simplify(parse("3sqrt(5)").value - 3 * sp.sqrt(5)) == 0)
+    assert bool(sp.simplify(parse("2√(3)").value - 2 * sp.sqrt(3)) == 0)
+    assert bool(sp.simplify(parse("2∛8").value - 4) == 0)
+    assert bool(sp.simplify(parse("(1+2)sqrt(3)").value - 3 * sp.sqrt(3)) == 0)
+    assert bool(sp.simplify(parse("sqrt(2)sqrt(3)").value - sp.sqrt(6)) == 0)
+
+
 def test_parse_comma_decimals():
     p1 = parse("15,6")
     assert p1.value == sp.Rational(78, 5)

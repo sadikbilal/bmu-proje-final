@@ -102,7 +102,11 @@ class ProviderRequest(Record):
     # Varsayılan, sahte sağlayıcı fixture'larının bağlı olduğu v1'dir; gerçek modeller
     # backend.providers.prompts.CURRENT_PROMPT ile çağrılır.
     prompt_version: Literal[
-        "math-solution-v1", "math-solution-v2", "math-solution-v3", "math-solution-v4"
+        "math-solution-v1",
+        "math-solution-v2",
+        "math-solution-v3",
+        "math-solution-v4",
+        "math-solution-v5",
     ] = "math-solution-v1"
     settings: GenerationSettings = Field(default_factory=GenerationSettings)
 

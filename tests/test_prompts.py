@@ -18,6 +18,7 @@ PUBLISHED = {
     "math-solution-v2": "5cab629084bf20a448ef6129f2192aeffc6a462e2b6f8c209a49ee1a2171c916",
     "math-solution-v3": "0d729b68cdd34748f462fe450e70736194c3fb962ae323e0320fe366979036f8",
     "math-solution-v4": "a380c5f81a4810a8e3db4537f6a46a6f2519d0fa62e15892edde71992f9a86cc",
+    "math-solution-v5": "e097bc4409858ebba1bf8658d815d06744db0303905c822accc46834a6e71d34",
 }
 
 
