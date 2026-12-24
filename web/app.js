@@ -193,6 +193,9 @@ function kare(ms) {
 const yolSatir = (i, kim, icerik, sinif = '') => `<div class="yol ${sinif}" id="yol${i}" style="--renk:var(${palet[i % palet.length]});--sira:${i}"><div class="kim">${kim}</div>${icerik}</div>`;
 const akisHtml = (yollar, varis) => `<section class="akis"><div class="yollar">${yollar}</div><div class="tuval"><canvas id="tuval" aria-hidden="true"></canvas></div><div class="varis">${varis}</div></section>`;
 const metinCevap = (m) => `<div class="ne metin">${m}</div>`;
+/* Çözümü üreten model; etiket yanında ayrı satırda yazılır. */
+const modelAdi = (m) => m === 'gpt-oss:latest' ? 'gpt-oss:20b' : m;
+const hangi = (m) => `<small class="hangi">${m ? esc(modelAdi(m)) : ''}</small>`;
 const cevapSatiri = (c) => c != null ? `<div class="ne">${bicim(c)}</div>` : metinCevap('Geçerli cevap yok');
 /* Şıklı soruda harfin altında şıkkın değeri yazılır. */
 const sikDegeri = (d) => d ? `<div class="sonuc-deger belir">${bicim(d)}</div>` : '';
@@ -201,8 +204,8 @@ const buyukCevap = (c) => `<canvas id="patlama" aria-hidden="true"></canvas><div
 /* ---------- Bekleme ekranı: modelin o an yazdığı metin (GET /live) ---------- */
 const kimlik = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, '0')).join('');
 const DURUM_ADI = { waiting: 'Sırada', thinking: 'Düşünüyor', writing: 'Çözümü yazıyor', cancelled: 'Durduruldu' };
-const satirIci = (i, ad) => yolSatir(i, `${esc(ad)} <span></span>`, metinCevap('Sırada'), 'bekler');
-const panelIci = (i, ad) => `<div class="canli bekler" id="canli${i}" style="--renk:var(${palet[i % palet.length]})"><strong>${esc(ad)}</strong><div class="pencere"><p></p></div></div>`;
+const satirIci = (i, ad) => yolSatir(i, `${esc(ad)} <span></span>${hangi()}`, metinCevap('Sırada'), 'bekler');
+const panelIci = (i, ad) => `<div class="canli bekler" id="canli${i}" style="--renk:var(${palet[i % palet.length]})"><strong>${esc(ad)}</strong>${hangi()}<div class="pencere"><p></p></div></div>`;
 function beklemeKur(adlar, asama) {
   akis = { yollar: adlar.map((_, i) => ({ renk: palet[i % palet.length], sirada: true })), adlar };
   $('cikti').innerHTML = akisHtml(adlar.map((ad, i) => satirIci(i, ad)).join(''), `<div class="kure"><canvas id="kure" aria-hidden="true"></canvas><div class="sayac" id="sayac" aria-hidden="true">0</div></div><div class="alt" id="asama">${asama}</div>`)
@@ -221,6 +224,10 @@ function yolGuncelle(i, k) {
   y.an = an; y.token = k.tokens; y.sirada = k.state === 'waiting'; y.durdu = k.state === 'done' || k.state === 'cancelled';
   y.metin = k.text; y.uzun = k.chars;
   satir.querySelector('.kim span').textContent = k.tokens ? `${binlik(k.tokens)} token` : '';
+  if (k.model && y.model !== k.model) {
+    y.model = k.model;
+    if (modelAdi(k.model) !== akis.adlar?.[i]) for (const e of [satir, panel]) e.querySelector('.hangi').textContent = modelAdi(k.model);
+  }
   if (y.son !== k.state) {
     y.son = k.state;
     satir.querySelector('.ne').outerHTML = k.state === 'done' ? cevapSatiri(k.answer) : metinCevap(DURUM_ADI[k.state]);
@@ -428,7 +435,7 @@ function akilliGoster(r, sure) {
   const denemeler = [...r.stage1].sort((a, b) => a.seed - b.seed), yollar = [], satirlar = [];
   const ekle = (a, i, kim) => {
     yollar.push({ renk: RENKLER[i], farkli: !uyar(a) });
-    satirlar.push(yolSatir(i, `${kim} <span>${sn(a.elapsed_s)}</span>`, cevapSatiri(a.final_answer), uyar(a) ? '' : 'farkli'));
+    satirlar.push(yolSatir(i, `${kim} <span>${sn(a.elapsed_s)}</span>${hangi(a.model)}`, cevapSatiri(a.final_answer), uyar(a) ? '' : 'farkli'));
   };
   for (let i = 0; i < Math.max(3, denemeler.length); i++) {
     if (denemeler[i]) ekle(denemeler[i], i, `${i + 1}. çözüm`);
@@ -489,7 +496,7 @@ async function fotoOku(f) {
     if (foto !== f) return;
     f.okunan = r.text; f.sekilli = r.has_figure;
     if (!$('soru').value.trim()) { $('soru').value = r.text; boyutla(); }
-    $('fotoDurum').textContent = `${r.has_figure ? 'Model çözerken şekle doğrudan fotoğraftan bakar.' : 'Şekil yok, soru okunan metinden çözülür.'} Okunan metinde yanlış varsa düzelt.`;
+    $('fotoDurum').textContent = `${r.has_figure ? 'Model çözerken şekle doğrudan fotoğraftan bakar.' : 'Şekil yok, soru okunan metinden çözülür.'} Okunan metinde yanlış varsa düzelt. Okuyan model: ${r.model}.`;
   } catch (e) {
     if (foto === f) $('fotoDurum').textContent = `${e.message} Yine de çözdürebilirsin, model fotoğrafa kendisi bakar.`;
   } finally { f.okuma = null; if (foto === f) { $('foto').classList.remove('okunuyor'); $('soru').placeholder = 'İstersen soruyu buraya yaz'; } }
@@ -526,7 +533,7 @@ function fotoOzet(r) {
 function fotoGoster(r, sure) {
   const deger = (a) => a.choice || a.result, ayni = (a) => deger(a) != null && (deger(a) === r.answer || (!a.choice && r.votes === r.attempts.length));
   akis = { yollar: r.attempts.map((a, i) => ({ renk: RENKLER[i], farkli: !ayni(a) })), bitti: performance.now() };
-  const satirlar = r.attempts.map((a, i) => yolSatir(i, `${i + 1}. çözüm <span>${sn(a.elapsed_s)}</span>`, cevapSatiri(deger(a)), ayni(a) ? '' : 'farkli')).join('');
+  const satirlar = r.attempts.map((a, i) => yolSatir(i, `${i + 1}. çözüm <span>${sn(a.elapsed_s)}</span>${hangi(a.model)}`, cevapSatiri(deger(a)), ayni(a) ? '' : 'farkli')).join('');
   const [sinif, baslik, neden] = fotoOzet(r);
   $('cikti').innerHTML = akisHtml(satirlar, buyukCevap(r.answer ?? 'Cevap yok') + sikDegeri(r.choice && r.result))
     + `<div class="alt-izgara"><section class="kart ozet"><div class="guven ${sinif}">${baslik}</div><p>${neden}</p><p class="durum">Toplam süre ${sn(sure)}</p><button type="button" class="hafif" id="yeniden">Baştan çöz</button></section>

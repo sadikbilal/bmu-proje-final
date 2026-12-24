@@ -70,6 +70,7 @@ button:disabled { opacity: .45; cursor: default; }
 .yol .ne.metin { font-size: 18px; font-weight: 500; letter-spacing: 0; color: var(--soluk); }
 .yol.farkli .ne { color: var(--soluk); }
 .yol.bos::before { opacity: .3; }
+.hangi { display: block; font-size: 14px; line-height: 1.4; color: var(--yazi); overflow-wrap: anywhere; } .hangi:empty { display: none; }
 .yol .kim span { margin-left: 8px; font-variant-numeric: tabular-nums; }
 .tuval { position: relative; } .tuval canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .varis { display: flex; flex-direction: column; justify-content: center; padding-left: 26px; max-width: 440px; }
