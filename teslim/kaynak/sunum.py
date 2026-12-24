@@ -130,7 +130,7 @@ SLIDES = [
             "**Ara adım doğrulayıcısı:** hesap hatalarının %65.5'ini yakaladı; doğru "
             "çözümlerde yanlış alarm %1.4.",
             "**İnsan × model değerlendirici uyumu:** κ = 0.91 (rubrik), κ = 0.85 (hata etiketi).",
-            "**Yazılım:** 432 otomatik test; temiz kurulum prompt.md ile doğrulandı.",
+            "**Yazılım:** 433 otomatik test; temiz kurulum prompt.md ile doğrulandı.",
         ],
         "40 sn. Sistem ne zaman emin olduğunu biliyor. Sınırlılık: aynı yanlışta birleşen "
         "üç çözüm.",
@@ -141,16 +141,19 @@ SLIDES = [
         (
             ["Gerçek YKS soruları", "Doğru"],
             [
-                ["Toplam, iki yıl", "142/159 (%89.3)"],
+                ["2025 ve 2026 toplam", "142/159 (%89.3)"],
                 ["2026 YKS", "70/79 (%88.6)"],
                 ["2025 YKS", "72/80 (%90.0)"],
                 ["Şekilsiz sorular", "93/95 (%97.9)"],
                 ["Şekilli sorular", "49/64 (%76.6)"],
+                ["Uzun düşünmeyle, 2023-2024 şekilli", "55/67 yerine 63/67 (%94.0)"],
             ],
-            "Görsel model de yerelde çalışır; ortanca süre 48 sn. Sorular ÖSYM'ye aittir.",
+            "Görsel model de yerelde çalışır; şekilli soru birkaç dakika sürebilir. "
+            "Sorular ÖSYM'ye aittir.",
         ),
         "40 sn. Soru fotoğrafı yükleniyor; şekil yoksa Akıllı Çözücü, varsa görsel model "
-        "çözüyor. Şekilli sorular en zayıf yan. Modellerin bu soruları eğitimde görmüş olma "
+        "çözüyor. Şekilli sorular en zayıf yandı; düşünme süresi uzatılınca "
+        "yeni 67 soruda 55 doğrudan 63 doğruya çıktı. Modellerin bu soruları eğitimde görmüş olma "
         "ihtimali denetlenemedi.",
     ),
     (

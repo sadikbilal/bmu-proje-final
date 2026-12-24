@@ -27,6 +27,7 @@ from backend.verification import verify_answer
 from backend.verification.models import VerificationRequest
 
 MAX_SIDE = 1600
+NUM_CTX = 20480  # okuma ve çözüm aynı bağlamı kullanır; yoksa model yeniden yüklenir
 MAX_PIXELS = 50_000_000
 READ_PROMPT = (
     "Bir sınav sorusunun fotoğrafı veriliyor. Soruyu ÇÖZME; resmi göremeyen birinin soruyu "
@@ -110,7 +111,7 @@ def read_photo(image: str) -> Reading:
         "keep_alive": "10m",
         "format": schema,
         "think": False,
-        "options": {"temperature": 0, "seed": 0, "num_predict": 3072, "num_ctx": 16384},
+        "options": {"temperature": 0, "seed": 0, "num_predict": 3072, "num_ctx": NUM_CTX},
     }
     session = live.current.get()
     track = session.track(reader_model()) if session else None
@@ -174,15 +175,15 @@ def _solution_schema(step_length: int | None = None, steps: int = 10) -> dict[st
 @dataclass(frozen=True)
 class PhotoConfig:
     model: str
-    budget: int = 5000  # cevaba geçmeden önce en fazla düşünme parçası
+    budget: int = 9000  # cevaba geçmeden önce en fazla düşünme parçası
     temperature: float = 0.7
     num_predict: int = 12288
-    num_ctx: int = 16384
+    num_ctx: int = NUM_CTX
     timeout: float = 600
 
     @classmethod
     def from_env(cls) -> "PhotoConfig":
-        return cls(reader_model())
+        return cls(reader_model(), budget=int(os.environ.get("BMU_PHOTO_BUDGET") or cls.budget))
 
 
 @dataclass

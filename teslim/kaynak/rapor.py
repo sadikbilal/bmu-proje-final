@@ -54,7 +54,9 @@ OZET = (
     "aynı sorularda en iyi v2 modelini 66.0 puan geçmiştir. Ara adım doğrulayıcısı hesap "
     "hatalarının %65.5'ini yakalamış, doğru çözümlerde yanlış alarm oranı %1.4'te kalmıştır. "
     "Sistem fotoğraflı soruları da yerel bir görsel modelle çözebilmekte, 2025 ve 2026 YKS'nin 159 "
-    "matematik sorusunda %89.3 doğruluk vermektedir. "
+    "matematik sorusunda %89.3 doğruluk vermektedir. Düşünme süresi uzatıldıktan sonra, 2023 ve "
+    "2024 YKS'nin daha önce kullanılmamış 67 şekilli sorusunda doğruluk %82.1'den %94.0'a "
+    "çıkmıştır. "
     "Akıllı Çözücü (v3) sonuçları tek bir RTX 5070 Ti (16 GB) ekran kartıyla elde edilmiş, "
     "soru çözümünde ücretli servis kullanılmamıştır."
 )
@@ -78,7 +80,9 @@ ABSTRACT = (
     "v2 model on the same questions. The step verifier caught 65.5% of calculation errors with "
     "a 1.4% false alarm rate on correct solutions. The system also solves photographed questions "
     "with a local vision model, reaching 89.3% on 159 mathematics questions from the 2025 and 2026 "
-    "university entrance exams. The Smart Solver (v3) results were "
+    "university entrance exams. A longer thinking budget then raised accuracy from 82.1% to "
+    "94.0% on 67 previously unused figure questions from the 2023 and 2024 exams. The Smart "
+    "Solver (v3) results were "
     "obtained on a single RTX 5070 Ti (16 GB) graphics card, and no paid service was used to "
     "solve the questions."
 )
@@ -481,6 +485,14 @@ p(
     "yolu cevap üretemezse fotoğraf yolunun denenmesi) 2025 koşusundan önce düzeltilmiş, 2026 "
     "sonucu değiştirilmemiştir. Bu ölçümde %95 Wilson güven aralığı verilmiştir."
 )
+p(
+    "Yanlışların çoğu, modelin düşünme sınırına takıldığı şekilli sorularda görülmüştür. Bu "
+    "nedenle sınırın 5000 parçadan 9000 parçaya çıkarılması ayrıca ölçülmüştür. Ayar, 40 MEBİ "
+    "sorusunda seçilmiş (27 yerine 32 doğru), karar kuralı da ölçümden önce yazılmıştır: yeni "
+    "sınır, 2023 ve 2024 YKS'nin daha önce kullanılmamış 67 şekilli sorusunda en az 3 soru fazla "
+    "doğru yaparsa sisteme alınacaktır. İki sınır aynı üretimler üzerinde karşılaştırılmıştır: "
+    "5000 parçada kesilen düşünmeden çıkan cevap ile 9000 parçadaki cevap."
+)
 h2("3.8. Deney Protokolleri ve İstatistiksel Yöntem")
 p(
     "Her deney aşamasında veri kümesi sürümü, istem sürümü, modeller ve model özetleri, "
@@ -513,7 +525,7 @@ p(
 )
 h2("3.9. Yazılım Testleri")
 p(
-    "Proje 33 test dosyasında 432 otomatik testle denetlenmektedir. Testler veri kümesi "
+    "Proje 33 test dosyasında 433 otomatik testle denetlenmektedir. Testler veri kümesi "
     "şemasını, doğrulayıcının sınır durumlarını (eşdeğer kesir, işaret, tolerans sınırı, tanım "
     "kümesi, desteklenmeyen ve kaynak tüketen ifadeler, süre aşımı), sağlayıcı sözleşmesini, "
     "yanıt ayrıştırıcısını, oylamayı, Akıllı Çözücü'nün karar kurallarını, API hata "
@@ -704,9 +716,18 @@ table(
     ],
     [6.5, 3.5, 5.5],
 )
+p(
+    "Bu sonuçlar 5000 parçalık düşünme sınırıyla alınmıştır. Sınır 9000 parçaya çıkarıldığında, "
+    "2023 ve 2024 YKS'nin 67 şekilli sorusunda doğru sayısı 55'ten (%82.1 [71.3, 89.4]) 63'e "
+    "(%94.0 [85.6, 97.7]) yükselmiştir. Sekiz soru yalnız yeni sınırla doğru çözülmüş, yalnız eski "
+    "sınırla doğru çözülen soru olmamıştır (işaret testi, p = 0.008). Önceden konan şart "
+    "sağlandığı için sistem yeni sınırı kullanmaktadır. Bedeli süredir: şekilli bir sorunun çözümü "
+    "ortanca 140, en çok 365 saniye sürmüştür. Sorular farklı yıllardan olduğu için bu oran "
+    "Çizelge 4.6'daki %76.6 ile doğrudan karşılaştırılmamalıdır."
+)
 h2("4.7. Yazılım Testleri ve Kurulum")
 p(
-    "Teslim sürümünde PostgreSQL entegrasyon testleri dahil 432 otomatik testin tamamı "
+    "Teslim sürümünde PostgreSQL entegrasyon testleri dahil 433 otomatik testin tamamı "
     "başarıyla geçmiştir. Sistem, depodaki prompt.md yönergesi izlenerek boş bir "
     "klasöre kurulup çalıştırılmış ve kullanım kılavuzundaki örnek senaryo doğrulanmıştır. "
     "Ekran kartı olmayan bir bilgisayarda soru gezgini, kayıtlı 14,940 denemenin sonuç paneli "
@@ -738,7 +759,7 @@ bullets(
         "Aşama 2 modeli 16 GB belleğe sığmadığı için kısmen işlemcide çalışır ve süre donanıma "
         "bağlıdır. gpt-oss:20b adımları çoğunlukla İngilizce yazar; arayüz bunları Türkçeye "
         "çevirir, çevirinin kalitesi ölçülmemiştir.",
-        "Modellerin 2025 ve 2026 YKS sorularını eğitimde görüp görmediği denetlenememiştir. "
+        "Modellerin 2023-2026 YKS sorularını eğitimde görüp görmediği denetlenememiştir. "
         "Fotoğraf ölçümü PDF'ten kesilmiş temiz görsellerle yapılmış, telefonla çekilmiş "
         "fotoğraflar ölçülmemiştir.",
         "Doğrulayıcı yalnız tek bir kesin cevabı olan soruları puanlayabilir; ispat ve açık "
@@ -764,7 +785,8 @@ bullets(
         "Ara adım doğrulayıcısı hesap hatalarının %65.5'ini yakalamış, doğru çözümlerde yanlış "
         "alarm oranı %1.4'te kalmıştır.",
         "Fotoğraflı sorular yerel bir görsel modelle çözülebilmektedir. 2025 ve 2026 YKS'nin 159 "
-        "matematik sorusunda doğruluk %89.3, yalnız şekilli sorularda %76.6'dır.",
+        "matematik sorusunda doğruluk %89.3, yalnız şekilli sorularda %76.6'dır. Düşünme sınırı "
+        "uzatıldığında 2023 ve 2024'ün 67 şekilli sorusunda doğruluk %82.1'den %94.0'a çıkmıştır.",
         "Akıllı Çözücü (v3) sonuçları tek bir 16 GB ekran kartıyla elde edilmiştir. Soru "
         "çözümünde ücretli servis kullanılmamış, deneyler önceden dondurulan protokollerle "
         "yürütülmüştür; sonuçlar kayıtlı dosyalardan yeniden üretilebilir.",
@@ -867,7 +889,7 @@ EK2 = (
         ("reports/", "Deney raporları ve grafikler"),
         ("docs/", "Protokoller (PROTOCOL, _V2, _V3, _PHOTO), literatür, API"),
         ("migrations/", "Alembic veritabanı şema göçleri"),
-        ("tests/", "432 otomatik test"),
+        ("tests/", "433 otomatik test"),
         ("prompt.md", "Kurulum ve çalıştırma yönergesi"),
     ],
     [
@@ -953,7 +975,7 @@ class Writer:
 
     def table(self, caption, head, rows, widths):
         self.par("Tez Metni_1.5 Satır")
-        self.par("Çizelge Açıklaması", caption)
+        self.par("Çizelge Açıklaması", caption).paragraph_format.keep_with_next = True
         tbl = self.doc.add_table(rows=1 + len(rows), cols=len(head))
         old_pr = tbl._tbl.tblPr
         new_pr = copy.deepcopy(self.table_proto.tblPr)

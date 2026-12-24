@@ -112,7 +112,8 @@ yüzden cevabı bilinmeyen sorularda da çalışır ve her cevapla birlikte bir 
 bildirir. Ayrı test kümesinde (294 soru) doğruluğu %97.6'dır.</p>
 <p>Fotoğraflı sorularda görsel model soruyu okur. Şekil yoksa okunan metin Akıllı Çözücü'ye
 gider; şekil varsa model doğrudan fotoğrafa bakarak çözer. 2025 ve 2026 YKS'nin 159 matematik
-sorusunda doğruluk %89.3'tür (şekilsiz sorularda 93/95, şekilli sorularda 49/64).</p>
+sorusunda doğruluk %89.3'tür (şekilsiz sorularda 93/95, şekilli sorularda 49/64). Düşünme süresi
+uzatıldıktan sonra 2023 ve 2024 YKS'nin 67 şekilli sorusunda doğru sayısı 55'ten 63'e çıkmıştır.</p>
 <table>
 <tr><th>Sekme</th><th>Ne için kullanılır</th></tr>
 <tr><td>Soru çöz</td><td>Soru yazma, fotoğraf yükleme, havuzdan seçme ve çözme; küçük modellerle
@@ -214,10 +215,13 @@ kutuda görünür. Yanlış okunan yer varsa metni düzeltebilirsiniz.</li>
 {img("06_fotograf_sonuc", "Şekil 7. Fotoğraflı sorunun sonucu", 150)}
 <p><b>Bu çalıştırmadaki çıktı:</b> {s["s3_text"]}</p>
 <p>Şekilli soruda model fotoğrafa iki kez bağımsız bakar; cevaplar ayrılırsa üçüncü bir çözüm
-yapılır. Gerçek YKS sorularında ortanca süre 48 saniye, en uzun süre 236 saniyedir.</p>
-<div class="note">Şekilli sorularda doğruluk %76.6'dır (49/64). Çözümler birbirinden ayrıldıysa
-ekranda "Elle kontrol et" uyarısı çıkar. Fotoğraf yalnız bilgisayardaki modele gönderilir ve
-kaydedilmez. Telefonla çekilmiş eğik ya da bulanık fotoğraflarda başarı ölçülmemiştir.</div>""",
+yapılır. 67 gerçek YKS sorusunda şekilli bir sorunun çözümü ortanca 140, en çok 365 saniye
+sürmüştür. Daha kısa bekleme için <span class="mono">.env</span> dosyasına
+<span class="mono">BMU_PHOTO_BUDGET=5000</span> yazılabilir; doğruluk düşer.</p>
+<div class="note">2023 ve 2024 YKS'nin şekilli sorularında doğruluk %94.0'dır (63/67). Çözümler
+birbirinden ayrıldıysa ekranda "Elle kontrol et" uyarısı çıkar. Fotoğraf yalnız
+bilgisayardaki modele gönderilir ve kaydedilmez. Telefonla çekilmiş eğik ya da
+bulanık fotoğraflarda başarı ölçülmemiştir.</div>""",
         """<h1>8. Senaryo 4: Test sonuçlarını inceleme</h1>
 <p>Bu senaryo ekran kartı gerektirmez. Üst menüden <b>Sonuçlar</b> sekmesine geçin.</p>""",
         img("07_sonuclar", "Şekil 8. Sonuçlar sekmesi", 190),

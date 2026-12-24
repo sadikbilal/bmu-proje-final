@@ -70,6 +70,39 @@ değiştirilmez. Düzeltmeler yalnız siteye ve yedek2025 koşusuna girer:
 Modeller, istemler, bütçe ve oylama kuralı aynıdır. yedek2025 bu düzeltmeler yapılırken
 kullanılmadı.
 
+## Sürüm notu 2 (24 Aralık, 17:40; aşağıdaki karşılaştırmadan önce donduruldu)
+
+Soru: düşünme bütçesini 5000'den 9000'e çıkarmak şekilli sorularda başarıyı artırıyor mu?
+
+- **Ayar:** `ayar2` bölümünün ilk 40 sorusu (MEBİ, şekilli). Aynı oylama kuralıyla bütçe 5000
+  ile 27/40, 9000 ile 32/40. Beş çözüme kadar oylama 9000'de ek doğru getirmedi (32/40); 14000
+  tek tek çözümlerde yalnız bir ek doğru verdi (80 çözümde 60'a karşı 61). Kural bu sorularda
+  seçildiği için sayılar iyimser olabilir.
+- **Karşılaştırma kümesi:** 2023 ve 2024 TYT/AYT'nin, soru havuzunda şekilli işaretlenen ve daha önce
+  hiçbir denemede kullanılmayan 67 sorusu (`sekilli2324`, özet `e2cb4d7553481b1d`).
+- **Yöntem:** Aynı üretim iki bütçede de değerlendirilir: düşünme 5000'de kesilseydi notlardan
+  çıkacak cevap ile 9000'deki cevap. Oylama kuralı, istemler ve model aynıdır; bağlam iki kol
+  için de 20480'dir. Harf yerine değer yazan cevap iki kolda da yanlış sayılır.
+- **Karar:** Yeni ayar, net en az 3 soru fazla doğru yaparsa siteye girer. Küme bir kez koşulur.
+- 2025 ve 2026 sonuçları (142/159) bütçe 5000 ile alınmıştır ve değişmez.
+
+**Sonuç (24 Aralık, 20:36):** Şart sağlandı, site bütçe 9000 kullanır (`BMU_PHOTO_BUDGET`).
+Kayıt: `experiments/results/photo-2023-2024.jsonl`.
+
+| 2023 ve 2024, şekilli 67 soru | Bütçe 5000 | Bütçe 9000 |
+|---|---:|---:|
+| **Toplam** | **55 (%82,1)** [71,3–89,4] | **63 (%94,0)** [85,6–97,7] |
+| 2023 TYT (21) / AYT (15) | 18 / 11 | 20 / 13 |
+| 2024 TYT (20) / AYT (11) | 17 / 9 | 19 / 11 |
+
+- 8 soru yalnız yeni bütçeyle doğru, yalnız eski bütçeyle doğru soru yok (işaret testi p = 0,008).
+- Bu 8 sorunun ikisinde (`C-T2023-280`, `C-T2024-336`) üç çözüm de farklıydı; ilkinde doğru
+  cevap yalnız sıra kuralıyla seçildi.
+- Yeni bütçeyle şekilli soruda çözüm süresi ortanca 140 sn, en uzun 365 sn; 67 sorunun 27'si
+  3 dakikayı aştı. Süreler, kısa bütçenin cevabı için yapılan ek çağrıyı da içerir.
+- Kısa bütçe, uzun üretimin 5000'de kesilmiş hâliyle ölçüldü; ayrı bir koşu değildir. Fotoğraf
+  okuma adımı bu karşılaştırmaya girmez: bütün sorular doğrudan fotoğraf yoluyla çözüldü.
+
 ## Sonuçlar
 
 Kayıtlar: `experiments/results/photo-2026.jsonl`, `experiments/results/photo-2025.jsonl`.

@@ -192,3 +192,10 @@ def test_reading_uses_the_photo_model(monkeypatch):
     monkeypatch.setattr(httpx.Client, "post", post)
     assert live.current.get() is None
     assert photo.read_photo("eA==").as_text() == "2+2?"
+
+
+def test_thinking_budget_can_be_set_from_the_environment(monkeypatch):
+    monkeypatch.delenv("BMU_PHOTO_BUDGET", raising=False)
+    assert PhotoConfig.from_env().budget == 9000
+    monkeypatch.setenv("BMU_PHOTO_BUDGET", "5000")
+    assert PhotoConfig.from_env().budget == 5000
